@@ -1,0 +1,11 @@
+<div class="social-icons">
+  {{- range partial "functions/social-icons.html" . -}}
+    {{- if ne .name "reddit" -}}
+    {{- $icon := . -}}
+    {{- $url := partial "functions/social-url.html" . -}}
+    {{- if $url }}
+    <a class="social-icon" data-social-name="{{ .name }}" href="{{ $url }}" title="{{ .title }}" aria-label="{{ .title }}"><span aria-hidden="true">{{ partial "svg.html" $icon }}</span></a>
+    {{- end -}}
+    {{- end -}}
+  {{- end -}}
+</div>
