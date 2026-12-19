@@ -1,27 +1,79 @@
 # Vitra
 
-A Hugo blog template: the Nova theme with a blended liquid-glass layer.
+A blended liquid-glass Hugo theme. Glass that melts into the background — no outlines, no nested frames, no distortion. Just material, light, and water.
+
+**Live demo:** https://hugo-theme-vitra.pages.dev
+
+![Vitra dark](images/screenshot-dark.png)
+![Vitra light](images/screenshot-light.png)
 
 ## Features
 
-- Transparent liquid glass, no outlines or nested frames
-- Five gradient palettes (Aurora, Ocean, Sakura, Indigo, Sand), each with light + dark, switched by the shirt icon and remembered
-- Water ripple cursor effect, toggled by the droplet icon (on by default on desktop, off on mobile)
-- Unified pills and buttons: same size, height, hover and press states
-- Search, archives, tags, TOC, reading progress, site runtime
-- Mobile layout with a sticky top bar; theme/palette controls on the homepage only
+- **Blended liquid glass** — transparent surfaces with soft specular highlights; buttons and pills are invisible at rest and light up on hover, press down 1px on click
+- **Five gradient palettes**, each with a light and a dark variant, switched by the shirt icon and remembered across visits:
+  - Aurora — soft blue and violet
+  - Ocean — teal and sea blue
+  - Sakura — cherry pink and rose
+  - Indigo — indigo and violet, deep-night dark mode
+  - Sand — sand gold and warm cream
+- **Water ripple cursor** — moving the mouse skims ripples across the page surface; toggled by the droplet icon, on by default on desktop, off on mobile, respects `prefers-reduced-motion`
+- **Unified controls** — every pill, button, and icon shares the same size, height, hover, and press states across all pages
+- **Three-column layout** on desktop (profile / content / about-quote-runtime, table of contents on article pages), single column with a sticky top bar on mobile
+- Search, archives timeline, tags, reading progress, site runtime counter
+- Light theme with a soft, low-saturation gradient; dark theme with deep aurora glow
+- System fonts only, no webfont downloads, no JavaScript framework
 
 ## Quick start
 
-Requires Hugo Extended >= 0.146.
+Requires **Hugo Extended ≥ 0.146**.
 
 ```bash
-hugo server
-hugo --minify   # build to public/
+git clone https://github.com/roy-fitz/hugo-theme-vitra.git my-blog
+cd my-blog
+hugo server        # preview at http://localhost:1313
+hugo --minify      # build to public/
 ```
 
-Then edit `hugo.toml` (title, author, description, social links, quote), replace `static/images/avatar.webp` and the favicons, and write posts in `content/posts/*.en.md` with a TL;DR blockquote and `<!--more-->`.
+Deploy `public/` anywhere static: Cloudflare Pages, GitHub Pages, Netlify, or your own server.
 
-## Licenses
+## Make it yours
 
-See `LICENSES.md`. Nova/PaperMod MIT, Hugo Apache-2.0, icons CC0/ISC, system fonts only.
+1. Edit `hugo.toml` — site title, `author`, `description`, social links, quote, menu
+2. Replace `static/images/avatar.webp` and the favicons in `static/`
+3. Write posts in `content/posts/*.en.md`:
+
+```markdown
+---
+title: "My Post"
+date: 2026-01-01
+slug: "my-post"
+summary: "One-line summary for lists and search."
+tags: ["example"]
+---
+
+> **TL;DR** — The short version, shown as a callout.
+
+<!--more-->
+
+## First heading
+
+Body text…
+```
+
+## Configuration notes
+
+- `params.widgets.quote` — fixed quote shown in the right sidebar; set `remote = true` to fetch rotating quotes instead
+- `params.siteStartDate` — start point for the Site Runtime counter
+- `params.socialIcons` — GitHub / email / RSS shown under the avatar; theme, palette, and water controls sit on the row below (homepage only on mobile)
+
+## Credits and licenses
+
+Vitra is built on the [Nova](https://github.com/timoforge/hugo-theme-nova) Hugo theme (itself derived from PaperMod), with an original liquid-glass layer, palette system, and water effect.
+
+- Hugo — Apache-2.0
+- Nova / PaperMod — MIT (see `themes/nova/LICENSE`)
+- GitHub icon — Simple Icons, CC0
+- Mail / notebook icons — Lucide style, ISC
+- Placeholder avatar and favicons — replace with your own
+
+See `LICENSES.md` for the full list.
