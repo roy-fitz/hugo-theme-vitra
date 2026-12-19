@@ -100,7 +100,7 @@
         <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="seconds">--</span><span class="site-runtime-unit">{{ i18n "seconds" | default "s" }}</span></div>
       </div>
       <p class="widget-status runtime-status" data-runtime-status role="status" aria-live="polite">{{ if $startDate }}{{ i18n "runtime_no_script" }}{{ else }}{{ i18n "runtime_empty" }}{{ end }}</p>
-      <p class="runtime-since" data-runtime-since hidden></p>
+      <p class="runtime-since">Since Dec 19, 2026 · Views <span id="views-side">—</span></p>
     </section>
     {{- end }}
   </div>
