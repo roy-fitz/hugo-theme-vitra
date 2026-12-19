@@ -71,7 +71,7 @@ Body text…
 Vitra is built on the [Nova](https://github.com/timoforge/hugo-theme-nova) Hugo theme (itself derived from PaperMod), with an original liquid-glass layer, palette system, and water effect.
 
 - Hugo — Apache-2.0
-- Nova / PaperMod — MIT (see `themes/nova/LICENSE`)
+- Nova / PaperMod — MIT (see `LICENSE-nova`)
 - GitHub icon — Simple Icons, CC0
 - Mail / notebook icons — Lucide style, ISC
 - Placeholder avatar and favicons — replace with your own

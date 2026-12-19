@@ -1,5 +1,4 @@
 baseURL = 'https://example.com/'
-theme = 'nova'
 title = 'Your Blog'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
