@@ -5,7 +5,7 @@
   {{- $toc = .Fragments.ToHTML 1 6 false -}}
 {{- end -}}
 {{- if findRE `<a\s[^>]*href=` $toc 1 -}}
-<details class="toc-details">
+<details class="toc-details" open>
   <summary class="toc-title">{{ i18n "toc" | default "Table of Contents" }}</summary>
   <div class="toc-inner">{{ $toc | safeHTML }}</div>
 </details>
