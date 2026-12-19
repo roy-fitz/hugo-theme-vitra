@@ -4,9 +4,6 @@
     {{- $url := partial "functions/social-url.html" . -}}
     {{- if $url }}
     <a class="social-icon" data-social-name="{{ .name }}" href="{{ $url }}" title="{{ .title }}" aria-label="{{ .title }}"><span aria-hidden="true">{{ partial "svg.html" $icon }}</span></a>
-    {{- else -}}
-    {{- $label := i18n "social_unavailable" (dict "Name" .title) }}
-    <button class="social-icon" data-social-name="{{ .name }}" type="button" disabled title="{{ $label }}" aria-label="{{ $label }}"><span aria-hidden="true">{{ partial "svg.html" $icon }}</span></button>
     {{- end -}}
   {{- end -}}
 </div>
