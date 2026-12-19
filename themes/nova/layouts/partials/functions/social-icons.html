@@ -1,0 +1,26 @@
+{{- /* 固定七个入口；站点只覆盖已配置项，其余保留占位；GitHub 未配置回退主题仓库，RSS 自动使用首页 RSS。 */ -}}
+{{- $names := slice "x" "linkedin" "facebook" "telegram" "github" "email" "rss" -}}
+{{- $titles := dict "x" "X" "linkedin" "LinkedIn" "facebook" "Facebook" "telegram" "Telegram" "github" "GitHub" "email" (i18n "social_email") "rss" "RSS" -}}
+{{- $configured := newScratch -}}
+{{- $extras := slice -}}
+{{- range site.Params.socialIcons | default slice -}}
+  {{- $name := lower (trim (.name | default "") " \t\r\n") -}}
+  {{- if eq $name "twitter" -}}{{- $name = "x" -}}{{- end -}}
+  {{- if eq $name "mail" -}}{{- $name = "email" -}}{{- end -}}
+  {{- if $name -}}
+    {{- $title := .title | default (index $titles $name) | default (title $name) -}}
+    {{- $icon := dict "name" $name "url" (.url | default "") "title" $title -}}
+    {{- if in $names $name -}}
+      {{- $configured.Set $name $icon -}}
+    {{- else -}}
+      {{- $extras = $extras | append $icon -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $icons := slice -}}
+{{- range $names -}}
+  {{- $icon := $configured.Get . | default (dict "name" . "url" "" "title" (index $titles .)) -}}
+  {{- $icons = $icons | append $icon -}}
+{{- end -}}
+{{- range $extras -}}{{- $icons = $icons | append . -}}{{- end -}}
+{{- return $icons -}}

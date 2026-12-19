@@ -1,0 +1,15 @@
+{{- if and .Params.canonicalURL (.Param "ShowCanonicalLink") -}}
+{{- $canonical := partial "templates/_funcs/canonical-url.html" . -}}
+{{- $url := urls.Parse $canonical -}}
+{{- /* 元信息分组由文章头部统一排布。 */ -}}
+{{- $canonicalText := .Param "CanonicalLinkText" -}}
+{{- if not $canonicalText -}}
+  {{- $canonicalText = "Originally published at" -}}
+  {{- $language := index (split (lower site.Language.Lang) "-") 0 -}}
+  {{- if in (slice "en" "zh") $language -}}{{- $canonicalText = i18n "originally_published_at" -}}{{- end -}}
+{{- end -}}
+<span>
+    {{- $canonicalText -}}
+    &nbsp;<a href="{{ $canonical }}" title="{{ $canonical }}" target="_blank" rel="noopener noreferrer">{{ $url.Host }}</a>
+</span>
+{{- end -}}

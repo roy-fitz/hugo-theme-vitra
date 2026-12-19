@@ -1,0 +1,19 @@
+{{- $images := slice -}}{{- $paths := .Params.images | default slice -}}
+{{- $page := . -}}
+{{- with .Params.cover.image -}}{{- $paths = slice . -}}{{- end -}}
+{{- if not $paths -}}
+  {{- with (.Resources.ByType "image").GetMatch "{*feature*,*cover*,*thumbnail*}" -}}
+    {{- $name := strings.TrimPrefix "/" .Name | urlquery -}}
+    {{- $paths = slice (replace (replace $name "+" "%20") "%2F" "/") -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $paths) (not $images) -}}{{- with site.Params.images -}}{{- $paths = . -}}{{- end -}}{{- end -}}
+{{- if not (reflect.IsSlice $paths) -}}{{- $paths = slice $paths -}}{{- end -}}
+{{- range $paths -}}
+  {{- $siteRelative := not (and $page.Params.cover.relative (eq . $page.Params.cover.image)) -}}
+  {{- $resolved := partial "templates/_funcs/resolve-resource.html" (dict "source" . "page" $page "siteRelative" $siteRelative) -}}
+  {{- $image := dict "RelPermalink" $resolved.RelPermalink "Permalink" $resolved.Permalink -}}
+  {{- with $resolved.Resource -}}{{- if eq .ResourceType "image" -}}{{- $image = merge $image (dict "Image" .) -}}{{- end -}}{{- end -}}
+  {{- $images = $images | append $image -}}
+{{- end -}}
+{{- return $images -}}

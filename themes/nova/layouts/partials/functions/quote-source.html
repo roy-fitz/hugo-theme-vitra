@@ -1,0 +1,22 @@
+{{- /* 不声明语言级默认 params；由当前页面语言选择默认服务，保留旧自定义接口。 */ -}}
+{{- $quote := .Site.Params.widgets.quote | default dict -}}
+{{- $provider := lower (strings.TrimSpace ($quote.provider | default "auto")) -}}
+{{- $url := strings.TrimSpace ($quote.apiURL | default "") -}}
+{{- $hitokoto := "https://v1.hitokoto.cn/?max_length=80" -}}
+{{- $advice := "https://api.adviceslip.com/advice" -}}
+{{- if eq $provider "auto" -}}
+  {{- if or (not $url) (eq $url $hitokoto) -}}
+    {{- /* 旧文档的默认一言 URL 也跟随语言；显式 provider 可固定服务。 */ -}}
+    {{- $language := lower (replace .Language.Lang "_" "-") -}}
+    {{- $provider = cond (or (eq $language "en") (strings.HasPrefix $language "en-")) "adviceslip" "hitokoto" -}}
+    {{- $url = "" -}}
+  {{- else -}}
+    {{- /* 旧自定义 URL 默认保持 hitokoto 格式；Advice Slip 官方 URL 可直接识别。 */ -}}
+    {{- $provider = cond (eq (lower (urls.Parse $url).Hostname) "api.adviceslip.com") "adviceslip" "hitokoto" -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $url -}}
+  {{- if eq $provider "adviceslip" -}}{{- $url = $advice -}}
+  {{- else if eq $provider "hitokoto" -}}{{- $url = $hitokoto -}}{{- end -}}
+{{- end -}}
+{{- return (dict "provider" $provider "url" $url) -}}

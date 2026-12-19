@@ -1,0 +1,51 @@
+{{- /* 两个正文图片入口共享资源、尺寸和响应式属性；输出仍交给 templates/image.html。 */ -}}
+{{- $source := .source | default "" | strings.TrimSpace -}}
+{{- $resolved := partial "templates/_funcs/resolve-resource.html" (dict "source" $source "page" .page) -}}
+{{- $attributes := merge (dict "loading" "lazy" "decoding" "async") (.attributes | default dict) -}}
+{{- with $resolved.Resource -}}
+  {{- if and (eq .ResourceType "image") (in (slice "jpeg" "png" "webp" "gif" "tiff" "bmp") .MediaType.SubType) -}}
+    {{- $hasWidth := isset $attributes "width" -}}
+    {{- $hasHeight := isset $attributes "height" -}}
+    {{- if not (or $hasWidth $hasHeight) -}}
+      {{- $attributes = merge $attributes (dict "width" .Width "height" .Height) -}}
+    {{- else if and $hasWidth (not $hasHeight) -}}
+      {{- /* 只补可计算的像素尺寸，百分比等作者值不混入原始尺寸。 */ -}}
+      {{- if findRE `^[0-9]+$` (printf "%v" $attributes.width) -}}
+        {{- $width := float $attributes.width -}}
+        {{- if gt $width 0 -}}
+          {{- $height := math.Max 1 (math.Round (div (mul $width .Height) .Width)) | int -}}
+          {{- $attributes = merge $attributes (dict "height" $height) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else if and $hasHeight (not $hasWidth) -}}
+      {{- if findRE `^[0-9]+$` (printf "%v" $attributes.height) -}}
+        {{- $height := float $attributes.height -}}
+        {{- if gt $height 0 -}}
+          {{- $width := math.Max 1 (math.Round (div (mul $height .Width) .Height)) | int -}}
+          {{- $attributes = merge $attributes (dict "width" $width) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $options := site.Params.imageProcessing | default dict -}}
+    {{- /* 带 query/hash（含空后缀）的地址只用原图，不生成丢失后缀的候选。 */ -}}
+    {{- if and hugo.IsProduction (ne $options.responsive false) (ne .MediaType.SubType "gif") (not (findRE `[?#]` $source)) -}}
+      {{- $image := . -}}{{- $sources := slice -}}
+      {{- range ($options.widths | default (slice 480 768 1024 1440) | uniq) -}}
+        {{- $width := int . -}}
+        {{- if and (gt $width 0) (lt $width $image.Width) -}}
+          {{- $small := $image.Resize (printf "%dx" $width) -}}
+          {{- $sources = $sources | append (printf "%s %dw" $small.RelPermalink $small.Width) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $sources = $sources | append (printf "%s %dw" $image.RelPermalink $image.Width) -}}
+      {{- $attributes = merge (dict "srcset" (delimit $sources ", ") "sizes" ($options.sizes | default "(max-width: 768px) 100vw, 800px")) $attributes -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $src := $resolved.RelPermalink -}}
+{{- /* URL 解析不记录空片段，保留作者显式写出的结尾 #。 */ -}}
+{{- if and (strings.HasSuffix $source "#") (not (strings.HasSuffix $src "#")) -}}
+  {{- $src = printf "%s#" $src -}}
+{{- end -}}
+{{- /* src 只取解析后的目的地址；其余属性保留作者值，不绕过安全输出。 */ -}}
+{{- return (merge $attributes (dict "src" $src)) -}}

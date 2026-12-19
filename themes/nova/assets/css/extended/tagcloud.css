@@ -1,0 +1,261 @@
+:root {
+  --tag-gap-section: 2rem;
+  --tag-gap-group: 1.5rem;
+  --tag-gap-item: 0.15rem;
+}
+
+/* ============================================
+   Tag Index Page — structure-first directory
+   ============================================ */
+
+.tag-index-meta {
+  margin-bottom: 1.25rem;
+}
+
+.tag-index-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.tag-index-stat strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.tag-index-stat-sep {
+  color: var(--border);
+}
+
+/* ---- Search + Sort ---- */
+.tag-index-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: var(--tag-gap-section);
+  padding-bottom: var(--tag-gap-section);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tag-search-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.tag-search-icon {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tag-search-input {
+  width: 100%;
+  padding-block: 0.85rem;
+  padding-inline: 2.75rem 1rem;
+  font-size: 1rem;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--content-radius);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tag-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tag-search-input::placeholder {
+  color: var(--secondary);
+  opacity: 0.55;
+}
+
+.tag-search-empty {
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--secondary);
+  background: var(--surface-muted);
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--content-radius);
+  margin-bottom: 1rem;
+}
+
+/* ---- Section ---- */
+.tag-index-section {
+  margin-bottom: 2.5rem;
+}
+
+.tag-index-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+/* ---- Grouped Index (A-Z) ---- */
+.tag-index-list {
+  columns: 3;
+  column-gap: 2.5rem;
+}
+
+.tag-index-group {
+  break-inside: avoid;
+  margin-bottom: var(--tag-gap-group);
+}
+
+.tag-index-letter {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--secondary);
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tag-index-group-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tag-index-item {
+  margin: 0;
+}
+
+.tag-index-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.32rem 0;
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tag-index-link:hover {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent-border);
+}
+
+.tag-index-name {
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.tag-index-count {
+  flex-shrink: 0;
+  min-width: 1.5rem;
+  text-align: end;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--secondary);
+  opacity: 0.65;
+}
+
+.tag-index-link:hover .tag-index-count {
+  opacity: 1;
+}
+
+/* Only filter-owned elements: do not override the theme's hidden heading anchors. */
+#tagGroupsSection[hidden],
+[data-taxonomy-controls][hidden],
+.tag-index-item[hidden],
+.tag-index-group[hidden],
+.taxonomy-filter-status [hidden],
+[data-term-page] .tag-entry[hidden] {
+  display: none !important;
+}
+
+.taxonomy-filter-status,
+.term-filter-scope {
+  color: var(--secondary);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.term-filter-scope {
+  margin-top: 0.5rem;
+}
+
+/* Keep term links above the full-card post link. */
+.tag-entry .entry-tag {
+  position: relative;
+  z-index: 1;
+}
+
+.tag-index-link:focus-visible,
+.tag-entry .entry-tag:focus-visible,
+.tag-info-related-item:focus-visible,
+.tag-info-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- Empty state ---- */
+.tag-index-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  background: var(--entry);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   Mobile
+   ============================================ */
+@media (max-width: 1024px) {
+  :root {
+    --tag-gap-section: 1.5rem;
+    --tag-gap-group: 1.25rem;
+  }
+
+  .tag-index-controls {
+    gap: 0.75rem;
+  }
+
+  .tag-search-input {
+    padding-block: 0.75rem;
+    padding-inline: 2.5rem 1rem;
+    font-size: 1rem;
+  }
+
+  .tag-index-section {
+    margin-bottom: 2rem;
+  }
+
+  .tag-index-list {
+    columns: 1;
+    column-gap: 0;
+  }
+
+  .tag-index-letter {
+    font-size: 0.9rem;
+    opacity: 0.55;
+  }
+
+  /* 单列目录在触控设备上保持约 44px 的可点高度。 */
+  .tag-index-link {
+    min-height: var(--touch-target);
+    align-items: center;
+  }
+}

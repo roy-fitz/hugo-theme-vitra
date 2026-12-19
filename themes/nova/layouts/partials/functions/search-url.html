@@ -1,0 +1,5 @@
+{{- $url := "" -}}
+{{- range first 1 (where site.RegularPages "Layout" "search") -}}
+  {{- $url = .RelPermalink -}}
+{{- end -}}
+{{- return $url -}}

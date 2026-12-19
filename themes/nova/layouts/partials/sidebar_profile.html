@@ -1,0 +1,25 @@
+{{- $profile := site.Params.profileMode | default dict -}}
+{{- $posts := partial "functions/main-pages.html" . -}}
+<aside class="sidebar-profile">
+  <div class="sidebar-profile-inner">
+    <a class="sidebar-avatar-link" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "back_to_home" }}">{{ partial "avatar.html" (dict "class" "sidebar-avatar-placeholder") }}</a>
+    <p class="sidebar-title">{{ $profile.title | default site.Title | markdownify }}</p>
+    <p class="sidebar-subtitle">{{ with $profile.subtitle }}{{ . | markdownify }}{{ else }}{{ i18n "profile_subtitle" | markdownify }}{{ end }}</p>
+    <div class="sidebar-divider"></div>
+    <nav class="sidebar-nav" aria-label="{{ i18n "page_navigation" }}">
+      {{- range partial "functions/navigation.html" . }}
+      <a class="sidebar-button{{ if or .active .ancestor }} active{{ end }}" href="{{ .url }}"{{ if .active }} aria-current="page"{{ end }}><span class="sidebar-button-inner">{{ .name }}</span></a>
+      {{- end }}
+    </nav>
+    <div class="sidebar-divider"></div>
+    {{ partial "social_icons.html" . }}
+    {{- with first 1 $posts }}
+    <div class="sidebar-section"><span class="sidebar-section-title">{{ i18n "sidebar_latest" }}</span>{{ range . }}<a class="sidebar-latest-post" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+    {{- end }}
+    <div class="sidebar-stats">
+      <span class="sidebar-stat-item">{{ partial "functions/count-label.html" (dict "kind" "posts" "count" (len $posts)) }}</span>
+      <span class="sidebar-stat-divider">·</span>
+      <span class="sidebar-stat-item">{{ partial "functions/count-label.html" (dict "kind" "tags" "count" (len site.Taxonomies.tags)) }}</span>
+    </div>
+  </div>
+</aside>

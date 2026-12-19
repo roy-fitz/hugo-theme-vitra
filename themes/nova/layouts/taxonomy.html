@@ -1,0 +1,94 @@
+{{- define "main" }}
+{{- $taxonomy := .Data.Plural | default .Type }}
+{{- $taxonomyLabel := .LinkTitle }}
+{{- if eq $taxonomy "tags" }}
+  {{- $taxonomyLabel = i18n "nav_tags" | default "Tags" }}
+{{- else if eq $taxonomy "categories" }}
+  {{- $taxonomyLabel = i18n "nav_categories" | default "Categories" }}
+{{- end }}
+{{- $labelData := dict "Taxonomy" $taxonomyLabel }}
+{{- $searchLabel := i18n "taxonomy_search_placeholder" $labelData | default (printf "Filter %s..." $taxonomyLabel) }}
+{{- $allLabel := i18n "taxonomy_all" $labelData | default (printf "All %s" $taxonomyLabel) }}
+{{- $emptyLabel := i18n "taxonomy_empty" $labelData | default (printf "No %s yet." $taxonomyLabel) }}
+{{- $filterEmptyLabel := i18n "taxonomy_filter_empty" | default "No matching terms found." }}
+{{- $statusLabel := i18n "taxonomy_filter_status" (dict "Visible" "{visible}" "Total" "{total}") | default "Showing {visible} of {total} terms." }}
+{{- /* Term Pages retain custom titles, slugs, URLs and language/baseURL prefixes. */}}
+{{- $termList := slice }}
+{{- $postURLs := slice }}
+{{- range where .Pages "Kind" "term" }}
+  {{- $pages := where .RegularPages "Params.hidden" "!=" true }}
+  {{- $pages = where $pages "Params.hiddenInList" "!=" true }}
+  {{- range $pages }}
+    {{- $postURLs = $postURLs | append .RelPermalink }}
+  {{- end }}
+  {{- $letter := "#" }}
+  {{- with findRE "^[A-Za-z]" .LinkTitle }}
+    {{- $letter = upper (index . 0) }}
+  {{- end }}
+  {{- $termList = $termList | append (dict "page" . "title" .LinkTitle "count" (len $pages) "letter" $letter) }}
+{{- end }}
+{{- $termList = sort $termList "title" }}
+{{- $totalTerms := len $termList }}
+{{- $totalPosts := len (uniq $postURLs) }}
+<div class="page-with-sidebar" data-taxonomy-index>
+  <header class="page-header">
+    <h1>{{ partial "functions/page-title.html" . }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+  </header>
+  {{- partial "sidebar_profile.html" . -}}
+  <div class="content-right" id="page-content" tabindex="-1">
+    <div class="tag-index-meta">
+      <div class="tag-index-stats">
+        <span class="tag-index-stat">{{ partial "functions/count-label.html" (dict "kind" $taxonomy "count" $totalTerms "label" $taxonomyLabel) }}</span>
+        <span class="tag-index-stat-sep">·</span>
+        <span class="tag-index-stat">{{ partial "functions/count-label.html" (dict "kind" "posts" "count" $totalPosts) }}</span>
+      </div>
+    </div>
+
+    {{- /* Progressive enhancement: the full index remains usable without JavaScript. */}}
+    <div class="tag-index-controls" data-taxonomy-controls hidden>
+      <div class="tag-search-wrap">
+        <svg class="tag-search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" class="tag-search-input" id="tagFilter" placeholder="{{ $searchLabel }}" aria-label="{{ $searchLabel }}" aria-controls="tagIndexList" autocomplete="off">
+      </div>
+    </div>
+    <div class="taxonomy-filter-status" id="tagFilterStatus" role="status" aria-live="polite" aria-atomic="true" data-format="{{ $statusLabel }}">
+      <p data-filter-count hidden></p>
+      <p class="tag-index-empty" id="tagIndexEmpty" data-empty="{{ $emptyLabel }}" data-no-match="{{ $filterEmptyLabel }}"{{ if $totalTerms }} hidden{{ end }}>{{ $emptyLabel }}</p>
+    </div>
+
+    <section class="tag-index-section tag-index-groups" id="tagGroupsSection"{{ if not $totalTerms }} hidden{{ end }}>
+      <h2 class="tag-index-section-title">{{ $allLabel }}</h2>
+      <div class="tag-index-list" id="tagIndexList">
+        {{- range split "ABCDEFGHIJKLMNOPQRSTUVWXYZ#" "" }}
+        {{- $bucket := where $termList "letter" . }}
+        <div class="tag-index-group" data-letter="{{ . }}"{{ if not $bucket }} hidden{{ end }}>
+          <h3 class="tag-index-letter">{{ . }}</h3>
+          <ul class="tag-index-group-list">
+            {{- range $bucket }}
+            <li class="tag-index-item" data-tag="{{ .title }}" data-count="{{ .count }}">
+              <a href="{{ .page.RelPermalink }}" class="tag-index-link">
+                <span class="tag-index-name">{{ .title }}</span>
+                <span class="tag-index-count">{{ .count }}</span>
+              </a>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+    {{- $script := resources.Get "js/taxonomy.js" | resources.Minify }}
+    {{- if not site.Params.assets.disableFingerprinting }}
+      {{- $script = $script | fingerprint }}
+    {{- end }}
+    <script defer src="{{ $script.RelPermalink }}"{{ with $script.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+  </div>
+  {{- partial "right_sidebar.html" . -}}
+</div>
+{{- end }}{{/* end main */}}

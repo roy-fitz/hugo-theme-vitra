@@ -1,0 +1,21 @@
+{{- $current := . -}}{{- $items := slice -}}
+{{- range site.Menus.main -}}
+  {{- $page := .Page -}}
+  {{- if and (eq .Identifier "posts") (eq .PageRef "posts") -}}
+    {{- $sections := site.Params.mainSections | default (slice "posts") -}}
+    {{- $page = site.GetPage (index $sections 0) -}}
+  {{- end -}}
+  {{- if or $page (and (not .PageRef) .URL) -}}
+    {{- $url := partial "functions/page-url.html" .URL -}}
+    {{- with $page -}}{{- $url = .RelPermalink -}}{{- end -}}
+    {{- $label := .Name -}}
+    {{- if in (slice "Posts" "Archives" "Tags" "Search") .Name -}}
+      {{- with .Params.i18n -}}{{- $label = i18n . | default $label -}}{{- end -}}
+    {{- end -}}
+    {{- $active := eq $current.RelPermalink $url -}}
+    {{- $ancestor := false -}}
+    {{- with $page -}}{{- $ancestor = .IsAncestor $current -}}{{- end -}}
+    {{- $items = $items | append (dict "name" $label "url" $url "active" $active "ancestor" $ancestor) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

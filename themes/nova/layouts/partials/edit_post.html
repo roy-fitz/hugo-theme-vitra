@@ -1,0 +1,23 @@
+{{- if and (.Param "editPost.URL") (not (.Param "editPost.disabled")) -}}
+    {{- /* 元信息分组由文章头部统一排布，不手工插入竖线。 */ -}}
+
+    {{- $editURL := .Param "editPost.URL" }}
+    {{- $appendFilePath := .Param "editPost.appendFilePath" | default false }}
+    {{- $editText := .Param "editPost.Text" | default (i18n "edit_post" ) -}}
+
+    {{- if $appendFilePath -}}
+        {{- with .File -}}
+            {{- $segments := slice -}}
+            {{- range split (replace .Path "\\" "/") "/" -}}
+                {{- $segments = $segments | append (replace (urlquery .) "+" "%20") -}}
+            {{- end -}}
+            {{- $editURL = printf "%s/%s" (strings.TrimSuffix "/" $editURL) (delimit $segments "/") -}}
+        {{- end -}}
+    {{- end -}}
+
+    <span>
+        <a href="{{ $editURL }}" rel="noopener noreferrer edit" target="_blank">
+            {{- $editText -}}
+        </a>
+    </span>
+{{- end }}

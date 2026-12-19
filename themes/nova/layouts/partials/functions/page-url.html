@@ -1,0 +1,14 @@
+{{- /* 页面地址按路径解析，查询串与片段不参与页面查找。 */ -}}
+{{- $source := . | default "" | strings.TrimSpace -}}
+{{- $parsed := urls.Parse $source -}}
+{{- $url := $source -}}
+{{- if and $source (not (or $parsed.IsAbs (strings.HasPrefix $source "//") (strings.HasPrefix $source "#") (strings.HasPrefix $source "?"))) -}}
+  {{- with site.GetPage $parsed.Path -}}
+    {{- $url = .RelPermalink -}}
+  {{- else -}}
+    {{- $url = strings.TrimPrefix "/" $parsed.EscapedPath | relLangURL -}}
+  {{- end -}}
+  {{- if or $parsed.RawQuery $parsed.ForceQuery -}}{{- $url = printf "%s?%s" $url $parsed.RawQuery -}}{{- end -}}
+  {{- with $parsed.EscapedFragment -}}{{- $url = printf "%s#%s" $url . -}}{{- end -}}
+{{- end -}}
+{{- return $url -}}

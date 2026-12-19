@@ -1,0 +1,14 @@
+{{- $profile := site.Params.profileMode | default dict -}}
+<div class="profile">
+  <div class="profile_inner">
+    {{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}
+    <h1>{{ $profile.title | default site.Title | markdownify }}</h1>
+    <span>{{ with $profile.subtitle }}{{ . | markdownify }}{{ else }}{{ i18n "profile_subtitle" | markdownify }}{{ end }}</span>
+    {{ partial "social_icons.html" . }}
+    <nav class="buttons nav-buttons" aria-label="{{ i18n "page_navigation" }}">
+      {{- range partial "functions/navigation.html" . }}
+      <a class="button" href="{{ .url }}"{{ if .active }} aria-current="page"{{ end }}><span class="button-inner">{{ .name }}</span></a>
+      {{- end }}
+    </nav>
+  </div>
+</div>

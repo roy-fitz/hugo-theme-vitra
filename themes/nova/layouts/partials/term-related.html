@@ -1,0 +1,13 @@
+{{- with .items -}}
+<div class="tag-info-related">
+  <div class="tag-info-related-title">{{ $.title }}</div>
+  <div class="tag-info-related-list">
+    {{- range . }}
+    <a href="{{ .page.RelPermalink }}" class="tag-info-related-item">
+      <span class="tag-info-related-name">{{ .page.LinkTitle }}</span>
+      <span class="tag-info-related-count">{{ .count }}</span>
+    </a>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}

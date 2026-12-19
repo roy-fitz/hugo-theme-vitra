@@ -1,0 +1,8 @@
+{{- if and (.Param "ShowBreadCrumbs" | default true) .Ancestors -}}
+<nav class="breadcrumbs" aria-label="{{ i18n "breadcrumbs" | default "Breadcrumbs" }}">
+  {{- range .Ancestors.Reverse }}
+  <a href="{{ .RelPermalink }}">{{ if .IsHome }}{{ i18n "home" | default "Home" }}{{ else }}{{ .Title }}{{ end }}</a>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  {{- end }}
+</nav>
+{{- end -}}

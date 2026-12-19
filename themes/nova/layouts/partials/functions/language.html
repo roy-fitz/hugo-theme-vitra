@@ -1,0 +1,12 @@
+{{- $defaults := index (dict "zh" (dict "locale" "zh-CN" "label" "中文") "en" (dict "locale" "en-US" "label" "English")) .Lang | default (dict "locale" .Lang "label" .Lang) -}}
+{{- $locale := $defaults.locale -}}{{- $label := $defaults.label -}}{{- $direction := "auto" -}}
+{{- if ge hugo.Version "0.158.0" -}}
+  {{- if and .Locale (ne .Locale .Lang) -}}{{- $locale = .Locale -}}{{- end -}}
+  {{- if and .Label (ne .Label .Lang) -}}{{- $label = .Label -}}{{- end -}}
+  {{- $direction = .Direction | default $direction -}}
+{{- else -}}
+  {{- $locale = .LanguageCode | default .Params.languageLocale | default $locale -}}
+  {{- $label = .LanguageName | default .Params.languageLabel | default $label -}}
+  {{- $direction = .LanguageDirection | default $direction -}}
+{{- end -}}
+{{- return (dict "locale" $locale "label" $label "direction" $direction) -}}

@@ -1,0 +1,66 @@
+.list-header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-rss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius);
+  color: var(--secondary);
+}
+
+.page-rss:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.taxonomy-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.taxonomy-back:hover {
+  color: var(--accent-strong);
+}
+
+.term-related-mobile {
+  display: none;
+}
+
+#page-content:focus-visible,
+#searchComponent:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1200px) {
+  .term-related-mobile {
+    display: block;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+  }
+
+  .term-related-mobile .tag-info-related {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .term-related-mobile .tag-info-related-item {
+    min-height: var(--touch-target);
+  }
+}

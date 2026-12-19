@@ -1,0 +1,81 @@
+baseURL = 'https://example.com/'
+theme = 'nova'
+title = 'Your Blog'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+disableLanguages = ['zh']
+enableRobotsTXT = true
+
+[permalinks]
+  posts = '/:slug/'
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+[markup.highlight]
+  noClasses = false
+  lineNos = true
+[markup.goldmark.parser.attribute]
+  block = true
+
+[params]
+  author = 'Your Name'
+  authorUrl = 'https://example.com'
+  description = 'Tech · Product · Engineering · Growth · Long-termism'
+  mainSections = ['posts']
+  preferChineseHome = false
+  homeRecentPosts = 10
+  defaultTheme = 'auto'
+  disableLangToggle = true
+  siteStartDate = '2026-01-01T00:00:00+00:00'
+  ShowToc = true
+  ShowReadingTime = true
+
+  [params.profileMode]
+    enabled = true
+    title = 'Your Name'
+    subtitle = 'Tech · Product · Engineering · Growth · Long-termism'
+    imageUrl = '/images/avatar.webp'
+    imageTitle = 'Your Name'
+    imageWidth = 120
+    imageHeight = 120
+
+    [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/'
+  [[params.socialIcons]]
+    name = 'email'
+    url = 'mailto:you@example.com'
+  [[params.socialIcons]]
+    name = 'rss'
+    url = ''
+
+  [params.widgets.about]
+    enabled = true
+    content = 'Tech · Product · Engineering · Growth · Long-termism'
+  [params.widgets.quote]
+    remote = false
+    content = 'Build things that last.'
+    author = 'Your Name'
+
+[menu]
+  [[menu.main]]
+    name = 'Home'
+    url = 'https://example.com'
+    weight = 10
+  [[menu.main]]
+    name = 'Posts'
+    url = '/posts/'
+    weight = 20
+  [[menu.main]]
+    name = 'Archives'
+    url = '/archives/'
+    weight = 30
+  [[menu.main]]
+    name = 'Tags'
+    url = '/tags/'
+    weight = 35
+  [[menu.main]]
+    name = 'Search'
+    url = '/search/'
+    weight = 40
+[markup.goldmark.extensions]
+  typographer = false

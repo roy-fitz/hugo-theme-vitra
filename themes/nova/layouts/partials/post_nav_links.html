@@ -1,0 +1,17 @@
+{{- $pages := partial "functions/main-pages.html" . -}}
+{{- if and (gt (len $pages) 1) (in $pages .) }}
+<nav class="paginav" aria-label="{{ i18n "page_navigation" | default "Page navigation" }}">
+  {{- with $pages.Prev . }}
+  <a class="prev" href="{{ .RelPermalink }}">
+    <span class="title">« {{ i18n "prev_page" }}</span>
+    <span>{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+  {{- with $pages.Next . }}
+  <a class="next" href="{{ .RelPermalink }}">
+    <span class="title">{{ i18n "next_page" }} »</span>
+    <span>{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

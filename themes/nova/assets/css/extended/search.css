@@ -1,0 +1,429 @@
+/* 搜索页：紧凑输入、按需帮助与可直接浏览的推荐内容。 */
+.search-component [hidden] {
+  display: none !important;
+}
+
+.search-component .searchbox {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.search-component .search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-component .searchbox input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding-block: 0.75rem;
+  padding-inline: 1rem 3.25rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 独立清空按钮替代浏览器的内置取消控件，避免出现两个入口。 */
+.search-component .searchbox input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.search-component .searchbox input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-component .search-clear {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  color: var(--secondary);
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+}
+
+.search-component .search-clear:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.search-component .search-button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.search-component .search-button:hover {
+  background: var(--accent-strong);
+}
+
+.search-component .search-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.search-component .search-guidance {
+  margin-bottom: 0.75rem;
+  color: var(--secondary);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.search-component .search-hint {
+  margin: 0;
+}
+
+.search-component .search-help summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.search-component .search-help summary:hover,
+.search-component .search-help[open] summary {
+  color: var(--accent-strong);
+}
+
+.search-component .search-tips-list {
+  margin: 0 0 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.search-component .search-tips-list li + li {
+  margin-top: 0.35rem;
+}
+
+.search-component .search-status {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 更新期间只提示状态；旧结果不透明化、不隐藏，避免闪烁与焦点跳动。 */
+.search-component[data-search-state="loading"] .search-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.search-component .search-retry {
+  margin-bottom: 1rem;
+}
+
+.search-component .search-empty-help {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  color: var(--secondary);
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.search-component .search-empty-help p {
+  margin: 0;
+}
+
+.search-component .search-empty-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.search-component .search-empty-links a,
+.search-component .search-view-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.search-component .search-empty-links a:hover,
+.search-component .search-view-all:hover {
+  color: var(--accent-strong);
+}
+
+.search-component .search-section {
+  margin-bottom: 1.5rem;
+}
+
+.search-component .search-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.45rem;
+  color: var(--primary);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.search-component .search-section-title svg {
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+.search-component .search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.search-component .search-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--touch-target);
+  max-width: 100%;
+  padding: 0.35rem 0.75rem;
+  color: var(--secondary);
+  background: var(--surface-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.search-component .search-tag:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.search-component .search-tag sup {
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.search-component .search-recent-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.search-component .search-recent-entry {
+  margin: 0;
+}
+
+.search-component .search-recent-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--touch-target);
+  padding: 0.65rem 0.85rem;
+  background: var(--entry);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--content-radius);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.search-component .search-recent-link:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.search-component .search-recent-title {
+  min-width: 0;
+  color: var(--primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.search-component .search-recent-meta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--secondary);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.search-component .search-recent-divider {
+  opacity: 0.6;
+}
+
+.search-component .search-view-all {
+  margin-top: 0.35rem;
+}
+
+/* 结果渲染契约：链接内标题、命中摘要及日期/标签/分类元数据。 */
+.search-component .searchResults {
+  margin-top: 0;
+  padding: 0;
+}
+
+.search-component .searchResults .search-result {
+  display: block;
+  padding: 0;
+  transition: border-color 0.2s ease;
+}
+
+.search-component .searchResults .search-result:hover,
+.search-component .searchResults .search-result:focus-within {
+  transform: none;
+  border-color: var(--accent-border);
+}
+
+.search-component .search-result-link {
+  display: block;
+  position: relative;
+  padding-block: 0.85rem;
+  padding-inline: 0.9rem 2.25rem;
+  border-radius: inherit;
+  text-decoration: none;
+}
+
+.search-component .search-result-link::after {
+  content: "»";
+  position: absolute;
+  inset-inline-end: 0.85rem;
+  top: 0.75rem;
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+[dir="rtl"] .search-component .search-result-link::after {
+  content: "«";
+}
+
+.search-component .search-result-title,
+.search-component .search-result-summary {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.search-component .search-result-title {
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.search-component .search-result-summary {
+  margin-top: 0.35rem;
+  color: var(--secondary);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.search-component .search-result-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.6rem;
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.search-component .search-result-date {
+  white-space: nowrap;
+}
+
+.search-component .search-result-taxonomy {
+  max-width: 100%;
+  padding: 0.1rem 0.45rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+/* 命中高亮用低饱和 accent，避免默认荧光黄；正文仍保持足够对比。 */
+.search-component .search-result-link mark {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-radius: 0.15em;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.search-component .searchbox input:focus-visible,
+.search-component button:focus-visible,
+.search-component a:focus-visible,
+.search-component summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 窄屏搜索页顺序沿用 sidebar.css 的通用规则（导航在前、页面标题在后），此处不再重复定义。 */
+
+@media (max-width: 600px) {
+  .search-component .search-button {
+    padding-inline: 0.85rem;
+  }
+
+  .search-component .search-recent-link {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .search-component .search-recent-meta {
+    flex-wrap: wrap;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-component .search-tag,
+  .search-component .search-recent-link,
+  .search-component .searchResults .search-result {
+    transition: none;
+  }
+}

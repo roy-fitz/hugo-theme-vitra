@@ -1,0 +1,48 @@
+<header class="header">
+  <nav class="header-nav">
+    <div class="logo">
+      {{- $label := site.Params.label.text | default site.Title | default "Nova" -}}
+      <a href="{{ site.Home.RelPermalink }}" accesskey="h" title="{{ $label }}">
+        {{- with site.Params.label.icon -}}
+          {{- $resolved := partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true) -}}
+          {{- $source := $resolved.RelPermalink -}}
+          {{- $height := math.Max 1 (site.Params.label.iconHeight | default 30 | int) | int -}}
+          {{- $width := 0 -}}
+          {{- with $resolved.Resource -}}
+            {{- if in (slice "jpeg" "png" "gif" "tiff" "bmp" "webp") .MediaType.SubType -}}
+              {{- $height = math.Min $height .Height | int -}}
+              {{- $width = math.Max 1 (math.Round (mul (div (float .Width) .Height) $height)) | int -}}
+              {{- if and (or hugo.IsProduction (eq site.Params.env "production")) (ne .MediaType.SubType "gif") (lt $height .Height) (not (findRE `[?#]` $source)) -}}
+                {{- $source = (.Resize (printf "x%d" $height)).RelPermalink -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+          {{- partial "templates/image.html" (dict "src" $source "alt" "" "height" $height "width" $width) -}}
+        {{- else -}}
+          {{- if hasPrefix (site.Params.label.iconSVG | default "") "<svg" -}}{{ site.Params.label.iconSVG | safeHTML }}{{- end -}}
+        {{- end -}}
+        {{- $label -}}
+      </a>
+      {{- if or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) .Translations) }}
+      <div class="logo-switches">
+        {{- if not site.Params.disableThemeToggle }}
+        <button type="button" id="theme-toggle" class="theme-toggle" accesskey="t" title="{{ i18n "toggle_theme" }}" aria-label="{{ i18n "toggle_theme" }}">
+          <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        </button>
+        {{- end }}
+        {{- if not site.Params.disableLangToggle }}
+          {{- with .Translations }}
+          <ul class="lang-menu">
+            {{- range . }}
+            {{- $language := partial "functions/language.html" .Language }}
+            <li><a href="{{ partial "functions/language-link.html" . }}" title="{{ .Language.Params.languageAltTitle | default $language.label }}" aria-label="{{ $language.label }}" hreflang="{{ .Lang }}" data-language="{{ .Lang }}">{{ if site.Params.displayFullLangName }}{{ $language.label | emojify }}{{ else }}{{ .Lang | title }}{{ end }}</a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </nav>
+</header>

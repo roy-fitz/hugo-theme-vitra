@@ -1,0 +1,7 @@
+{{- if not (.Get "summary") -}}
+  {{- warnf "missing value for param 'summary': %s" .Position -}}
+{{- end -}}
+<details{{ if eq (printf "%v" (.Get "openByDefault")) "true" }} open{{ end }}>
+  <summary>{{ .Get "summary" | markdownify }}</summary>
+  {{ .Page.RenderString (dict "display" "block") .Inner }}
+</details>

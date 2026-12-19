@@ -1,0 +1,178 @@
+{{- define "main" }}
+{{- $taxonomy := .Data.Plural | default .Type }}
+{{- $taxonomyLabel := $taxonomy }}
+{{- with .Parent }}{{ $taxonomyLabel = .LinkTitle }}{{ end }}
+{{- if eq $taxonomy "tags" }}
+  {{- $taxonomyLabel = i18n "nav_tags" | default "Tags" }}
+{{- else if eq $taxonomy "categories" }}
+  {{- $taxonomyLabel = i18n "nav_categories" | default "Categories" }}
+{{- end }}
+{{- $labelData := dict "Taxonomy" $taxonomyLabel }}
+{{- $infoLabel := i18n "term_info_title" $labelData | default (printf "%s info" $taxonomyLabel) }}
+{{- $relatedLabel := i18n "term_related_title" $labelData | default (printf "Related %s" $taxonomyLabel) }}
+{{- $allLabel := i18n "term_all" $labelData | default (printf "View all %s" $taxonomyLabel) }}
+{{- $filterLabel := i18n "term_filter_placeholder" | default "Filter titles on this page..." }}
+{{- $emptyLabel := i18n "term_empty" | default "No posts in this term yet." }}
+{{- $statusLabel := i18n "term_filter_status" (dict "Visible" "{visible}" "Total" "{total}") | default "Showing {visible} of {total} posts on this page." }}
+{{- /* 与 head 共用过滤集合及分页，统计仍基于全部可见文章。 */}}
+{{- $pages := partial "functions/list-pages.html" . }}
+{{- $paginator := (partial "functions/pagination.html" .).paginator }}
+{{- $totalPosts := len $pages }}
+
+{{- /* One pass over visible posts: keep actual term Pages, count each co-occurrence once. */}}
+{{- $related := newScratch }}
+{{- range $pages }}
+  {{- range .GetTerms $taxonomy | uniq }}
+    {{- $key := .RelPermalink }}
+    {{- if ne $key $.RelPermalink }}
+      {{- $count := 0 }}
+      {{- with $related.Get $key }}{{ $count = .count }}{{ end }}
+      {{- $related.Set $key (dict "page" . "count" (add $count 1)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $sortedRelated := first 8 (sort $related.Values "count" "desc") }}
+
+{{- /* Empty terms have no date range; never index an empty Pages collection. */}}
+{{- $oldestYear := "" }}
+{{- $newestYear := "" }}
+{{- range $pages.ByDate }}
+  {{- if not .Date.IsZero }}
+    {{- if not $oldestYear }}{{ $oldestYear = .Date.Format "2006" }}{{ end }}
+    {{- $newestYear = .Date.Format "2006" }}
+  {{- end }}
+{{- end }}
+{{- $totalReadingTime := 0 }}
+{{- range $pages }}
+  {{- $totalReadingTime = add $totalReadingTime .ReadingTime }}
+{{- end }}
+
+<div class="page-with-sidebar" data-term-page>
+  <header class="page-header">
+    {{- with .Parent }}{{ if eq .Kind "taxonomy" }}<a href="{{ .RelPermalink }}" class="taxonomy-back">{{ $allLabel }}</a>{{ end }}{{ end }}
+    <h1 class="tag-header-title">
+      <span class="tag-header-badge">
+        {{- if eq $taxonomy "tags" }}<span class="tag-header-hash" aria-hidden="true">#</span>{{ end }}
+        <span class="tag-header-name">{{ .Title }}</span>
+      </span>
+      {{ partial "rss-link.html" . }}
+    </h1>
+    <div class="tag-header-meta">
+      <span class="tag-header-count">{{ i18n "tag_header_posts_format" $totalPosts | default (printf "%d posts" $totalPosts) }}</span>
+      {{- if $totalReadingTime }}
+      <span class="tag-header-sep">·</span>
+      <span class="tag-header-time">{{ i18n "tag_header_reading_time_format" $totalReadingTime | default (printf "~%d min read" $totalReadingTime) }}</span>
+      {{- end }}
+      {{- if and $oldestYear $newestYear }}
+      <span class="tag-header-sep">·</span>
+      <span class="tag-header-range">{{ $oldestYear }} – {{ $newestYear }}</span>
+      {{- end }}
+    </div>
+    {{- with .Description }}
+    <div class="post-description tag-header-desc">{{ . | markdownify }}</div>
+    {{- end }}
+  </header>
+
+  {{- partial "sidebar_profile.html" . -}}
+
+  <div class="content-right" id="page-content" tabindex="-1">
+    <div data-taxonomy-controls hidden>
+      <div class="tag-search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tag-search-icon" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="termFilter" class="tag-search-input" placeholder="{{ $filterLabel }}" autocomplete="off" aria-label="{{ $filterLabel }}" aria-describedby="termFilterScope" aria-controls="termEntries">
+      </div>
+      <p class="term-filter-scope" id="termFilterScope">{{ i18n "term_filter_scope" | default "Only titles on this page are filtered. Other pages are not searched." }}</p>
+    </div>
+    <div class="taxonomy-filter-status" id="termFilterStatus" role="status" aria-live="polite" aria-atomic="true" data-format="{{ $statusLabel }}">
+      <p data-filter-count hidden></p>
+      <p class="tag-search-empty" id="termFilterEmpty" data-empty="{{ $emptyLabel }}" data-no-match="{{ i18n "term_filter_empty" | default "No matching titles on this page." }}"{{ if $paginator.Pages }} hidden{{ end }}>{{ $emptyLabel }}</p>
+    </div>
+
+    {{- if .Content }}
+    <div class="post-content md-content">
+      {{- if not (.Param "disableAnchoredHeadings") }}{{ partial "anchored_headings.html" .Content -}}{{ else }}{{ .Content }}{{ end }}
+    </div>
+    {{- end }}
+
+    <div id="termEntries">
+      {{- range $paginator.Pages }}
+      <article class="post-entry tag-entry" data-title="{{ .Title | plainify }}">
+        {{- $isHidden := .Param "cover.hidden" | default false }}
+        {{- if ne (.Param "cover.hiddenInList") nil }}
+          {{- $isHidden = .Param "cover.hiddenInList" }}
+        {{- end }}
+        {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+        <header class="entry-header">
+          <h2 class="entry-hint-parent">
+            {{- .Title }}
+            {{- if .Draft }}
+            <span class="entry-hint" title="{{ i18n "draft" }}" aria-label="{{ i18n "draft" }}">
+              <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+                <path d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+              </svg>
+            </span>
+            {{- end }}
+          </h2>
+        </header>
+        {{- if ne (.Param "hideSummary") true }}
+        {{- with partial "functions/summary.html" . }}<div class="entry-content"><p>{{ . }}</p></div>{{ end }}
+        {{- end }}
+        {{- if not (.Param "hideMeta") }}
+        <footer class="entry-footer">
+          <div class="entry-meta">{{- partial "post_meta.html" . -}}</div>
+          {{- with .GetTerms $taxonomy }}
+          <div class="entry-tags">
+            {{- range . }}
+            <a href="{{ .RelPermalink }}" class="entry-tag{{ if eq .RelPermalink $.RelPermalink }} entry-tag-current{{ end }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+            {{- end }}
+          </div>
+          {{- end }}
+        </footer>
+        {{- end }}
+        <a class="entry-link" aria-label="{{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+      </article>
+      {{- end }}
+    </div>
+
+    {{ partial "pagination.html" (dict "paginator" $paginator "page" .) }}
+    {{- if $sortedRelated }}
+    <section class="term-related-mobile" aria-label="{{ $relatedLabel }}">
+      {{ partial "term-related.html" (dict "items" $sortedRelated "title" $relatedLabel) }}
+    </section>
+    {{- end }}
+  </div>
+
+  <aside class="toc-right tag-info-sidebar">
+    <div class="toc-inner tag-info-card">
+      <div class="tag-info-title"><span>{{ $infoLabel }}</span></div>
+      <div class="tag-info-stats">
+        <div class="tag-info-stat">
+          <span class="tag-info-stat-value">{{ $totalPosts }}</span>
+          <span class="tag-info-stat-label">{{ i18n "tag_info_posts_label" | default "posts" }}</span>
+        </div>
+        <div class="tag-info-stat">
+          <span class="tag-info-stat-value">{{ $totalReadingTime }}</span>
+          <span class="tag-info-stat-label">{{ i18n "tag_info_minutes_label" | default "min read" }}</span>
+        </div>
+        {{- with $newestYear }}
+        <div class="tag-info-stat">
+          <span class="tag-info-stat-value tag-info-stat-year">{{ . }}</span>
+          <span class="tag-info-stat-label">{{ i18n "tag_info_latest_label" | default "Latest" }}</span>
+        </div>
+        {{- end }}
+      </div>
+
+      {{ partial "term-related.html" (dict "items" $sortedRelated "title" $relatedLabel) }}
+    </div>
+  </aside>
+
+  {{- $script := resources.Get "js/taxonomy.js" | resources.Minify }}
+  {{- if not site.Params.assets.disableFingerprinting }}
+    {{- $script = $script | fingerprint }}
+  {{- end }}
+  <script defer src="{{ $script.RelPermalink }}"{{ with $script.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>
+</div>
+{{- end }}{{- /* end main */ -}}

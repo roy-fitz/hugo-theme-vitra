@@ -1,0 +1,36 @@
+{{- $publisher := dict "@type" (site.Params.schema.publisherType | default "Organization") "name" site.Title "url" site.Home.Permalink -}}
+{{- with site.Params.assets.favicon -}}
+  {{- $logo := partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true) -}}
+  {{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" $logo.Permalink)) -}}
+{{- end -}}
+{{- if .IsHome -}}
+  {{- $sameAs := site.Params.schema.sameAs | default slice -}}
+  {{- if not $sameAs -}}{{- range site.Params.socialIcons -}}{{- if and (ne .name "rss") (strings.HasPrefix .url "https://") -}}{{- $sameAs = $sameAs | append .url -}}{{- end -}}{{- end -}}{{- end -}}
+  {{- $schema := merge $publisher (dict "@context" "https://schema.org" "description" (site.Params.description | default (i18n "site_description") | plainify) "sameAs" $sameAs) -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- else if ne .Kind "404" -}}
+  {{- $items := slice -}}
+  {{- range .Ancestors.Reverse -}}{{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" (partial "functions/page-title.html" .) "item" .Permalink) -}}{{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" (partial "functions/page-title.html" .) "item" .Permalink) -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}</script>
+  {{- if and .IsPage (not (in (slice "search" "archives") .Layout)) -}}
+    {{- $language := partial "functions/language.html" .Language -}}
+    {{- $schema := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" (.Title | plainify) "name" (.Title | plainify) "description" (.Description | default (partial "functions/summary.html" .) | plainify | htmlUnescape) "wordCount" .WordCount "inLanguage" $language.locale "keywords" (.Params.keywords | default .Params.tags | default slice) "mainEntityOfPage" (dict "@type" "WebPage" "@id" (partial "templates/_funcs/canonical-url.html" .)) "publisher" $publisher -}}
+    {{- if not .PublishDate.IsZero -}}{{- $schema = merge $schema (dict "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")) -}}{{- end -}}
+    {{- if not .Lastmod.IsZero -}}{{- $schema = merge $schema (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}{{- end -}}
+    {{- with partial "templates/_funcs/get-page-images.html" . -}}
+      {{- $schema = merge $schema (dict "image" ((index . 0).Permalink)) -}}
+    {{- end -}}
+    {{- $authors := slice -}}
+    {{- with (.Params.author | default site.Params.author) -}}
+      {{- $values := slice . -}}{{- if reflect.IsSlice . -}}{{- $values = . -}}{{- end -}}
+      {{- range $values -}}
+        {{- $author := dict "@type" "Person" "name" . -}}
+        {{- if reflect.IsMap . -}}{{- $author = dict "@type" "Person" "name" .name -}}{{- with .url -}}{{- $author = merge $author (dict "url" .) -}}{{- end -}}{{- end -}}
+        {{- $authors = $authors | append $author -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $authors -}}{{- $schema = merge $schema (dict "author" .) -}}{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+  {{- end -}}
+{{- end -}}

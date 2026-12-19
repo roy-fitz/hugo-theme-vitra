@@ -1,0 +1,17 @@
+# 仓库预览：hugo server -D；不需要 themes 软链。
+baseURL = 'https://example.org/'
+title = 'Nova'
+defaultContentLanguage = 'zh'
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = true
+enableRobotsTXT = true
+contentDir = 'exampleSite/content'
+staticDir = 'exampleSite/static'
+
+[build]
+  noJSConfigInAssets = true # 不将编辑器辅助文件写回主题源码。
+
+# 站点个性化信息请在安装站点配置，不放入主题预览默认参数。
+
+# 此预览不显示 ICP/公安备案；仅使用者主动配置 params.footer 时显示。
+# 不在主题根配置放 languages.*.params，避免被安装站点作为主题语言默认值继承。

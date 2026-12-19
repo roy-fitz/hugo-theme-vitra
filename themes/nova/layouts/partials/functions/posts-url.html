@@ -1,0 +1,4 @@
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- $url := "" -}}
+{{- with site.GetPage (index $sections 0) -}}{{- $url = .RelPermalink -}}{{- end -}}
+{{- return $url -}}

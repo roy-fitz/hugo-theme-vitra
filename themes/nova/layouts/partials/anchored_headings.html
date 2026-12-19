@@ -1,0 +1,4 @@
+{{- /* 保留标题原有属性；锚点可由键盘与读屏使用。 */ -}}
+{{- $label := i18n "heading_permalink" | default "Link to this heading" | htmlEscape -}}
+{{- $anchor := printf `${1}<a class="anchor" aria-label="%s" href="#${3}">#</a>${4}` $label -}}
+{{- . | replaceRE `(?s)(<h([1-6])\b[^>]*\bid="([^"]+)"[^>]*>.*?)(</h[1-6]>)` $anchor | safeHTML -}}

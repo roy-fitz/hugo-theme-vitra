@@ -1,0 +1,28 @@
+{{- $page := .cxt -}}
+{{- if and $page.Params.cover.image (not .isHidden) -}}
+  {{- $single := .IsSingle -}}
+  {{- $link := and site.Params.cover.linkFullImages $single -}}
+  {{- $responsive := ne ($page.Param "cover.responsiveImages") false -}}
+  {{- $alt := $page.Params.cover.alt | default ($page.Params.cover.caption | plainify) -}}
+  {{- with first 1 (partial "templates/_funcs/get-page-images.html" $page) -}}{{- range . -}}
+<figure class="entry-cover">
+  {{ if $link }}<a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer">{{ end }}
+  {{- $attributes := dict "src" .RelPermalink "alt" $alt "loading" (cond $single "eager" "lazy") "decoding" "async" -}}
+  {{- with .Image -}}
+    {{- if in (slice "jpeg" "png" "webp" "gif" "tiff" "bmp") .MediaType.SubType -}}
+      {{- $attributes = merge $attributes (dict "width" .Width "height" .Height) -}}
+      {{- $url := urls.Parse $attributes.src -}}
+      {{- if and $responsive hugo.IsProduction (ne .MediaType.SubType "gif") (not $url.RawQuery) (not $url.Fragment) -}}
+        {{- $image := . -}}{{- $sources := slice -}}
+        {{- range slice 360 480 720 1080 1500 -}}{{- if lt . $image.Width -}}{{- $small := $image.Resize (printf "%dx" .) -}}{{- $sources = $sources | append (printf "%s %dw" $small.RelPermalink .) -}}{{- end -}}{{- end -}}
+        {{- $sources = $sources | append (printf "%s %dw" .RelPermalink .Width) -}}
+        {{- $attributes = merge $attributes (dict "srcset" (delimit $sources ", ") "sizes" "(max-width: 768px) 100vw, 800px") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- partial "templates/image.html" $attributes -}}
+  {{ if $link }}</a>{{ end }}
+  {{ if $single }}{{ with $page.Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}{{ end }}
+</figure>
+  {{- end -}}{{- end -}}
+{{- end -}}

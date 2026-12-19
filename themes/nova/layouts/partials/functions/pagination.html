@@ -1,0 +1,7 @@
+{{- /* 只对主题实际分页的页面初始化；重复调用 .Paginate 使用同一个集合。 */ -}}
+{{- $result := dict "number" 1 -}}
+{{- if or (in (slice "section" "term") .Kind) (and .IsHome (not .Site.Params.profileMode.enabled)) -}}
+  {{- $paginator := .Paginate (partial "functions/list-pages.html" .) -}}
+  {{- $result = dict "number" $paginator.PageNumber "paginator" $paginator -}}
+{{- end -}}
+{{- return $result -}}

@@ -1,0 +1,9 @@
+{{- $names := slice -}}
+{{- with (.Params.author | default site.Params.author) -}}
+  {{- $authors := slice . -}}{{- if reflect.IsSlice . -}}{{- $authors = . -}}{{- end -}}
+  {{- range $authors -}}
+    {{- $name := . -}}{{- if reflect.IsMap . -}}{{- $name = .name | default "" -}}{{- end -}}
+    {{- with $name -}}{{- $names = $names | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $names ", " -}}

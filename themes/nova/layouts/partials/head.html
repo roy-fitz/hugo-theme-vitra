@@ -1,0 +1,76 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $production := or hugo.IsProduction (eq site.Params.env "production") -}}
+{{- $pagination := partial "functions/pagination.html" . -}}
+{{- if and $production (ne .Params.robotsNoIndex true) (ne .Kind "404") (ne .Layout "search") }}
+<meta name="robots" content="index, follow">
+{{- else }}<meta name="robots" content="noindex, follow">{{ end }}
+{{- $defaultSite := partial "functions/default-site.html" . -}}
+{{- if and .IsHome (eq $pagination.number 1) (site.Params.preferChineseHome | default true) hugo.IsMultilingual (eq .Lang $defaultSite.Language.Lang) (ne .Lang "zh") -}}
+  {{- range .AllTranslations -}}{{- if eq .Lang "zh" }}
+<script>(function(){
+  var url=new URL(location.href),language={{ $defaultSite.Language.Lang | jsonify | safeJS }};
+  if(url.searchParams.get('nova-lang')===language){
+    try{sessionStorage.setItem('nova-lang-pref',language);}catch(e){}
+    url.searchParams.delete('nova-lang');
+    try{history.replaceState(history.state,'',url.href);}catch(e){}
+    return;
+  }
+  try{if(sessionStorage.getItem('nova-lang-pref'))return;}catch(e){return;}
+  location.replace({{ .Permalink | jsonify | safeJS }});
+})();</script>
+  {{- end -}}{{- end -}}
+{{- end }}
+<title>{{ if not .IsHome }}{{ with partial "functions/page-title.html" . }}{{ . }} | {{ end }}{{ end }}{{ site.Title }}{{ if gt $pagination.number 1 }} · {{ i18n "page_number" (dict "Number" $pagination.number) }}{{ end }}</title>
+{{- $description := .Description | default (partial "functions/summary.html" .) | default site.Params.description | default (i18n "site_description") -}}
+<meta name="description" content="{{ $description | plainify | htmlUnescape | truncate 180 }}">
+<meta name="author" content="{{ partial "author.html" . }}">
+{{ with (.Params.keywords | default site.Params.keywords) }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+<link rel="canonical" href="{{ partial "templates/_funcs/canonical-url.html" . }}">
+{{- /* 不将不同语言的第 N 页当作同一组文章；仅第一页声明语言替代关系。 */ -}}
+{{- if eq $pagination.number 1 -}}
+  {{- range .AllTranslations }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">{{ end }}
+  {{- range .AllTranslations -}}{{- if eq .Lang $defaultSite.Language.Lang }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}
+{{- end }}
+{{- range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ .Name }}">{{ end }}
+{{- range $provider, $name := dict "google" "google-site-verification" "yandex" "yandex-verification" "bing" "msvalidate.01" "naver" "naver-site-verification" -}}
+  {{- with index (site.Params.analytics | default dict) $provider -}}{{ with .SiteVerificationTag }}<meta name="{{ $name }}" content="{{ . }}">{{ end }}{{ end }}
+{{- end }}
+
+{{- $common := resources.Match "css/common/*.css" | resources.Concat "assets/css/common.css" -}}
+{{- $core := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/includes/chroma-styles.css") (resources.Get "css/includes/chroma-mod.css") (resources.Get "css/core/zmedia.css") | resources.Concat "assets/css/core.css" | resources.Minify -}}
+{{- $extended := resources.Match "css/extended/*.css" | resources.Concat "assets/css/extended.css" | resources.Minify -}}
+{{- $style := slice (resources.Get "css/core/license.css") $core $extended | resources.Concat "assets/css/stylesheet.css" -}}
+{{- if not site.Params.assets.disableFingerprinting -}}{{- $style = $style | fingerprint -}}{{- end }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if not site.Params.assets.disableFingerprinting }} integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
+
+{{- if eq .Layout "search" -}}
+  {{- $searchCode := resources.Get "js/fastsearch.js" | js.Build | resources.Minify -}}
+  {{- $search := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/license.js") $searchCode | resources.Concat "assets/js/search.js" -}}
+  {{- if not site.Params.assets.disableFingerprinting -}}{{- $search = $search | fingerprint -}}{{- end }}
+<script defer src="{{ $search.RelPermalink }}"{{ if not site.Params.assets.disableFingerprinting }} integrity="{{ $search.Data.Integrity }}" crossorigin="anonymous"{{ end }}></script>
+{{- end }}
+{{- with site.Params.assets.favicon }}<link rel="icon" href="{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true)).RelPermalink }}">{{ end }}
+{{- with site.Params.assets.favicon16x16 }}<link rel="icon" type="image/png" sizes="16x16" href="{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true)).RelPermalink }}">{{ end }}
+{{- with site.Params.assets.favicon32x32 }}<link rel="icon" type="image/png" sizes="32x32" href="{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true)).RelPermalink }}">{{ end }}
+{{- with site.Params.assets.apple_touch_icon }}<link rel="apple-touch-icon" href="{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true)).RelPermalink }}">{{ end }}
+{{- with site.Params.assets.safari_pinned_tab }}<link rel="mask-icon" href="{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true)).RelPermalink }}">{{ end }}
+<meta name="theme-color" content="{{ site.Params.assets.theme_color | default "#2e2e33" }}">
+<meta name="msapplication-TileColor" content="{{ site.Params.assets.msapplication_TileColor | default "#2e2e33" }}">
+<script>
+(function(){
+  var preference={{ site.Params.defaultTheme | default "auto" | jsonify | safeJS }};
+  {{ if not site.Params.disableThemeToggle }}try{var saved=localStorage.getItem('pref-theme');if(saved==='auto'||saved==='light'||saved==='dark')preference=saved;}catch(e){}{{ end }}
+  if(preference!=='light'&&preference!=='dark')preference='auto';
+  document.documentElement.dataset.themePreference=preference;
+  document.documentElement.dataset.theme=preference==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):preference;
+})();
+</script>
+<noscript><style>#theme-toggle,.top-link{display:none}</style></noscript>
+{{ partial "extend_head.html" . }}
+{{- if $production -}}
+  {{ partial "google_analytics.html" . }}
+  {{ partial "templates/opengraph.html" . }}
+  {{ partial "templates/twitter_cards.html" . }}
+  {{ partial "templates/schema_json.html" . }}
+{{- end -}}

@@ -1,0 +1,95 @@
+
+{{- $authorEmail := "" }}
+{{- with site.Params.author }}
+  {{- if reflect.IsMap . }}
+    {{- with .email }}
+      {{- $authorEmail = . }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- $authorName := "" }}
+{{- with site.Params.author }}
+  {{- if reflect.IsMap . }}
+    {{- with .name }}
+      {{- $authorName = . }}
+    {{- end }}
+  {{- else }}
+    {{- $authorName  = . }}
+  {{- end }}
+{{- end }}
+
+{{- $pages := .RegularPages }}
+{{- if .IsHome }}
+  {{- $pages = site.RegularPages }}
+{{- else if .IsSection }}
+  {{- $pages = .RegularPagesRecursive }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- range .Pages }}{{ $pages = union $pages .RegularPages }}{{ end }}
+{{- end }}
+{{- $pages = $pages.ByDate.Reverse }}
+{{- /* Filter before limiting so non-content pages never consume feed slots. */}}
+{{- $pages = where $pages "Layout" "not in" (slice "search" "archives") -}}
+{{- $pages = where $pages "Params.hiddenInRss" "!=" true -}}
+{{- $limit := site.Config.Services.RSS.Limit }}
+{{- if ge $limit 1 }}
+{{- $pages = $pages | first $limit }}
+{{- end }}
+{{- /* 频道元数据：标题沿用「页面标题 on 站点标题」，描述优先使用当前语言/站点的真实描述。 */ -}}
+{{- $channelTitle := site.Title -}}
+{{- if and .Title (ne .Title site.Title) -}}
+  {{- $channelTitle = printf "%s on %s" .Title site.Title -}}
+{{- end -}}
+{{- $channelDescription := .Description | default site.Params.description | default (i18n "site_description") -}}
+{{- /* 作者信息拼接一次，managingEditor/webMaster/author 共用。 */ -}}
+{{- $authorInfo := "" -}}
+{{- with $authorEmail -}}
+  {{- $authorInfo = . -}}
+  {{- with $authorName -}}{{- $authorInfo = printf "%s (%s)" $authorInfo . -}}{{- end -}}
+{{- end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    {{- /* 动态文本与地址统一用 transform.HTMLEscape 做一次 XML 转义，& 与尖括号不再破坏文档。 */}}
+    <title>{{ $channelTitle | transform.HTMLEscape | safeHTML }}</title>
+    <link>{{ .Permalink | transform.HTMLEscape | safeHTML }}</link>
+    <description>{{ $channelDescription | transform.HTMLEscape | safeHTML }}</description>
+    {{- with site.Params.images }}
+    <image>
+      <title>{{ site.Title | transform.HTMLEscape | safeHTML }}</title>
+      <url>{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" (index . 0) "siteRelative" true)).Permalink | transform.HTMLEscape | safeHTML }}</url>
+      <link>{{ site.Home.Permalink | transform.HTMLEscape | safeHTML }}</link>
+    </image>
+    {{- end }}
+    <generator>Hugo</generator>
+    <language>{{ (partial "functions/language.html" site.Language).locale | transform.HTMLEscape | safeHTML }}</language>{{ with $authorEmail }}
+    <managingEditor>{{ $authorInfo | transform.HTMLEscape | safeHTML }}</managingEditor>{{ end }}{{ with $authorEmail }}
+    <webMaster>{{ $authorInfo | transform.HTMLEscape | safeHTML }}</webMaster>{{ end }}{{ with site.Copyright }}
+    <copyright>{{ . | markdownify | plainify | strings.TrimPrefix "© " | transform.HTMLEscape | safeHTML }}</copyright>{{ end }}
+    {{- /* Only emitted items determine the build date; an empty feed has none. */}}
+    {{- with $pages }}
+      {{- range first 1 .ByLastmod.Reverse }}
+        {{- if not .Lastmod.IsZero }}
+    <lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink | transform.HTMLEscape | safeHTML }}" rel="self" type="{{ .MediaType.Type | transform.HTMLEscape | safeHTML }}" />
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title | transform.HTMLEscape | safeHTML }}</title>
+      <link>{{ .Permalink | transform.HTMLEscape | safeHTML }}</link>
+      {{- if not .PublishDate.IsZero }}<pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}
+      {{- with $authorEmail }}<author>{{ $authorInfo | transform.HTMLEscape | safeHTML }}</author>{{ end }}
+      <guid>{{ .Permalink | transform.HTMLEscape | safeHTML }}</guid>
+      {{- /* Escape the HTML payload once for XML, not once in a with and again on output. */}}
+      <description>{{ .Description | default (partial "functions/summary.html" .) | transform.HTMLEscape | safeHTML }}</description>
+      {{- if and site.Params.ShowFullTextinRSS .Content }}
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (replace .Content "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

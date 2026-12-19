@@ -1,0 +1,72 @@
+.main {
+    position: relative;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: auto;
+    padding: var(--gap);
+}
+
+.page-header h1 {
+    font-size: 40px;
+}
+
+.pagination {
+    display: flex;
+}
+
+.pagination a {
+    color: var(--accent-contrast);
+    font-size: 13px;
+    line-height: 36px;
+    background: var(--accent);
+    border-radius: calc(36px / 2);
+    padding: 0 16px;
+}
+
+.pagination .next {
+    margin-inline-start: auto;
+}
+
+
+.social-icons a {
+    display: inline-flex;
+    padding: 10px;
+}
+
+.social-icons a svg {
+    height: 26px;
+    width: 26px;
+}
+
+code {
+    direction: ltr;
+}
+
+div.highlight,
+pre {
+    position: relative;
+}
+
+.code-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 8px;
+    background: var(--code-block-bg);
+    border-radius: var(--radius) var(--radius) 0 0;
+    white-space: normal;
+}
+
+.copy-code {
+    display: block;
+    min-height: 32px;
+    max-width: 100%;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 4px 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    user-select: none;
+}

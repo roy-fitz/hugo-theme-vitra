@@ -1,0 +1,13 @@
+{{- if .IsTranslated -}}
+  <div class="post-meta-translations">
+    {{- $label := i18n "translations" | default "Translations" -}}
+    {{- if in (slice "en" "zh") (index (split (lower site.Language.Lang) "-") 0) -}}{{- $label = i18n "language" -}}{{- end -}}
+    <span>{{ $label }}</span>
+    <ul class="i18n_list">
+      {{- range .Translations -}}
+        {{- $language := partial "functions/language.html" .Language -}}
+        <li><a href="{{ partial "functions/language-link.html" . }}" data-language="{{ .Lang }}" hreflang="{{ .Lang }}">{{ if site.Params.displayFullLangName }}{{ $language.label | emojify }}{{ else }}{{ .Lang | title }}{{ end }}</a></li>
+      {{- end -}}
+    </ul>
+  </div>
+{{- end -}}

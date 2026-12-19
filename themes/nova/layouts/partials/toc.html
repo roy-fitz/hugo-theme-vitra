@@ -1,0 +1,12 @@
+{{- /* 单个目录 DOM：桌面侧栏、窄屏正文前的原生折叠入口。 */ -}}
+{{- $toc := .TableOfContents -}}
+{{- if eq (.Param "UseHugoToc") false -}}
+  {{- /* 全层级模式交给 Hugo 生成合法嵌套，避免正则解析标题和重复 ID。 */ -}}
+  {{- $toc = .Fragments.ToHTML 1 6 false -}}
+{{- end -}}
+{{- if findRE `<a\s[^>]*href=` $toc 1 -}}
+<details class="toc-details">
+  <summary class="toc-title">{{ i18n "toc" | default "Table of Contents" }}</summary>
+  <div class="toc-inner">{{ $toc | safeHTML }}</div>
+</details>
+{{- end -}}

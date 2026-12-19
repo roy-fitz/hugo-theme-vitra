@@ -1,0 +1,13 @@
+{{- $paginator := .paginator -}}
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+  <nav class="pagination" aria-label="{{ i18n "page_navigation" | default "Pagination" }}">
+    {{- with $paginator.Prev }}
+    <a class="prev" href="{{ .URL }}">« {{ i18n "prev_page" }}{{ if $.page.Param "ShowPageNums" }} {{ .PageNumber }}/{{ $paginator.TotalPages }}{{ end }}</a>
+    {{- end }}
+    {{- with $paginator.Next }}
+    <a class="next" href="{{ .URL }}">{{ i18n "next_page" }}{{ if $.page.Param "ShowPageNums" }} {{ .PageNumber }}/{{ $paginator.TotalPages }}{{ end }} »</a>
+    {{- end }}
+  </nav>
+</footer>
+{{- end -}}

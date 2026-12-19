@@ -1,0 +1,31 @@
+{{- $separator := false -}}
+{{- $language := index (split (lower site.Language.Lang) "-") 0 -}}
+{{- $localized := in (slice "en" "zh") $language -}}
+{{- if not (.Param "hideAuthor") -}}
+  {{- /* author partial 返回已转义 HTML；转回文本交给 i18n，最终由当前 HTML 上下文统一转义。 */ -}}
+  {{- with partial "author.html" . | plainify | htmlUnescape -}}
+    {{- $author := printf "Author: %s" . -}}
+    {{- if $localized -}}{{- $author = i18n "post_author" (dict "Author" .) -}}{{- end -}}
+    <span>{{ $author }}</span>
+    {{- $separator = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if not .Date.IsZero -}}
+  {{- if $separator }}<span class="meta-separator" aria-hidden="true"> · </span>{{ end -}}
+  {{- $date := .Date | time.Format (.Param "DateFormat" | default ":date_long") -}}
+  {{- $published := printf "Published %s" $date -}}
+  {{- if $localized -}}{{- $published = i18n "post_published" (dict "Date" $date) -}}{{- end -}}
+  <span><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $published }}</time></span>
+  {{- $separator = true -}}
+{{- end -}}
+{{- if ne (.Param "ShowReadingTime") false -}}
+  {{- if $separator }}<span class="meta-separator" aria-hidden="true"> · </span>{{ end -}}
+  {{- $reading := printf "%d min read" .ReadingTime -}}
+  {{- if $localized -}}{{- $reading = i18n "post_reading_time" (dict "Count" .ReadingTime) -}}{{- else -}}{{- $reading = i18n "read_time" .ReadingTime | default $reading -}}{{- end -}}
+  <span>{{ $reading }}</span>
+  {{- $separator = true -}}
+{{- end -}}
+{{- if .Param "ShowWordCount" -}}
+  {{- if $separator }}<span class="meta-separator" aria-hidden="true"> · </span>{{ end -}}
+  <span>{{ i18n "words" .WordCount | default (printf "%d words" .WordCount) }}</span>
+{{- end -}}

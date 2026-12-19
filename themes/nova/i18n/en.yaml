@@ -1,0 +1,390 @@
+- id: prev_page
+  translation: "Prev"
+
+- id: next_page
+  translation: "Next"
+
+- id: read_time
+  translation:
+    one: "1 min"
+    other: "{{ .Count }} min"
+
+- id: words
+  translation:
+    one: "{{ .Count }} word"
+    other: "{{ .Count }} words"
+
+- id: toc
+  translation: "Table of Contents"
+
+- id: translations
+  translation: "Translations"
+
+- id: home
+  translation: "Home"
+
+- id: social_email
+  translation: "Email"
+
+- id: social_unavailable
+  translation: "{{ .Name }} (link unavailable)"
+
+- id: edit_post
+  translation: "Edit"
+
+- id: code_copy
+  translation: "copy"
+
+- id: code_copied
+  translation: "copied!"
+
+- id: search
+  translation: "Search"
+
+- id: tag_header_posts_format
+  translation:
+    one: "1 post"
+    other: "{{ .Count }} posts"
+
+- id: tag_header_reading_time_format
+  translation:
+    one: "~1 min read"
+    other: "~{{ .Count }} min read"
+
+- id: right_sidebar
+  translation: "Right Sidebar"
+
+- id: greeting_loading
+  translation: "Welcome"
+
+- id: greeting_morning
+  translation: "Good morning 🌅 A fresh day begins"
+
+- id: greeting_afternoon
+  translation: "Good afternoon ☕ Take a little break"
+
+- id: greeting_evening
+  translation: "Good evening 🌙 Hope your day was fulfilling"
+
+- id: about_site_title
+  translation: "About This Site"
+
+- id: about_site_content
+  translation: "Notes on technology, personal reflections, product experiences, and learning. In a fast-changing world of technology and products, this space looks beyond the noise to explore structures and trade-offs, building a lasting framework for understanding."
+
+- id: about_site_more
+  translation: "Learn more"
+
+- id: daily_quote
+  translation: "Quote"
+
+- id: daily_quote_content
+  translation: "If you do not know what to do in the future, focus on doing what is in front of you well. Living a little better today than yesterday is progress. Time will bring you a future you never imagined."
+
+- id: quote_refresh
+  translation: "Another quote"
+
+- id: quote_loading
+  translation: "Finding another quote…"
+
+- id: quote_error
+  translation: "No new quote available. Keeping the current one."
+
+- id: quote_updated
+  translation: "Quote updated"
+
+- id: quote_unchanged
+  translation: "The same quote was returned. Try again shortly."
+
+- id: quote_unknown_source
+  translation: "Unknown"
+
+- id: quote_local
+  translation: "Local selection"
+
+- id: site_runtime
+  translation: "Site Runtime"
+
+- id: runtime_empty
+  translation: "Start date not set"
+
+- id: runtime_invalid
+  translation: "Invalid start date format"
+
+- id: runtime_future
+  translation: "The start time is still ahead"
+
+- id: runtime_running
+  translation: "Counting"
+
+- id: runtime_no_script
+  translation: "Enable JavaScript to calculate the runtime."
+
+- id: days
+  translation: "d"
+
+- id: hours
+  translation: "h"
+
+- id: minutes
+  translation: "m"
+
+- id: seconds
+  translation: "s"
+
+- id: back_to_home
+  translation: "Back to Home"
+
+- id: page_navigation
+  translation: "Page Navigation"
+
+- id: sidebar_latest
+  translation: "Latest"
+
+- id: sidebar_posts_count
+  translation: "posts"
+
+- id: sidebar_tags_count
+  translation: "tags"
+
+- id: nav_posts
+  translation: "Posts"
+
+- id: nav_archives
+  translation: "Archives"
+
+- id: nav_tags
+  translation: "Tags"
+
+- id: nav_search
+  translation: "Search"
+
+- id: home_search
+  translation: "Search"
+
+- id: search_placeholder
+  translation: "Search posts..."
+
+- id: search_browse_tags
+  translation: "Browse by tag"
+
+- id: search_filter_tag
+  translation: "Browse tag:"
+
+- id: search_clear
+  translation: "Clear search"
+
+- id: search_empty_help
+  translation: "Try a shorter keyword or check the spelling. You can also browse articles directly."
+
+- id: search_tips
+  translation: "Search help"
+
+- id: search_tip_content
+  translation: "Search titles, tags, categories, summaries, and article content."
+
+- id: search_tip_realtime
+  translation: "Results update as you type. Press Enter to search too."
+
+- id: search_tip_keyboard
+  translation: "Use ↑/↓ to move between the input and results, Enter to search or open a result, and Esc to clear."
+
+- id: search_tip_tags
+  translation: "Tag links open related articles; they do not filter the search results."
+
+- id: recent_posts
+  translation: "Recent Posts"
+
+- id: view_all_posts
+  translation: "View All Posts →"
+
+- id: no_posts_yet
+  translation: "No posts yet."
+
+- id: write_first_post
+  translation: "Write the first post"
+
+- id: tags_search_placeholder
+  translation: "Search tags..."
+
+- id: tags_all
+  translation: "All Tags"
+
+- id: footer_copyright
+  translation: "© %s All Rights Reserved"
+
+- id: powered_by
+  translation: "Powered by"
+
+- id: term_search_placeholder
+  translation: "Search in this tag..."
+
+- id: term_search_empty
+  translation: "No matching posts found"
+
+- id: tag_info_title
+  translation: "Tag Info"
+
+- id: tag_info_posts_label
+  translation: "posts"
+
+- id: tag_info_minutes_label
+  translation: "min read"
+
+- id: tag_info_latest_label
+  translation: "Latest"
+
+- id: tag_info_related_title
+  translation: "Related Tags"
+
+- id: tag_info_all_tags
+  translation: "View all tags"
+
+- id: author_label
+  translation: "Author"
+
+- id: published_label
+  translation: "Published"
+
+- id: read_label
+  translation: "Read"
+
+- id: read_unit
+  translation: "min"
+
+- id: post_author
+  translation: "Author: {{ .Author }}"
+
+- id: post_published
+  translation: "Published {{ .Date }}"
+
+- id: post_reading_time
+  translation:
+    one: "{{ .Count }} min read"
+    other: "{{ .Count }} min read"
+
+- id: posts_count
+  translation:
+    one: "{{ .Count }} post"
+    other: "{{ .Count }} posts"
+
+- id: tags_count
+  translation:
+    one: "{{ .Count }} tag"
+    other: "{{ .Count }} tags"
+
+- id: categories_count
+  translation:
+    one: "{{ .Count }} category"
+    other: "{{ .Count }} categories"
+
+- id: share_on_service
+  translation: "Share “{{ .Title }}” on {{ .Service }}"
+
+- id: originally_published_at
+  translation: "Originally published at"
+
+- id: language
+  translation: "Language"
+
+- id: profile_subtitle
+  translation: "Three-column Grid · Bilingual · Clean & Modern"
+
+- id: archives_total
+  translation:
+    one: "{{ .Count }} post"
+    other: "{{ .Count }} posts"
+
+- id: archives_timeline
+  translation: "Arranged by timeline"
+
+- id: archives_year_count
+  translation:
+    one: "{{ .Count }} post"
+    other: "{{ .Count }} posts"
+
+- id: site_description
+  translation: "Nova - a three-column Grid bilingual Hugo theme"
+
+- id: page_not_found
+  translation: "Page not found"
+- id: page_not_found_description
+  translation: "This page may have moved or no longer exists. Return home to keep exploring."
+- id: heading_permalink
+  translation: "Link to this heading"
+- id: toggle_theme
+  translation: "Toggle light and dark theme"
+- id: theme_auto_light
+  translation: "Following system (light). Switch to dark theme."
+- id: theme_auto_dark
+  translation: "Following system (dark). Switch to light theme."
+- id: theme_light
+  translation: "Current theme: light. Switch to dark theme."
+- id: theme_dark
+  translation: "Current theme: dark. Switch to light theme."
+- id: code_scroll
+  translation: "Code block, scroll horizontally"
+- id: table_scroll
+  translation: "Table, scroll horizontally"
+- id: breadcrumbs
+  translation: "Breadcrumbs"
+- id: undated
+  translation: "Undated"
+- id: skip_to_content
+  translation: "Skip to content"
+- id: go_to_top
+  translation: "Go to top"
+- id: code_copy_failed
+  translation: "Copy failed. Please copy manually."
+- id: search_initial
+  translation: "Try a keyword, or browse the posts below."
+- id: search_loading
+  translation: "Searching…"
+- id: search_results_count
+  translation: "Results for “{query}”: {count}."
+- id: search_results_limited
+  translation: "Showing the first {count} results for “{query}”. Try a more specific query."
+- id: search_no_results
+  translation: "No results found for “{query}”."
+- id: search_failed
+  translation: "Search is unavailable. Please try again."
+- id: search_retry
+  translation: "Retry search"
+- id: search_no_script
+  translation: "Enable JavaScript to search, or browse the recent posts and tags below."
+- id: search_results_label
+  translation: "Search results"
+- id: nav_categories
+  translation: "Categories"
+- id: taxonomy_search_placeholder
+  translation: "Filter {{ .Taxonomy }}..."
+- id: taxonomy_all
+  translation: "All {{ .Taxonomy }}"
+- id: taxonomy_empty
+  translation: "No {{ .Taxonomy }} yet."
+- id: taxonomy_filter_empty
+  translation: "No matching terms found."
+- id: taxonomy_filter_status
+  translation: "Showing {{ .Visible }} of {{ .Total }} terms."
+- id: term_info_title
+  translation: "{{ .Taxonomy }} info"
+- id: term_related_title
+  translation: "Related {{ .Taxonomy }}"
+- id: term_all
+  translation: "View all {{ .Taxonomy }}"
+- id: term_filter_placeholder
+  translation: "Filter titles on this page..."
+- id: term_empty
+  translation: "No posts in this term yet."
+- id: term_filter_status
+  translation: "Showing {{ .Visible }} of {{ .Total }} posts on this page."
+- id: term_filter_scope
+  translation: "Only titles on this page are filtered. Other pages are not searched."
+- id: term_filter_empty
+  translation: "No matching titles on this page."
+- id: draft
+  translation: "Draft"
+- id: rss_subscribe
+  translation: "Subscribe via RSS"
+- id: page_number
+  translation: "Page {{ .Number }}"

@@ -1,0 +1,2 @@
+{{- $media := partial "templates/_funcs/resolve-resource.html" (dict "source" (.Get "src") "page" .Page) -}}
+<video src="{{ $media.RelPermalink }}" controls muted playsinline preload="metadata"></video>

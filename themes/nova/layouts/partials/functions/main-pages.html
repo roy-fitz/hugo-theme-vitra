@@ -1,0 +1,6 @@
+{{- /* 主栏目是 Section；兼容以自定义 Type 组织内容的现有站点。 */ -}}
+{{- $sections := site.Params.mainSections | default (slice "posts") -}}
+{{- $pages := union (where site.RegularPages "Section" "in" $sections) (where site.RegularPages "Type" "in" $sections) -}}
+{{- $pages = where $pages "Params.hidden" "!=" true -}}
+{{- $pages = where $pages "Params.hiddenInList" "!=" true -}}
+{{- return $pages.ByDate.Reverse -}}

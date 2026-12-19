@@ -1,0 +1,16 @@
+{{- $paginator := (partial "functions/pagination.html" .).paginator -}}
+<div class="page-with-sidebar">
+  <header class="page-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="list-header-title"><span>{{ .Title }}</span>{{ partial "rss-link.html" . }}</h1>
+    {{ with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+  </header>
+  {{ partial "sidebar_profile.html" . }}
+  <div class="content-right" id="page-content" tabindex="-1">
+    {{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
+    {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}{{ partial "home_info.html" . }}{{ end }}
+    {{- range $paginator.Pages }}{{ partial "post-entry.html" . }}{{ else }}<p>{{ i18n "no_posts_yet" }}</p>{{ end }}
+    {{ partial "pagination.html" (dict "paginator" $paginator "page" .) }}
+  </div>
+  {{ partial "right_sidebar.html" . }}
+</div>

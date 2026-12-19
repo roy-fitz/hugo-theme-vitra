@@ -1,0 +1,108 @@
+{{- /* 单卡默认展示本地化内容；一言和运行时间由浏览器渐进增强。 */ -}}
+{{- $widgets := site.Params.widgets | default dict -}}
+{{- $greeting := $widgets.greeting | default dict -}}
+{{- $about := $widgets.about | default dict -}}
+{{- $quote := $widgets.quote | default dict -}}
+{{- $quoteSource := partial "functions/quote-source.html" . -}}
+{{- $runtime := $widgets.runtime | default dict -}}
+{{- $aboutContent := strings.TrimSpace ($about.content | default "") -}}
+{{- $quoteContent := strings.TrimSpace ($quote.content | default "") -}}
+{{- $startDate := strings.TrimSpace (site.Params.siteStartDate | default "") -}}
+{{- $showGreeting := ne $greeting.enabled false -}}
+{{- $showAbout := ne $about.enabled false -}}
+{{- $showQuote := ne $quote.enabled false -}}
+{{- $showRuntime := ne $runtime.enabled false -}}
+{{- if or $showGreeting $showAbout $showQuote $showRuntime -}}
+<aside class="right-sidebar" aria-label="{{ i18n "right_sidebar" | default "Widgets" }}">
+  <div class="right-sidebar-card">
+    {{- if $showGreeting }}
+    <div class="time-greeting" id="time-greeting"
+      data-morning="{{ i18n "greeting_morning" | default "Good morning" }}"
+      data-afternoon="{{ i18n "greeting_afternoon" | default "Good afternoon" }}"
+      data-evening="{{ i18n "greeting_evening" | default "Good evening" }}">
+      <span class="time-greeting-icon" aria-hidden="true"></span>
+      <span class="time-greeting-text">{{ i18n "greeting_loading" | default "Welcome" }}</span>
+    </div>
+    {{- end }}
+
+    {{- if $showAbout }}
+    {{- $aboutURL := "" -}}
+    {{- with strings.TrimSpace ($about.url | default "") -}}
+      {{- $aboutURL = partial "functions/page-url.html" . -}}
+    {{- else -}}
+      {{- with site.GetPage "about" -}}{{- $aboutURL = .RelPermalink -}}{{- end -}}
+    {{- end }}
+    <section class="about-site" aria-labelledby="nova-about-title">
+      <div class="right-sidebar-card-heading">
+        <h3 class="right-sidebar-title" id="nova-about-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span>{{ i18n "about_site_title" | default "About" }}</span>
+        </h3>
+      </div>
+      <div class="about-site-text">{{ ($aboutContent | default (i18n "about_site_content")) | markdownify }}</div>
+      {{- with $aboutURL }}
+      <a class="about-site-more" href="{{ . }}">
+        <span>{{ i18n "about_site_more" }}</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+      </a>
+      {{- end }}
+    </section>
+    {{- end }}
+
+    {{- if $showQuote }}
+    <section class="daily-quote-card" id="nova-quote" aria-labelledby="nova-quote-title"
+      data-quote-remote="{{ ne $quote.remote false }}"
+      data-quote-provider="{{ $quoteSource.provider }}"
+      data-quote-url="{{ $quoteSource.url }}"
+      data-quote-interval="{{ $quote.refreshInterval | default 0 }}"
+      data-loading-label="{{ i18n "quote_loading" }}"
+      data-error-label="{{ i18n "quote_error" }}"
+      data-updated-label="{{ i18n "quote_updated" }}"
+      data-unchanged-label="{{ i18n "quote_unchanged" }}"
+      data-source-fallback="{{ i18n "quote_unknown_source" }}"
+      data-state="idle">
+      <div class="right-sidebar-card-heading">
+        <h3 class="right-sidebar-title" id="nova-quote-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7H5v6h5V7Zm9 0h-5v6h5V7ZM10 13c0 3-1 4-4 5m13-5c0 3-1 4-4 5"/></svg>
+          <span>{{ i18n "daily_quote" | default "Quote" }}</span>
+        </h3>
+        <button class="quote-refresh" type="button" data-quote-refresh hidden aria-label="{{ i18n "quote_refresh" }}" title="{{ i18n "quote_refresh" }}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>
+          <span>{{ i18n "quote_refresh" }}</span>
+        </button>
+      </div>
+      <div class="daily-quote">
+        <div class="daily-quote-text" data-quote-text>{{ ($quoteContent | default (i18n "daily_quote_content")) | markdownify }}</div>
+        <p class="daily-quote-source" data-quote-source>{{ strings.TrimSpace ($quote.author | default "") | default (i18n "quote_local") }}</p>
+      </div>
+      <p class="widget-status quote-status" data-quote-status role="status" aria-live="polite"></p>
+    </section>
+    {{- end }}
+
+    {{- if $showRuntime }}
+    <section class="runtime-widget" id="nova-runtime" aria-labelledby="nova-runtime-title"
+      data-empty-label="{{ i18n "runtime_empty" }}"
+      data-invalid-label="{{ i18n "runtime_invalid" }}"
+      data-future-label="{{ i18n "runtime_future" }}"
+      data-running-label="{{ i18n "runtime_running" }}"
+      data-no-script-label="{{ i18n "runtime_no_script" }}"
+      data-state="{{ if $startDate }}idle{{ else }}empty{{ end }}">
+      <div class="right-sidebar-card-heading">
+        <h3 class="right-sidebar-title" id="nova-runtime-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+          <span>{{ i18n "site_runtime" | default "Site runtime" }}</span>
+        </h3>
+      </div>
+      <div class="site-runtime" id="site-runtime" data-start="{{ $startDate }}">
+        <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="days">--</span><span class="site-runtime-unit">{{ i18n "days" | default "d" }}</span></div>
+        <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="hours">--</span><span class="site-runtime-unit">{{ i18n "hours" | default "h" }}</span></div>
+        <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="minutes">--</span><span class="site-runtime-unit">{{ i18n "minutes" | default "m" }}</span></div>
+        <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="seconds">--</span><span class="site-runtime-unit">{{ i18n "seconds" | default "s" }}</span></div>
+      </div>
+      <p class="widget-status runtime-status" data-runtime-status role="status" aria-live="polite">{{ if $startDate }}{{ i18n "runtime_no_script" }}{{ else }}{{ i18n "runtime_empty" }}{{ end }}</p>
+      <p class="runtime-since" data-runtime-since hidden></p>
+    </section>
+    {{- end }}
+  </div>
+</aside>
+{{- end -}}

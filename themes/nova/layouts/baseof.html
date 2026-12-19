@@ -1,0 +1,12 @@
+{{- if lt hugo.Version "0.146.0" -}}{{- errorf "Nova requires Hugo 0.146.0 or later" -}}{{- end -}}
+<!DOCTYPE html>
+{{- $language := partial "functions/language.html" .Language -}}
+<html lang="{{ $language.locale }}" dir="{{ $language.direction }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">
+<head>{{ partial "head.html" . }}</head>
+<body{{ if or (ne .Kind "page") (in (slice "archives" "search") .Layout) }} class="list"{{ end }} id="top">
+  <a class="skip-link" href="{{ if eq .Layout "search" }}#searchComponent{{ else }}#page-content{{ end }}">{{ i18n "skip_to_content" | default "Skip to content" }}</a>
+  {{ partial "header.html" . }}
+  <main class="main" id="main-content" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

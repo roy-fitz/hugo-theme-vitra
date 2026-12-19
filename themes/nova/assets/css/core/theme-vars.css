@@ -1,0 +1,77 @@
+:root {
+    --gap: 24px;
+    --content-gap: 20px;
+    --nav-width: 1024px;
+    --main-width: 720px;
+    --header-height: 60px;
+    --footer-height: 60px;
+    --radius: 8px;
+    --theme: rgb(255, 255, 255);
+    --entry: rgb(255, 255, 255);
+    --primary: rgb(30, 30, 30);
+    --secondary: rgb(108, 108, 108);
+    --tertiary: rgb(214, 214, 214);
+    --content: rgb(31, 31, 31);
+    --code-block-bg: rgb(28, 29, 33);
+    --code-bg: rgb(245, 245, 245);
+    --border: rgb(238, 238, 238);
+    /* Nova 设计 token：低饱和靛青强调色与克制的表面层次。
+       只新增变量，不改动 --theme/--entry/--primary/--secondary/--tertiary/--content/--border 的既有语义。 */
+    --accent: rgb(74, 85, 176);
+    --accent-strong: rgb(50, 58, 138);
+    --accent-contrast: rgb(255, 255, 255);
+    --accent-soft: rgba(74, 85, 176, 0.1);
+    --accent-border: rgba(74, 85, 176, 0.38);
+    --surface-muted: rgb(242, 242, 247);
+    --surface-inset: rgba(74, 85, 176, 0.055);
+    --border-soft: rgba(30, 30, 30, 0.08);
+    --shadow-soft: 0 1px 2px rgba(20, 24, 48, 0.05);
+    --shadow-card: 0 2px 8px -2px rgba(20, 24, 48, 0.1), 0 12px 28px -20px rgba(20, 24, 48, 0.2);
+    --header-bg: rgba(255, 255, 255, 0.88);
+    --touch-target: 44px;
+    /* 圆角与间距节奏：4/8pt 基准，同一屏只出现少量档位。 */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --theme: rgb(29, 30, 32);
+    --entry: rgb(46, 46, 51);
+    --primary: rgb(218, 218, 219);
+    --secondary: rgb(155, 156, 157);
+    --tertiary: rgb(65, 66, 68);
+    --content: rgb(196, 196, 197);
+    --code-block-bg: rgb(46, 46, 51);
+    --code-bg: rgb(55, 56, 62);
+    --border: rgb(51, 51, 51);
+    /* 暗色 accent 提高明度以保证在深底上的对比度；实心强调块改用深色前景。 */
+    --accent: rgb(150, 160, 250);
+    --accent-strong: rgb(186, 193, 255);
+    --accent-contrast: rgb(22, 23, 30);
+    --accent-soft: rgba(150, 160, 250, 0.16);
+    --accent-border: rgba(150, 160, 250, 0.4);
+    --surface-muted: rgb(38, 39, 44);
+    --surface-inset: rgba(150, 160, 250, 0.09);
+    --border-soft: rgba(255, 255, 255, 0.09);
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 2px 10px -2px rgba(0, 0, 0, 0.5), 0 14px 30px -22px rgba(0, 0, 0, 0.7);
+    --header-bg: rgba(29, 30, 32, 0.88);
+    color-scheme: dark;
+}
+
+.list {
+    background: var(--surface-muted);
+}
+
+[data-theme="dark"] .list {
+    background: var(--theme);
+}

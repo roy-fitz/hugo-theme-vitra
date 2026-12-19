@@ -1,0 +1,8 @@
+{{- /* head 与列表共用同一过滤集合，避免提前使用 .Paginator 锁定错误的文章集合。 */ -}}
+{{- $pages := union .RegularPages .Sections -}}
+{{- if eq .Kind "term" -}}
+  {{- $pages = .RegularPages -}}
+{{- else if .IsHome -}}
+  {{- $pages = where (partial "functions/main-pages.html" .) "Params.hiddenInHomeList" "!=" true -}}
+{{- end -}}
+{{- return (where (where $pages "Params.hidden" "!=" true) "Params.hiddenInList" "!=" true) -}}

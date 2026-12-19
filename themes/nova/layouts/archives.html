@@ -1,0 +1,49 @@
+{{- define "main" }}
+<div class="page-with-sidebar">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+  </header>
+  {{- partial "sidebar_profile.html" . -}}
+  <div class="content-right" id="page-content" tabindex="-1">
+    {{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
+    {{- $pages := partial "functions/main-pages.html" . -}}
+    {{- if site.Params.ShowAllPagesInArchive }}{{ $pages = where (where site.RegularPages "Layout" "not in" (slice "search" "archives")) "Params.hidden" "!=" true }}{{ end -}}
+    {{- $pages = where $pages "Params.hiddenInArchive" "!=" true -}}
+    <div class="timeline-archives">
+      <div class="timeline-header">
+        <span class="timeline-total">{{ partial "functions/count-label.html" (dict "kind" "posts" "count" (len $pages) "key" "archives_total") }}</span>
+        <span class="timeline-subtitle">{{ i18n "archives_timeline" | default "Arranged by timeline" }}</span>
+      </div>
+      <div class="timeline-body">
+        {{- range $pages.GroupByPublishDate "2006" }}
+        {{- $undated := eq .Key "0001" }}
+        <div class="tl-year" id="{{ if $undated }}undated{{ else }}{{ .Key }}{{ end }}">
+          <div class="tl-year-line"></div>
+          <div class="tl-year-label">
+            <span class="tl-year-text">{{ if $undated }}{{ i18n "undated" }}{{ else }}{{ .Key }}{{ end }}</span>
+            <span class="tl-year-count">{{ partial "functions/count-label.html" (dict "kind" "posts" "count" (len .Pages) "key" "archives_year_count") }}</span>
+          </div>
+          <div class="tl-year-line"></div>
+        </div>
+        {{- range .Pages }}
+        <article class="tl-entry">
+          <div class="tl-dot" aria-hidden="true"></div>
+          {{- if not .PublishDate.IsZero }}
+          <time class="tl-date" datetime="{{ .PublishDate.Format "2006-01-02" }}"><span class="tl-date-month">{{ .PublishDate.Format "01" }}</span><span class="tl-date-sep">·</span><span class="tl-date-day">{{ .PublishDate.Format "02" }}</span></time>
+          {{- else }}<span class="tl-date" aria-label="{{ i18n "undated" }}">—</span>{{ end }}
+          <div class="tl-content">
+            <h3 class="tl-title"><a href="{{ .RelPermalink }}">{{ .Title }}{{ if .Draft }} <span class="tl-draft-badge">{{ i18n "draft" | default "Draft" }}</span>{{ end }}</a></h3>
+            {{- with .GetTerms "tags" }}
+            <div class="tl-tags">{{ range . }}<a class="tl-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
+            {{- end }}
+          </div>
+        </article>
+        {{- end }}
+        {{- else }}<p>{{ i18n "no_posts_yet" }}</p>{{ end }}
+      </div>
+    </div>
+  </div>
+  {{- partial "right_sidebar.html" . -}}
+</div>
+{{- end }}

@@ -1,0 +1,44 @@
+{{- /* 资源优先解析 page bundle / assets；静态根路径跟随 baseURL，保留转义、查询串和片段。 */ -}}
+{{- $source := .source | default "" | strings.TrimSpace -}}
+{{- $url := urls.Parse $source -}}
+{{- $relative := $source -}}{{- $absolute := $source -}}{{- $resource := false -}}{{- $resourceScope := site.BaseURL -}}
+{{- if strings.HasPrefix $source "//" -}}
+  {{- $absolute = printf "%s:%s" (urls.Parse site.BaseURL).Scheme $source -}}
+{{- else if and $source (not $url.IsAbs) -}}
+  {{- $path := strings.TrimPrefix "./" $url.Path -}}
+  {{- if not (strings.HasPrefix $path "/") -}}
+    {{- with .page -}}
+      {{- $resource = .Resources.Get $path -}}
+      {{- if $resource -}}{{- $resourceScope = .Permalink -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $resource -}}{{- $resource = resources.Get (strings.TrimPrefix "/" $path) -}}{{- end -}}
+  {{- if $resource -}}
+    {{- /* Hugo 的资源 permalink 会截断文件名内的 ?/#；只对此类文件发布安全副本。 */ -}}
+    {{- if findRE `[?#]` $resource.Name -}}
+      {{- $suffix := "bin" -}}{{- with $resource.MediaType.Suffixes -}}{{- $suffix = index . 0 -}}{{- end -}}
+      {{- $key := printf "%s|%s" $resourceScope $resource.Name | crypto.SHA256 -}}
+      {{- $resource = resources.Copy (printf "assets/media/%s.%s" $key $suffix) $resource -}}
+      {{- $published := $resource.Publish -}}
+    {{- end -}}
+    {{- $relative = $resource.RelPermalink -}}{{- $absolute = $resource.Permalink -}}
+  {{- else if or .siteRelative (strings.HasPrefix $path "/") -}}
+    {{- $relative = strings.TrimPrefix "/" $url.EscapedPath | relURL -}}
+    {{- $absolute = $relative | absURL -}}
+  {{- else -}}
+    {{- $relative = $url.EscapedPath -}}
+    {{- with .page -}}
+      {{- $resolvedURL := (urls.Parse .Permalink).ResolveReference (urls.Parse $relative) -}}
+      {{- $absolute = $resolvedURL.String -}}{{- $relative = $resolvedURL.EscapedPath -}}
+    {{- else -}}
+      {{- $absolute = $relative | absURL -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if or $url.RawQuery $url.ForceQuery -}}
+    {{- $relative = printf "%s?%s" $relative $url.RawQuery -}}{{- $absolute = printf "%s?%s" $absolute $url.RawQuery -}}
+  {{- end -}}
+  {{- with $url.EscapedFragment -}}
+    {{- $relative = printf "%s#%s" $relative . -}}{{- $absolute = printf "%s#%s" $absolute . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "RelPermalink" $relative "Permalink" $absolute "Resource" $resource) -}}

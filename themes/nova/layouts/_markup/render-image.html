@@ -1,0 +1,3 @@
+{{- $attributes := merge (dict "alt" (.Text | plainify | htmlUnescape) "title" .Title) .Attributes -}}
+{{- $attributes = partial "templates/_funcs/image-attributes.html" (dict "source" .Destination "page" .PageInner "attributes" $attributes) -}}
+{{- partial "templates/image.html" $attributes -}}

@@ -1,0 +1,19 @@
+{{- /* URL 属性必须使用固定名称，让 html/template 执行 URL/srcset 上下文转义；不接受事件属性。 */ -}}
+<img src="{{ .src }}" alt="{{ .alt | default "" }}"
+  {{- with .srcset }} srcset="{{ . }}"{{ end -}}
+  {{- with .sizes }} sizes="{{ . }}"{{ end -}}
+  {{- with .title }} title="{{ . }}"{{ end -}}
+  {{- with .width }} width="{{ . }}"{{ end -}}
+  {{- with .height }} height="{{ . }}"{{ end -}}
+  {{- with .loading }} loading="{{ . }}"{{ end -}}
+  {{- with .decoding }} decoding="{{ . }}"{{ end -}}
+  {{- with .fetchpriority }} fetchpriority="{{ . }}"{{ end -}}
+  {{- with .class }} class="{{ . }}"{{ end -}}
+  {{- with .id }} id="{{ . }}"{{ end -}}
+  {{- with .role }} role="{{ . }}"{{ end -}}
+  {{- with .draggable }} draggable="{{ . }}"{{ end -}}
+  {{- with .crossorigin }} crossorigin="{{ . }}"{{ end -}}
+  {{- with .referrerpolicy }} referrerpolicy="{{ . }}"{{ end -}}
+  {{- range $key, $value := . -}}
+    {{- if findRE `^(aria|data)-[a-zA-Z0-9_-]+$` $key }} {{ $key | safeHTMLAttr }}="{{ $value }}"{{ end -}}
+  {{- end -}}>

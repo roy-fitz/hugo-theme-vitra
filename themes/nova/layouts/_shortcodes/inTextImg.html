@@ -1,0 +1,2 @@
+{{- $image := partial "templates/_funcs/resolve-resource.html" (dict "source" (.Get "url") "page" .Page) -}}
+{{- partial "templates/image.html" (dict "src" $image.RelPermalink "alt" (.Get "alt") "height" (.Get "height" | default 15) "class" "in-text" "decoding" "async") -}}

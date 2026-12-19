@@ -1,0 +1,20 @@
+{{- /* 接口：Page -> 纯文本标题；仅替换 Hugo 自动生成的默认标题，保留内容文件及自定义标题。 */ -}}
+{{- $title := .Title -}}
+{{- $key := "" -}}
+{{- $fallback := "" -}}
+{{- if and (eq .Kind "taxonomy") (not .File) -}}
+  {{- $taxonomy := .Data.Plural | default .Type -}}
+  {{- if eq (lower $title) $taxonomy -}}
+    {{- if eq $taxonomy "tags" -}}{{- $key = "nav_tags" -}}{{- $fallback = "Tags" -}}
+    {{- else if eq $taxonomy "categories" -}}{{- $key = "nav_categories" -}}{{- $fallback = "Categories" -}}{{- end -}}
+  {{- end -}}
+{{- else if and (eq .Kind "404") (not .File) (in (slice "" "404 page not found" "404" "page not found") (lower $title)) -}}
+  {{- $key = "page_not_found" -}}
+  {{- $fallback = "Page not found" -}}
+{{- end -}}
+{{- with $key -}}
+  {{- $title = $fallback -}}
+  {{- $language := index (split (lower site.Language.Lang) "-") 0 -}}
+  {{- if in (slice "en" "zh") $language -}}{{- $title = i18n . | default $fallback -}}{{- end -}}
+{{- end -}}
+{{- return $title -}}

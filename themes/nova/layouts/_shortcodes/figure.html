@@ -1,0 +1,28 @@
+{{- $target := .Get "target" -}}{{- $rel := .Get "rel" -}}
+{{- if eq $target "_blank" -}}{{- $rel = printf "%s noopener noreferrer" $rel | strings.TrimSpace -}}{{- end -}}
+<figure{{ if or (.Get "class") (eq (.Get "align") "center") }} class="{{ if eq (.Get "align") "center" }}align-center {{ end }}{{ with .Get "class" }}{{ . }}{{ end }}"{{ end }}>
+    {{- with .Get "link" -}}
+        <a href="{{ (partial "templates/_funcs/resolve-resource.html" (dict "source" . "page" $.Page)).RelPermalink }}"{{ with $target }} target="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}>
+    {{- end -}}
+    {{- $attributes := dict "alt" (.Get "caption" | markdownify | plainify | htmlUnescape) -}}
+    {{- /* class 仍属于 figure；图片安全属性由统一输出模板筛选，显式空 alt 也保留。 */ -}}
+    {{- range $key, $value := .Params -}}
+      {{- if ne $key "class" -}}
+        {{- $attributes = merge $attributes (dict $key $value) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $attributes = partial "templates/_funcs/image-attributes.html" (dict "source" (.Get "src") "page" .Page "attributes" $attributes) -}}
+    {{- partial "templates/image.html" $attributes -}}
+    {{- if .Get "link" }}</a>{{ end -}}
+    {{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
+        <figcaption>
+            {{ with .Get "title" }}{{ . }}{{ end }}
+            {{ with .Get "caption" }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end }}
+            {{ with .Get "attr" }}
+              {{ with $.Get "attrlink" }}<a href="{{ . }}">{{ end }}
+              {{ . | markdownify }}
+              {{ if $.Get "attrlink" }}</a>{{ end }}
+            {{ end }}
+        </figcaption>
+    {{- end }}
+</figure>

@@ -1,0 +1,143 @@
+{{- define "main" }}
+{{- $allTags := site.Taxonomies.tags }}
+{{- $tagList := slice }}
+{{- range $name, $taxonomy := $allTags }}
+  {{- $visible := where (where $taxonomy.Pages "Params.hidden" "!=" true) "Params.hiddenInList" "!=" true }}
+  {{- if $visible }}
+    {{- with $taxonomy.Page }}
+      {{- $tagList = $tagList | append (dict "name" .LinkTitle "count" (len $visible) "page" .) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $tagList = sort $tagList "count" "desc" }}
+{{- $recent := first 3 (where (partial "functions/main-pages.html" .) "Params.searchHidden" "!=" true) }}
+{{- $postsURL := partial "functions/posts-url.html" . }}
+{{- $tagsPage := site.GetPage "tags" }}
+{{- $indexURL := "" }}
+{{- with site.Home.OutputFormats.Get "JSON" }}
+  {{- $indexURL = .RelPermalink }}
+{{- end }}
+{{- /* Worker 与主线程降级包均复用本地 Fuse；不额外请求 CDN 或动态 importScripts。 */}}
+{{- $workerCode := resources.Get "js/search-worker.js" | js.Build | resources.Minify }}
+{{- $worker := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/license.js") $workerCode | resources.Concat "assets/js/search-worker.js" }}
+{{- if not site.Params.assets.disableFingerprinting }}{{ $worker = $worker | fingerprint }}{{ end }}
+<div class="page-with-sidebar search-page">
+  <header class="page-header">
+    <h1>{{- (printf "%s&nbsp;" .Title) | htmlUnescape -}}</h1>
+    {{- if .Description }}
+    <div class="post-description">{{ .Description }}</div>
+    {{- end }}
+  </header>
+  {{- partial "sidebar_profile.html" . -}}
+  <div id="searchComponent" class="content-right search-component" tabindex="-1"
+    data-search-state="initial"
+    data-index-url="{{ $indexURL }}"
+    data-worker-url="{{ $worker.RelPermalink }}"
+    data-fuse-options="{{ site.Params.fuseOpts | default dict | jsonify }}"
+    data-search-initial="{{ i18n "search_initial" | default "Try a keyword, or browse the posts below." }}"
+    data-search-loading="{{ i18n "search_loading" | default "Searching…" }}"
+    data-search-count="{{ i18n "search_results_count" | default "Results for “{query}”: {count}." }}"
+    data-search-limited="{{ i18n "search_results_limited" | default "Showing the first {count} results for “{query}”. Try a more specific query." }}"
+    data-search-empty="{{ i18n "search_no_results" | default "No results found for “{query}”." }}"
+    data-search-error="{{ i18n "search_failed" | default "Search is unavailable. Please try again." }}">
+
+    <form id="searchbox" class="searchbox" role="search" action="{{ .RelPermalink }}" method="get">
+      <div class="search-input-wrap">
+        <input
+          id="searchInput"
+          name="q"
+          placeholder="{{ i18n "search_placeholder" | default "Search posts…" }}"
+          aria-label="{{ i18n "search" | default "Search" }}"
+          aria-controls="searchResults"
+          aria-describedby="searchHint searchStatus"
+          type="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          maxlength="64"
+        />
+        <button id="searchClear" class="search-clear" type="button" aria-label="{{ i18n "search_clear" | default "Clear search" }}" aria-controls="searchResults" hidden>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <button id="searchButton" class="search-button" type="submit" aria-controls="searchResults">{{ i18n "search" | default "Search" }}</button>
+    </form>
+
+    <div class="search-guidance">
+      <p id="searchHint" class="search-hint">{{ i18n "search_tip_realtime" | default "Results update as you type. Press Enter to search too." }}</p>
+      <details id="searchTips" class="search-help">
+        <summary>{{ i18n "search_tips" | default "Search help" }}</summary>
+        <ul class="search-tips-list">
+          <li>{{ i18n "search_tip_content" | default "Search titles, tags, categories, summaries, and article content." }}</li>
+          <li>{{ i18n "search_tip_keyboard" | default "Use ↑/↓ to move between the input and results, Enter to search or open a result, and Esc to clear." }}</li>
+          <li>{{ i18n "search_tip_tags" | default "Tag links open related articles; they do not filter the search results." }}</li>
+        </ul>
+      </details>
+    </div>
+
+    <p id="searchStatus" class="search-status" role="status" aria-live="polite" aria-atomic="true">{{ i18n "search_initial" | default "Try a keyword, or browse the posts below." }}</p>
+    <button id="searchRetry" class="search-button search-retry" type="button" aria-controls="searchResults" hidden>{{ i18n "search_retry" | default "Retry search" }}</button>
+    <div id="searchEmptyHelp" class="search-empty-help" hidden>
+      <p>{{ i18n "search_empty_help" | default "Try a shorter keyword or check the spelling. You can also browse articles directly." }}</p>
+      <div class="search-empty-links">
+        {{- with $postsURL }}<a href="{{ . }}">{{ i18n "view_all_posts" | default "View all posts" }}</a>{{ end }}
+        {{- with $tagsPage }}<a href="{{ .RelPermalink }}">{{ i18n "search_browse_tags" | default "Browse by tag" }}</a>{{ end }}
+      </div>
+    </div>
+    <noscript><style>.search-component #searchbox,.search-component .search-guidance,.search-component #searchStatus,.search-component #searchRetry,.search-component #searchEmptyHelp{display:none!important}</style><p class="search-status">{{ i18n "search_no_script" | default "Enable JavaScript to search, or browse the recent posts and tags below." }}</p></noscript>
+
+    <div id="searchResultsWrapper" class="search-results-wrapper" aria-busy="false" hidden>
+      <ul id="searchResults" class="searchResults" aria-label="{{ i18n "search_results_label" | default "Search results" }}"></ul>
+    </div>
+
+    {{- /* 仅包含初始推荐；使用说明和空状态入口独立于推荐内容。 */}}
+    <div id="searchInitial" class="search-initial">
+      {{- if $recent }}
+      <section class="search-section">
+        <h2 class="search-section-title">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          {{ i18n "recent_posts" | default "Recent posts" }}
+        </h2>
+        <div class="search-recent-posts">
+          {{- range $recent }}
+          <article class="search-recent-entry">
+            <a class="search-recent-link" href="{{ .RelPermalink }}">
+              <span class="search-recent-title">{{ .Title }}</span>
+              <span class="search-recent-meta">
+                {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+                {{- if .ReadingTime }}{{ if not .Date.IsZero }}<span class="search-recent-divider">·</span>{{ end }}<span>{{ i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime) }}</span>{{ end }}
+              </span>
+            </a>
+          </article>
+          {{- end }}
+        </div>
+        {{- with $postsURL }}<a class="search-view-all" href="{{ . }}">{{ i18n "view_all_posts" | default "View all posts" }}</a>{{ end }}
+      </section>
+      {{- end }}
+
+      {{- if $tagList }}
+      <section class="search-section">
+        <h2 class="search-section-title">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          {{ i18n "search_browse_tags" | default "Browse by tag" }}
+        </h2>
+        <div class="search-tags">
+          {{- range $tag := first 10 $tagList }}
+          <a class="search-tag" href="{{ $tag.page.RelPermalink }}" title="{{ i18n "search_filter_tag" | default "Browse tag:" }} {{ $tag.name }}">{{ $tag.name }}<sup>{{ $tag.count }}</sup></a>
+          {{- end }}
+        </div>
+        {{- with $tagsPage }}<a class="search-view-all" href="{{ .RelPermalink }}">{{ i18n "tag_info_all_tags" | default "View all tags" }}</a>{{ end }}
+      </section>
+      {{- end }}
+    </div>
+  </div>
+  {{- partial "right_sidebar.html" . -}}
+</div>
+{{- end }}{{/* end main */}}

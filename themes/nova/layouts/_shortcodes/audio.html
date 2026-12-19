@@ -1,0 +1,2 @@
+{{- $media := partial "templates/_funcs/resolve-resource.html" (dict "source" (.Get "src") "page" .Page) -}}
+<audio src="{{ $media.RelPermalink }}" controls preload="metadata"{{ if eq (printf "%v" (.Get "muted")) "true" }} muted{{ end }}></audio>

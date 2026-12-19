@@ -1,0 +1,9 @@
+{{- /* 仅为会被中文首页偏好重定向的目标附带显式选择；新标签和跨 origin 不依赖源页面存储。 */ -}}
+{{- $url := .Permalink -}}
+{{- $defaultSite := partial "functions/default-site.html" . -}}
+{{- if and .IsHome .IsTranslated (ne .Site.Params.preferChineseHome false) (eq .Lang $defaultSite.Language.Lang) (ne .Lang "zh") -}}
+  {{- if where .AllTranslations "Lang" "zh" -}}
+    {{- $url = printf "%s?%s" $url (querify "nova-lang" .Lang) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

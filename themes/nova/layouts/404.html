@@ -1,0 +1,11 @@
+{{- define "main" }}
+<section class="not-found" id="page-content" tabindex="-1" aria-labelledby="not-found-title">
+  <p class="not-found-code" aria-hidden="true">404</p>
+  <h1 id="not-found-title">{{ partial "functions/page-title.html" . }}</h1>
+  <p class="not-found-description">{{ i18n "page_not_found_description" | default "This page may have moved or no longer exists." }}</p>
+  <nav class="not-found-actions" aria-label="{{ i18n "page_navigation" }}">
+    <a class="not-found-home" href="{{ site.Home.RelPermalink }}">{{ i18n "back_to_home" | default "Back to home" }}</a>
+    {{- with partial "functions/search-url.html" . }}<a href="{{ . }}">{{ i18n "search" | default "Search" }}</a>{{ end }}
+  </nav>
+</section>
+{{- end }}

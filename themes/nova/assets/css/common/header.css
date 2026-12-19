@@ -1,0 +1,96 @@
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: calc(var(--nav-width) + var(--gap) * 2);
+  margin: auto;
+  line-height: var(--header-height);
+  padding: 0 var(--gap);
+  column-gap: var(--gap);
+}
+
+.header-nav a {
+  display: block;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  column-gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.logo a {
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  column-gap: 0.55rem;
+}
+
+.logo a img,
+.logo a svg {
+  pointer-events: none;
+  border-radius: var(--radius-sm);
+}
+
+.theme-toggle {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem;
+  border-radius: var(--radius);
+}
+
+.theme-toggle:hover,
+.lang-menu a:hover {
+  background: var(--code-bg);
+}
+
+[data-theme="dark"] .moon {
+  display: none;
+}
+
+[data-theme="light"] .sun {
+  display: none;
+}
+
+.logo-switches {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: inherit;
+  min-height: stretch;
+  flex-wrap: inherit;
+}
+
+.logo-switches > * {
+  min-height: inherit;
+  align-items: center;
+  display: inline-flex;
+}
+
+.nav-sep {
+  color: var(--secondary);
+}
+
+.lang-menu * {
+  display: inherit;
+  min-height: inherit;
+  align-items: inherit;
+}
+
+.lang-menu a {
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0 0.4rem;
+  display: inline-flex;
+}
+
+.lang-menu a.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  text-decoration-thickness: 2px;
+}
+
+/* 顶栏 .menu 已移除，导航统一由侧边栏/profile 提供 */

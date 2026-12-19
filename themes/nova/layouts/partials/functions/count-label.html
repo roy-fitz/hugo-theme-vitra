@@ -1,0 +1,16 @@
+{{- /* 接口：dict "kind" "posts|tags|categories" "count" N，可选 "key" 指定完整计数翻译、"label" 提供自定义分类名称。返回纯文本。 */ -}}
+{{- $kind := .kind | default "posts" -}}
+{{- $count := int .count -}}
+{{- $forms := index (dict "posts" (slice "post" "posts") "tags" (slice "tag" "tags") "categories" (slice "category" "categories")) $kind -}}
+{{- $label := .label | default $kind -}}
+{{- with $forms -}}{{- $label = index . 1 -}}{{- if eq $count 1 -}}{{- $label = index . 0 -}}{{- end -}}{{- end -}}
+{{- $text := printf "%d %s" $count $label -}}
+{{- $language := index (split (lower site.Language.Lang) "-") 0 -}}
+{{- /* 其他语言尚无新增键：直接回退英文，不调用缺失的 i18n 后再 default，避免增加严格构建告警。 */ -}}
+{{- if and $forms (in (slice "en" "zh") $language) -}}
+  {{- $key := .key | default (printf "%s_count" $kind) -}}
+  {{- $text = i18n $key (dict "Count" $count) | default $text -}}
+  {{- /* 兼容站点仍覆盖 archives_total/archives_year_count 为旧式 %d 模板。 */ -}}
+  {{- if strings.Contains $text "%d" -}}{{- $text = printf $text $count -}}{{- end -}}
+{{- end -}}
+{{- return $text -}}

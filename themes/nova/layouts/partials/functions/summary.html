@@ -1,0 +1,24 @@
+{{- /* 显式摘要优先；自动摘要过滤代码、表格和标题，避免把行号拼入列表及元数据。 */ -}}
+{{- $text := "" -}}
+{{- $explicit := or (isset .Params "summary") (strings.Contains .RawContent "<!--more-->") -}}
+{{- if $explicit -}}
+  {{- $text = .Summary | plainify | htmlUnescape -}}
+{{- else -}}
+  {{- $html := .Content -}}
+  {{- $html = replaceRE `(?is)<pre\b[^>]*>.*?</pre\s*>` " " $html -}}
+  {{- $html = replaceRE `(?is)<table\b[^>]*>.*?</table\s*>` " " $html -}}
+  {{- $html = replaceRE `(?is)<h[1-6]\b[^>]*>.*?</h[1-6]\s*>` " " $html -}}
+  {{- $html = replaceRE `(?is)<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>` " " $html -}}
+  {{- $html = replaceRE `(?is)</(?:p|div|li|blockquote|section)>|<br\s*/?>` " " $html -}}
+  {{- $text = $html | plainify | htmlUnescape -}}
+{{- end -}}
+{{- $text = replaceRE `\s+` " " $text | strings.TrimSpace -}}
+{{- if not $explicit -}}
+  {{- $length := math.Max 1 (.Site.Params.summaryLength | default 180 | int) | int -}}
+  {{- /* 截取 Unicode 字符而不是 HTML，避免 truncate 返回已转义文本导致二次转义。 */ -}}
+  {{- $characters := findRE `(?s).` $text (add $length 1) -}}
+  {{- if gt (len $characters) $length -}}
+    {{- $text = printf "%s…" (delimit (first (sub $length 1) $characters) "") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $text -}}

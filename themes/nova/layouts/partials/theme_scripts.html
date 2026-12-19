@@ -1,0 +1,18 @@
+{{- $theme := resources.Get "js/theme.js" | resources.Minify -}}
+{{- if not site.Params.assets.disableFingerprinting -}}
+  {{- $theme = $theme | fingerprint -}}
+{{- end -}}
+<script id="nova-theme-script" defer src="{{ $theme.RelPermalink }}"
+  {{- if not site.Params.assets.disableFingerprinting }} integrity="{{ $theme.Data.Integrity }}" crossorigin="anonymous"{{ end }}
+  data-theme-toggle="{{ not site.Params.disableThemeToggle }}"
+  data-default-theme="{{ site.Params.defaultTheme | default "auto" }}"
+  data-theme-auto-light-label="{{ i18n "theme_auto_light" | default "Following system (light). Switch to dark theme." }}"
+  data-theme-auto-dark-label="{{ i18n "theme_auto_dark" | default "Following system (dark). Switch to light theme." }}"
+  data-theme-light-label="{{ i18n "theme_light" | default "Current theme: light. Switch to dark theme." }}"
+  data-theme-dark-label="{{ i18n "theme_dark" | default "Current theme: dark. Switch to light theme." }}"
+  data-code-scroll-label="{{ i18n "code_scroll" | default "Code block, scroll horizontally" }}"
+  data-table-scroll-label="{{ i18n "table_scroll" | default "Table, scroll horizontally" }}"
+  data-code-copy="{{ and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons") }}"
+  data-copy-label="{{ i18n "code_copy" | default "Copy" }}"
+  data-copied-label="{{ i18n "code_copied" | default "Copied!" }}"
+  data-copy-failed-label="{{ i18n "code_copy_failed" | default "Copy failed. Please copy manually." }}"></script>

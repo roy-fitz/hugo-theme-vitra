@@ -1,0 +1,13 @@
+{{- $markdown := false -}}
+{{- if .IsNamedParams -}}
+  {{- $markdown = eq (printf "%v" (.Get "md")) "true" -}}
+{{- else if .Params -}}
+  {{- $markdown = eq (printf "%v" (.Get 0)) "true" -}}
+{{- end -}}
+<div dir="rtl">
+  {{- if $markdown -}}
+    {{ .Page.RenderString (dict "display" "block") .Inner }}
+  {{- else -}}
+    {{ .Inner }}
+  {{- end -}}
+</div>

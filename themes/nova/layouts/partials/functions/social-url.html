@@ -1,0 +1,32 @@
+{{- $url := trim (.url | default "") " \t\r\n" -}}
+{{- $result := "" -}}
+{{- $name := lower (.name | default "") -}}
+{{- /* GitHub 未配置时回退到主题仓库；站点把 themeInfo.repository 置空即可关闭回退。 */ -}}
+{{- if and (eq $name "github") (not $url) -}}
+  {{- $url = trim (site.Params.themeInfo.repository | default "") " \t\r\n" -}}
+{{- end -}}
+{{- /* RSS 空地址自动跟随当前站点首页的 RSS 输出；显式地址仍可覆盖。 */ -}}
+{{- if and (eq $name "rss") (not $url) -}}
+  {{- with site.Home.OutputFormats.Get "RSS" -}}{{- $result = .RelPermalink -}}{{- end -}}
+{{- else if and (eq $name "rss") (in (slice "index.xml" "/index.xml" "/en/index.xml" "/zh/index.xml") $url) -}}
+  {{- with site.Home.OutputFormats.Get "RSS" -}}{{- $result = .RelPermalink -}}{{- end -}}
+{{- else if and $url (not (findRE `[[:cntrl:]\\]` $url)) -}}
+  {{- /* try 将无效 URL 降级为禁用按钮；保留 HTML 模板自身的 URL 转义。 */ -}}
+  {{- $parsed := try (urls.Parse $url) -}}
+  {{- if not $parsed.Err -}}
+    {{- $address := $parsed.Value -}}
+    {{- $scheme := lower $address.Scheme -}}
+    {{- if and (in (slice "http" "https") $scheme) $address.Host -}}
+      {{- $result = $url -}}
+    {{- else if and (eq $scheme "mailto") $address.Opaque -}}
+      {{- $result = $url -}}
+    {{- else if eq $scheme "" -}}
+      {{- if $address.Host -}}
+        {{- $result = $url -}}
+      {{- else if and $address.Path (not (strings.HasPrefix $url "//")) -}}
+        {{- $result = strings.TrimPrefix "/" $url | relURL -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

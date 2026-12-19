@@ -1,0 +1,7 @@
+{{- with first 1 (partial "templates/_funcs/get-page-images.html" .) -}}
+  {{- range . }}<meta name="twitter:image" content="{{ .Permalink }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+{{- else }}<meta name="twitter:card" content="summary">{{ end }}
+<meta name="twitter:title" content="{{ partial "functions/page-title.html" . | default site.Title | plainify }}">
+<meta name="twitter:description" content="{{ .Description | default (partial "functions/summary.html" .) | default site.Params.description | plainify | truncate 180 }}">
+{{- with site.Params.social -}}{{- if reflect.IsMap . -}}{{- with .twitter -}}<meta name="twitter:site" content="@{{ strings.TrimPrefix "@" . }}">{{ end }}{{ end }}{{ end }}

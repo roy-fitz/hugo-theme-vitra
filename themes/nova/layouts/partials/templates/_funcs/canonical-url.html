@@ -1,0 +1,13 @@
+{{- /* canonical、Open Graph 与 JSON-LD 使用同一个绝对 HTTP(S) 地址。 */ -}}
+{{- $canonical := .Permalink -}}
+{{- with (partial "functions/pagination.html" .).paginator -}}
+  {{- $canonical = ((urls.Parse $canonical).ResolveReference (urls.Parse .URL)).String -}}
+{{- end -}}
+{{- with .Params.canonicalURL -}}
+  {{- $source := strings.TrimSpace . -}}
+  {{- $url := urls.Parse $source -}}
+  {{- if or (not $url.IsAbs) (in (slice "http" "https") (lower $url.Scheme)) -}}
+    {{- $canonical = ((urls.Parse $.Permalink).ResolveReference $url).String -}}
+  {{- end -}}
+{{- end -}}
+{{- return $canonical -}}

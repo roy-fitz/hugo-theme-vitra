@@ -1,0 +1,13 @@
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+  {{- if and (not .Params.searchHidden) (not .Params.hidden) (not (in (slice "search" "archives") .Layout)) -}}
+    {{- $tags := slice -}}
+    {{- range .GetTerms "tags" -}}{{- $tags = $tags | append .LinkTitle -}}{{- end -}}
+    {{- $categories := slice -}}
+    {{- range .GetTerms "categories" -}}{{- $categories = $categories | append .LinkTitle -}}{{- end -}}
+    {{- $date := "" -}}
+    {{- if not .Date.IsZero -}}{{- $date = .Date.Format "2006-01-02" -}}{{- end -}}
+    {{- $index = $index | append (dict "title" .Title "content" (.Plain | htmlUnescape) "permalink" .Permalink "summary" (partial "functions/summary.html" .) "tags" $tags "categories" $categories "date" $date) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}
