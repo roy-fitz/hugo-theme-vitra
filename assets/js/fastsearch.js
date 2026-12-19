@@ -110,8 +110,8 @@ import { createSearchEngine, normalize } from "./search-worker.js";
       if (query) url.searchParams.set("q", query);
       else url.searchParams.delete("q");
       const state = history.state && typeof history.state === "object" ? { ...history.state } : {};
-      if (changed) delete state.novaSearch;
-      if (position) state.novaSearch = { query, ...position };
+      if (changed) delete state.vitraSearch;
+      if (position) state.vitraSearch = { query, ...position };
       if (changed || position) history.replaceState(state, "", url.href);
     } catch {
       // 浏览器禁用 History API 时，搜索本身仍可继续使用。
@@ -352,17 +352,17 @@ import { createSearchEngine, normalize } from "./search-worker.js";
   window.addEventListener("popstate", () => {
     composing = false;
     input.value = readURL();
-    pendingRestore = history.state?.novaSearch;
+    pendingRestore = history.state?.vitraSearch;
     performSearch();
   });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted && !composing) {
-      pendingRestore = history.state?.novaSearch;
+      pendingRestore = history.state?.vitraSearch;
       performSearch();
     }
   });
 
   if (!input.value) input.value = readURL();
-  pendingRestore = history.state?.novaSearch;
+  pendingRestore = history.state?.vitraSearch;
   performSearch();
 })();

@@ -2,7 +2,7 @@
 {{- if not site.Params.assets.disableFingerprinting -}}
   {{- $theme = $theme | fingerprint -}}
 {{- end -}}
-<script id="nova-theme-script" defer src="{{ $theme.RelPermalink }}"
+<script id="vitra-theme-script" defer src="{{ $theme.RelPermalink }}"
   {{- if not site.Params.assets.disableFingerprinting }} integrity="{{ $theme.Data.Integrity }}" crossorigin="anonymous"{{ end }}
   data-theme-toggle="{{ not site.Params.disableThemeToggle }}"
   data-default-theme="{{ site.Params.defaultTheme | default "auto" }}"

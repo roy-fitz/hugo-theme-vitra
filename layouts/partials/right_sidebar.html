@@ -32,9 +32,9 @@
     {{- else -}}
       {{- with site.GetPage "about" -}}{{- $aboutURL = .RelPermalink -}}{{- end -}}
     {{- end }}
-    <section class="about-site" aria-labelledby="nova-about-title">
+    <section class="about-site" aria-labelledby="vitra-about-title">
       <div class="right-sidebar-card-heading">
-        <h3 class="right-sidebar-title" id="nova-about-title">
+        <h3 class="right-sidebar-title" id="vitra-about-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
           <span>{{ i18n "about_site_title" | default "About" }}</span>
         </h3>
@@ -50,7 +50,7 @@
     {{- end }}
 
     {{- if $showQuote }}
-    <section class="daily-quote-card" id="nova-quote" aria-labelledby="nova-quote-title"
+    <section class="daily-quote-card" id="vitra-quote" aria-labelledby="vitra-quote-title"
       data-quote-remote="{{ ne $quote.remote false }}"
       data-quote-provider="{{ $quoteSource.provider }}"
       data-quote-url="{{ $quoteSource.url }}"
@@ -62,7 +62,7 @@
       data-source-fallback="{{ i18n "quote_unknown_source" }}"
       data-state="idle">
       <div class="right-sidebar-card-heading">
-        <h3 class="right-sidebar-title" id="nova-quote-title">
+        <h3 class="right-sidebar-title" id="vitra-quote-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7H5v6h5V7Zm9 0h-5v6h5V7ZM10 13c0 3-1 4-4 5m13-5c0 3-1 4-4 5"/></svg>
           <span>{{ i18n "daily_quote" | default "Quote" }}</span>
         </h3>
@@ -80,7 +80,7 @@
     {{- end }}
 
     {{- if $showRuntime }}
-    <section class="runtime-widget" id="nova-runtime" aria-labelledby="nova-runtime-title"
+    <section class="runtime-widget" id="vitra-runtime" aria-labelledby="vitra-runtime-title"
       data-empty-label="{{ i18n "runtime_empty" }}"
       data-invalid-label="{{ i18n "runtime_invalid" }}"
       data-future-label="{{ i18n "runtime_future" }}"
@@ -88,7 +88,7 @@
       data-no-script-label="{{ i18n "runtime_no_script" }}"
       data-state="{{ if $startDate }}idle{{ else }}empty{{ end }}">
       <div class="right-sidebar-card-heading">
-        <h3 class="right-sidebar-title" id="nova-runtime-title">
+        <h3 class="right-sidebar-title" id="vitra-runtime-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
           <span>{{ i18n "site_runtime" | default "Site runtime" }}</span>
         </h3>

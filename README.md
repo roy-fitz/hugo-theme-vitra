@@ -28,8 +28,11 @@ A blended liquid-glass Hugo theme. Glass that melts into the background — no o
 Requires **Hugo Extended ≥ 0.146**.
 
 ```bash
-git clone https://github.com/roy-fitz/hugo-theme-vitra.git my-blog
+hugo new site my-blog
 cd my-blog
+git clone https://github.com/roy-fitz/hugo-theme-vitra.git themes/vitra
+cp -r themes/vitra/exampleSite/content content
+cp themes/vitra/exampleSite/hugo.toml hugo.toml   # then remove the themesDir line
 hugo server        # preview at http://localhost:1313
 hugo --minify      # build to public/
 ```
@@ -71,7 +74,7 @@ Body text…
 Vitra is built on the [Nova](https://github.com/timoforge/hugo-theme-nova) Hugo theme (itself derived from PaperMod), with an original liquid-glass layer, palette system, and water effect.
 
 - Hugo — Apache-2.0
-- Nova / PaperMod — MIT (see `LICENSE-nova`)
+- Nova / PaperMod — MIT (see `LICENSE`)
 - GitHub icon — Simple Icons, CC0
 - Mail / notebook icons — Lucide style, ISC
 - Placeholder avatar and favicons — replace with your own

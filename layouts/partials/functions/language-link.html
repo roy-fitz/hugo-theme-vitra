@@ -3,7 +3,7 @@
 {{- $defaultSite := partial "functions/default-site.html" . -}}
 {{- if and .IsHome .IsTranslated (ne .Site.Params.preferChineseHome false) (eq .Lang $defaultSite.Language.Lang) (ne .Lang "zh") -}}
   {{- if where .AllTranslations "Lang" "zh" -}}
-    {{- $url = printf "%s?%s" $url (querify "nova-lang" .Lang) -}}
+    {{- $url = printf "%s?%s" $url (querify "vitra-lang" .Lang) -}}
   {{- end -}}
 {{- end -}}
 {{- return $url -}}

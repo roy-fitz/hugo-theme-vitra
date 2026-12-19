@@ -10,13 +10,13 @@
   {{- range .AllTranslations -}}{{- if eq .Lang "zh" }}
 <script>(function(){
   var url=new URL(location.href),language={{ $defaultSite.Language.Lang | jsonify | safeJS }};
-  if(url.searchParams.get('nova-lang')===language){
-    try{sessionStorage.setItem('nova-lang-pref',language);}catch(e){}
-    url.searchParams.delete('nova-lang');
+  if(url.searchParams.get('vitra-lang')===language){
+    try{sessionStorage.setItem('vitra-lang-pref',language);}catch(e){}
+    url.searchParams.delete('vitra-lang');
     try{history.replaceState(history.state,'',url.href);}catch(e){}
     return;
   }
-  try{if(sessionStorage.getItem('nova-lang-pref'))return;}catch(e){return;}
+  try{if(sessionStorage.getItem('vitra-lang-pref'))return;}catch(e){return;}
   location.replace({{ .Permalink | jsonify | safeJS }});
 })();</script>
   {{- end -}}{{- end -}}

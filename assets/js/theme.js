@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const settings = document.getElementById("nova-theme-script")?.dataset || {};
+  const settings = document.getElementById("vitra-theme-script")?.dataset || {};
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const desktop = window.matchMedia("(width > 1200px)");
   const root = document.documentElement;
@@ -21,7 +21,7 @@
   languageLinks.forEach((link) => {
     link.addEventListener("click", () => {
       syncLanguageLinks();
-      try { sessionStorage.setItem("nova-lang-pref", link.dataset.language); } catch (_) { /* 显式首页选择也随目标地址传递。 */ }
+      try { sessionStorage.setItem("vitra-lang-pref", link.dataset.language); } catch (_) { /* 显式首页选择也随目标地址传递。 */ }
     });
     link.addEventListener("pointerdown", syncLanguageLinks);
     link.addEventListener("contextmenu", syncLanguageLinks);
@@ -424,7 +424,7 @@
     function rememberSelection() {
       try {
         const state = history.state && typeof history.state === "object" ? { ...history.state } : {};
-        state.novaToc = selected ? { hash: location.hash, target: selected.getAttribute("href"), y: window.scrollY } : null;
+        state.vitraToc = selected ? { hash: location.hash, target: selected.getAttribute("href"), y: window.scrollY } : null;
         history.replaceState(state, "");
       } catch (_) { /* 历史状态不可写时，刷新仍按实际阅读位置高亮。 */ }
     }
@@ -444,7 +444,7 @@
       schedule();
     }
     function restoreSelection() {
-      const saved = history.state?.novaToc;
+      const saved = history.state?.vitraToc;
       releaseSelection(false);
       // 只恢复与浏览器实际位置吻合的显式选择，不将 URL 中的旧锚点当作阅读位置。
       if (saved && saved.hash === location.hash && Number.isFinite(saved.y) && Math.abs(saved.y - window.scrollY) <= 2) {
@@ -539,7 +539,7 @@
   initToc();
 
   function initQuote() {
-    const quote = document.getElementById("nova-quote");
+    const quote = document.getElementById("vitra-quote");
     if (!quote) return;
     const text = quote.querySelector("[data-quote-text]");
     const source = quote.querySelector("[data-quote-source]");

@@ -1,4 +1,4 @@
-/* Liquid glass over Nova */
+/* Liquid glass over Vitra */
 :root{--glass:rgba(255,255,255,.42);--glass-border:rgba(255,255,255,.65);--theme:transparent;--entry:transparent}
 [data-theme="dark"]{--glass:rgba(28,28,34,.42);--glass-border:rgba(255,255,255,.16)}
 body{background:#eef2fb}
