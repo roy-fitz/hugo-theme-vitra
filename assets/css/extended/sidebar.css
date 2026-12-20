@@ -708,7 +708,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 28px;
+  min-height: var(--touch-target);
   padding: 0 14px;
   font-size: 0.88rem;
   font-weight: 500;
@@ -994,7 +994,7 @@
 }
 
 .quote-refresh {
-  min-height: 28px;
+  min-height: var(--touch-target);
   padding: 0.2rem 0.3rem;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -1191,7 +1191,7 @@
   }
 
   .toc-details .toc-inner a {
-    min-height: 28px;
+    min-height: var(--touch-target);
     padding-block: 0.6rem;
   }
 }
@@ -1274,7 +1274,7 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    min-height: 28px;
+    min-height: var(--touch-target);
     padding: 0.5rem 0.35rem;
     font-size: 0.875rem;
     overflow-wrap: anywhere;
@@ -1532,7 +1532,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: 28px;
+  min-height: var(--touch-target);
   padding: 0.4rem 0.5rem;
   font-size: 0.78rem;
   font-weight: 500;
