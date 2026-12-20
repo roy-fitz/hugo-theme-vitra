@@ -430,3 +430,7 @@ body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{position:fixed!important
 body.sidebar-smart .sidebar-profile-inner{opacity:0}
 body.toc-smart .toc-right,body.toc-smart .right-sidebar{opacity:0}
 }
+html.water-off .water-btn{opacity:.35}
+html.water-off .water-btn svg path{stroke-dasharray:3 3}
+html.water-off #meteor{display:none}
+body.list .sidebar-profile-inner .status-line{display:none!important}
