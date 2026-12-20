@@ -17,8 +17,8 @@
 .pagination a {
     color: var(--accent-contrast);
     font-size: 13px;
-    line-height: 36px;
-    background: var(--accent);
+    line-height: 28px;
+    background: transparent;
     border-radius: calc(36px / 2);
     padding: 0 16px;
 }

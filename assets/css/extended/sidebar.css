@@ -68,15 +68,15 @@
   align-items: center;
   text-align: center;
   padding: 1.5rem 1.25rem;
-  background: var(--entry);
-  border: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   border-radius: var(--sidebar-radius);
   box-shadow: var(--shadow-soft);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .sidebar-profile-inner:hover {
-  border-color: var(--accent-border);
+  
 }
 
 .sidebar-avatar-link {
@@ -111,12 +111,12 @@
 }
 
 .sidebar-profile-inner:hover .sidebar-avatar-placeholder {
-  border-color: var(--accent-border);
+  
   transform: scale(1.03);
 }
 
 .sidebar-profile-inner:hover img {
-  border-color: var(--accent-border);
+  
   transform: scale(1.03);
 }
 
@@ -160,7 +160,7 @@
   color: var(--secondary);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 999px;
   text-decoration: none;
   font-size: clamp(0.82rem, 1.6vw, 0.9rem);
   font-weight: 500;
@@ -170,20 +170,20 @@
 
 .sidebar-button:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
 }
 
 /* 当前所在页面：淡色 accent 底 + 加粗，不再与主操作按钮抢同样的实心强调。 */
 .sidebar-button.active {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
   font-weight: 600;
 }
 
 .sidebar-button.active:hover {
-  background: var(--accent-soft);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
   border-color: var(--accent);
   color: var(--accent-strong);
 }
@@ -248,8 +248,8 @@
 
 .sidebar-tag:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
 }
 
 .sidebar-tag-empty {
@@ -274,7 +274,7 @@
 
 .sidebar-latest-post:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 /* ============================================
@@ -352,15 +352,15 @@
 .post-entry {
   padding: var(--space-4) var(--space-5);
   margin-bottom: var(--space-3);
-  background: var(--entry);
-  border: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   border-radius: var(--content-radius);
   box-shadow: none;
   transition: border-color 0.2s ease;
 }
 
 .post-entry:hover {
-  border-color: var(--accent-border);
+  
 }
 
 .post-entry .entry-header h2 {
@@ -595,7 +595,7 @@
 
 .tl-tag:hover {
   color: var(--accent-strong);
-  border-color: var(--accent-border);
+  
 }
 
 /* --- Mobile: compact timeline --- */
@@ -666,16 +666,16 @@
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--primary);
-  background: var(--entry);
-  border: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   border-radius: var(--radius-pill);
   text-decoration: none;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .terms-tags li a:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
   color: var(--accent-strong);
 }
 
@@ -708,22 +708,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--touch-target);
-  padding: 0.5rem 1rem;
+  min-height: 28px;
+  padding: 0 14px;
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--primary);
-  background: var(--entry);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
   text-decoration: none;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .pagination a:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
 }
 
 .pagination .next {
@@ -743,8 +743,8 @@
 }
 
 .toc-right .toc-details {
-  background: var(--entry);
-  border: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   border-radius: var(--sidebar-radius);
   padding: 0.5rem 0.75rem;
 }
@@ -832,12 +832,12 @@
 
 .toc-details .toc-inner a:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 .toc-details .toc-inner a.active {
   color: var(--accent-strong);
-  background: var(--accent-soft);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
   border-inline-start-color: var(--accent);
   font-weight: 500;
 }
@@ -874,8 +874,8 @@
   overscroll-behavior-y: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
-  background: var(--entry);
-  border: 1px solid var(--border-soft);
+  background: transparent;
+  border: 0;
   border-radius: var(--sidebar-radius);
   box-shadow: var(--shadow-soft);
   overflow-wrap: anywhere;
@@ -949,8 +949,8 @@
 .daily-quote {
   padding: 0.7rem 0.75rem;
   background: var(--surface-inset);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 999px;
 }
 
 .daily-quote-text {
@@ -1011,8 +1011,8 @@
 
 .quote-refresh:hover:not(:disabled) {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
 }
 
 .quote-refresh:disabled {
@@ -1191,7 +1191,7 @@
   }
 
   .toc-details .toc-inner a {
-    min-height: var(--touch-target);
+    min-height: 28px;
     padding-block: 0.6rem;
   }
 }
@@ -1274,7 +1274,7 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    min-height: var(--touch-target);
+    min-height: 28px;
     padding: 0.5rem 0.35rem;
     font-size: 0.875rem;
     overflow-wrap: anywhere;
@@ -1330,7 +1330,7 @@
 
 .tag-header-rss:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 /* Tag header meta row */
@@ -1399,8 +1399,8 @@
 
 .entry-tag:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
 }
 
 .entry-tag-current {
@@ -1455,8 +1455,8 @@
   align-items: center;
   padding: 0.5rem 0.3rem;
   background: var(--surface-muted);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 999px;
   text-align: center;
 }
 
@@ -1512,7 +1512,7 @@
 
 .tag-info-related-item:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 .tag-info-related-name {
@@ -1532,21 +1532,21 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: var(--touch-target);
+  min-height: 28px;
   padding: 0.4rem 0.5rem;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--secondary);
   text-decoration: none;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 999px;
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .tag-info-back:hover {
   color: var(--accent-strong);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  
 }
 
 .tag-info-back svg {
