@@ -220,11 +220,11 @@ html[data-theme="dark"] .post-tags a{border-color:rgba(255,255,255,.20)!importan
 .home-search button,.searchbox button,.search-form button,.search-component .search-button{height:44px;min-height:44px!important;padding:0 16px!important;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 /* Liquid glass hover / press / focus for every pill and button */
 .button,.sidebar-button,.post-tags a,.tl-tag,.search-tag,.tag-index-link,.entry-tag,.home-search button,.searchbox button,.search-form button{transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease!important}
-.button:hover,.sidebar-button:hover,.post-tags a:hover,.tl-tag:hover,.search-tag:hover,.tag-index-link:hover,.entry-tag:hover,.home-search button:hover,.searchbox button:hover,.search-form button:hover{
+.button:hover,.pagination a:hover,.sidebar-button:hover,.post-tags a:hover,.tl-tag:hover,.search-tag:hover,.tag-index-link:hover,.entry-tag:hover,.home-search button:hover,.searchbox button:hover,.search-form button:hover{
  background:rgba(255,255,255,.34)!important;border-color:rgba(255,255,255,.65)!important;transform:translateY(-1px);
  box-shadow:0 10px 26px rgba(31,38,135,.14),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.38),inset 1px 0 1px rgba(255,255,255,.45),inset -1px 0 1px rgba(255,255,255,.28)!important;
  backdrop-filter:blur(20px) saturate(1.95) brightness(1.10);-webkit-backdrop-filter:blur(20px) saturate(1.95) brightness(1.10)}
-html[data-theme="dark"] .button:hover,html[data-theme="dark"] .sidebar-button:hover,html[data-theme="dark"] .post-tags a:hover,html[data-theme="dark"] .tl-tag:hover,html[data-theme="dark"] .search-tag:hover,html[data-theme="dark"] .tag-index-link:hover,html[data-theme="dark"] .entry-tag:hover,html[data-theme="dark"] .home-search button:hover,html[data-theme="dark"] .searchbox button:hover,html[data-theme="dark"] .search-form button:hover{
+html[data-theme="dark"] .button:hover,html[data-theme="dark"] .pagination a:hover,.pagination a:hover,html[data-theme="dark"] .sidebar-button:hover,html[data-theme="dark"] .post-tags a:hover,html[data-theme="dark"] .tl-tag:hover,html[data-theme="dark"] .search-tag:hover,html[data-theme="dark"] .tag-index-link:hover,html[data-theme="dark"] .entry-tag:hover,html[data-theme="dark"] .home-search button:hover,html[data-theme="dark"] .searchbox button:hover,html[data-theme="dark"] .search-form button:hover{
  background:rgba(120,200,255,.20)!important;border-color:rgba(160,220,255,.60)!important}
 .button:active,.sidebar-button:active,.post-tags a:active,.tl-tag:active,.search-tag:active,.tag-index-link:active,.entry-tag:active,.home-search button:active,.searchbox button:active,.search-form button:active{transform:translateY(0) scale(.97)!important}
 .button:focus-visible,.sidebar-button:focus-visible,.post-tags a:focus-visible,.tl-tag:focus-visible,.search-tag:focus-visible,.tag-index-link:focus-visible,.entry-tag:focus-visible,.home-search button:focus-visible,.searchbox button:focus-visible,.search-form button:focus-visible{outline:2px solid rgba(0,153,255,.75)!important;outline-offset:2px}
@@ -238,11 +238,11 @@ html[data-theme="dark"] .sidebar-button.active{background:rgba(0,122,255,.22)!im
 /* Blended: no outlines at rest, glass appears on hover */
 .sidebar-button,.button{border-color:transparent!important}
 .post-tags a,.tl-tag,.search-tag,.tag-index-link,.entry-tag{border-color:transparent!important;box-shadow:none!important}
-.sidebar-button:hover,.button:hover,.post-tags a:hover,.tl-tag:hover,.search-tag:hover,.tag-index-link:hover,.entry-tag:hover{border-color:rgba(160,220,255,.60)!important}
+.sidebar-button:hover,.button:hover,.pagination a:hover,.post-tags a:hover,.tl-tag:hover,.search-tag:hover,.tag-index-link:hover,.entry-tag:hover{border-color:rgba(160,220,255,.60)!important}
 .sidebar-button.active,.button.active,.entry-tag-current{border-color:rgba(120,200,255,.50)!important}
 html[data-theme="dark"] .sidebar-button,html[data-theme="dark"] .button,html[data-theme="dark"] .post-tags a,html[data-theme="dark"] .tl-tag,html[data-theme="dark"] .search-tag,html[data-theme="dark"] .tag-index-link,html[data-theme="dark"] .entry-tag{border-color:transparent!important}
 html[data-theme="dark"] .sidebar-button.active,html[data-theme="dark"] .entry-tag-current{border-color:rgba(120,200,255,.50)!important}
-html[data-theme="dark"] .sidebar-button:hover,html[data-theme="dark"] .button:hover,html[data-theme="dark"] .post-tags a:hover,html[data-theme="dark"] .tl-tag:hover,html[data-theme="dark"] .search-tag:hover,html[data-theme="dark"] .tag-index-link:hover,html[data-theme="dark"] .entry-tag:hover{border-color:rgba(160,220,255,.60)!important}
+html[data-theme="dark"] .sidebar-button:hover,html[data-theme="dark"] .button:hover,html[data-theme="dark"] .pagination a:hover,.pagination a:hover,html[data-theme="dark"] .post-tags a:hover,html[data-theme="dark"] .tl-tag:hover,html[data-theme="dark"] .search-tag:hover,html[data-theme="dark"] .tag-index-link:hover,html[data-theme="dark"] .entry-tag:hover{border-color:rgba(160,220,255,.60)!important}
 .sidebar-button,html[data-theme="dark"] .sidebar-button,.sidebar-button.active,html[data-theme="dark"] .sidebar-button.active,.sidebar-button:hover,html[data-theme="dark"] .sidebar-button:hover{border:0!important;box-shadow:none!important}
 /* Whole site blended: no outlines, material only */
 .post-entry,.sidebar-profile-inner,.right-sidebar-card,.post-single .post-content,.tl-entry,.tag-info-card,.term-related-mobile,.search-recent-entry,.toc-right,.daily-quote-card{border:0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)!important}
@@ -250,7 +250,7 @@ html[data-theme="dark"] .post-entry,html[data-theme="dark"] .sidebar-profile-inn
 .button,.sidebar-nav .button,.home-search input,.search-form input,.searchbox input,.tag-search-input,.home-search button,.searchbox button,.search-form button{border:0!important;box-shadow:none!important}
 .sidebar-divider,.sidebar-section{border:0!important}
 .button,html[data-theme="dark"] .button{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.button:hover,html[data-theme="dark"] .button:hover{background:rgba(120,200,255,.16)!important;border:0!important}
+.button:hover,.pagination a:hover,html[data-theme="dark"] .button:hover{background:rgba(120,200,255,.16)!important;border:0!important}
 .post-entry::after,.sidebar-profile-inner::after,.right-sidebar-card::after,.post-single .post-content::after,.button::after{content:none!important;display:none!important}
 .profile,.profile_inner{border-color:rgba(255,255,255,.10)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.18)!important}
 html[data-theme="dark"] .profile,html[data-theme="dark"] .profile_inner{border-color:rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.22)!important}
