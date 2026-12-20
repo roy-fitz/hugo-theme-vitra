@@ -129,9 +129,10 @@
 (function(){
   var el=document.querySelector('.sidebar-profile');
   if(!el||!window.matchMedia('(min-width:1025px)').matches)return;
+  el.querySelector('.sidebar-profile-inner').style.opacity='1';
   var tocMode='{{ site.Params.tocMode | default "smart" }}';
   var tocFix=document.querySelector('.toc-right')||document.querySelector('.right-sidebar');
-  if(tocFix){
+  if(tocFix){tocFix.style.opacity='1';
     tocFix.style.width='240px';tocFix.style.zIndex='5';
     var tocLeft='calc(max(24px,(100vw - 1274px)/2) + 1034px)';
     if(tocMode==='fixed'){
