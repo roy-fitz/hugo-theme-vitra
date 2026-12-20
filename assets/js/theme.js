@@ -59,8 +59,7 @@
 
   const header = document.querySelector(".header");
   function updateHeaderOffset() {
-    anchorOffset = (header ? header.getBoundingClientRect().height : 0) + 16;
-    root.style.setProperty("--anchor-offset", `${anchorOffset}px`);
+    anchorOffset = 16;
   }
   updateHeaderOffset();
   window.addEventListener("resize", updateHeaderOffset, { passive: true });
