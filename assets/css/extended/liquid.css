@@ -376,3 +376,4 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 /* Uniform 2px gap between icon rows */
 .sidebar-profile-inner .controls-row{margin-top:2px!important}
 .profile .controls-row{margin-top:-14px!important}
+@media(max-width:1024px){body:not(:has(.profile)) .sidebar-profile-inner .status-line{display:none!important}}
