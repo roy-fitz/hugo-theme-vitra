@@ -436,3 +436,5 @@ html.water-off #meteor{display:none}
 body.list .sidebar-profile-inner .status-line{display:none!important}
 @media(width<=1200px){.toc-details:not(.toc-user-open) .toc-inner{display:none}}
 .md-content .highlight pre{overflow-x:auto}
+
+@media(width>1200px){.main:has(.page-with-sidebar){max-width:var(--layout-width)!important}.page-with-sidebar{grid-template-columns:var(--sidebar-w) minmax(0,1fr) var(--toc-w);grid-template-areas:"sidebar header toc" "sidebar content toc"}}
