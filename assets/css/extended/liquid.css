@@ -120,7 +120,7 @@ html[data-theme="dark"] .toc-right{background:rgba(28,28,34,.22)!important;borde
 .toc-right{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding:0}
 .toc-inner a:hover,.toc-inner a.active,.toc-inner .active a{background:rgba(0,122,255,.22)!important;color:inherit!important;border-radius:10px!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45)!important}
 .toc-inner a{display:block;width:100%;box-sizing:border-box;padding:6px 10px}
-.toc-inner{overflow:visible!important;padding:4px}
+.toc-inner{overflow-y:auto!important;padding:4px}
 .toc-inner a{padding:6px 10px!important}
 .daily-quote-card{background:transparent!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
 .daily-quote-card{border:0!important}

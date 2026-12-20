@@ -375,8 +375,9 @@
       // 只滚动目录容器，不用 scrollIntoView 带动正文。
       const bounds = inner.getBoundingClientRect();
       const linkBounds = next.getBoundingClientRect();
-      if (linkBounds.top < bounds.top) inner.scrollTop -= bounds.top - linkBounds.top + 8;
-      else if (linkBounds.bottom > bounds.bottom) inner.scrollTop += linkBounds.bottom - bounds.bottom + 8;
+      const band = bounds.height * 0.25;
+      if (linkBounds.top < bounds.top + band) inner.scrollTop -= (bounds.top + band) - linkBounds.top;
+      else if (linkBounds.bottom > bounds.bottom - band) inner.scrollTop += linkBounds.bottom - (bounds.bottom - band);
     }
 
     function update() {
