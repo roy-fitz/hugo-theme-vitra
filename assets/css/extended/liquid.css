@@ -339,3 +339,4 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .water-btn:active{transform:translateY(1px);opacity:.6}
 .water-btn.off{opacity:.35}
 .water-btn.off svg path{stroke-dasharray:3 3}
+.home-left{top:18px!important}
