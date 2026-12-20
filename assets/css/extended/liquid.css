@@ -373,3 +373,6 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .profile .social-icons,.profile .controls-row{max-width:100%}
 .sidebar-profile-inner .social-icons,.sidebar-profile-inner .controls-row{max-width:182px}
 @media(max-width:1024px){body:not(:has(.profile)) .sidebar-profile-inner .social-icons{display:none!important}}
+/* Uniform 2px gap between icon rows */
+.sidebar-profile-inner .controls-row{margin-top:2px!important}
+.profile .controls-row{margin-top:-14px!important}
