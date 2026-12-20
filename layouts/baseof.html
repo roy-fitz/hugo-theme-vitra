@@ -4,7 +4,7 @@
 <html lang="{{ $language.locale }}" dir="{{ $language.direction }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">
 <head>{{ partial "head.html" . }}</head>
 <body class="{{ if or (ne .Kind "page") (in (slice "archives" "search") .Layout) }}list {{ end }}sidebar-{{ site.Params.sidebarMode | default "smart" }} toc-{{ site.Params.tocMode | default "smart" }}" id="top">
-<div class="mobile-bar"><a href="/">{{ site.Title }}</a></div>
+<div class="mobile-bar"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></div>
   <a class="skip-link" href="{{ if eq .Layout "search" }}#searchComponent{{ else }}#page-content{{ end }}">{{ i18n "skip_to_content" | default "Skip to content" }}</a>
   {{ partial "header.html" . }}
   <main class="main" id="main-content" tabindex="-1">{{ block "main" . }}{{ end }}</main>

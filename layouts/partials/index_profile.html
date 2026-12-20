@@ -1,7 +1,7 @@
 {{- $profile := site.Params.profileMode | default dict -}}
 <div class="profile">
   <div class="profile_inner">
-    <a href="/">{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
+    <a href="{{ site.Home.RelPermalink }}">{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
     <h1>{{ $profile.title | default site.Title | markdownify }}</h1>
     <span>{{ with $profile.subtitle }}{{ . | markdownify }}{{ else }}{{ i18n "profile_subtitle" | markdownify }}{{ end }}</span>
     {{ partial "social_icons.html" . }}

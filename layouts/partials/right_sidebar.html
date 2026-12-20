@@ -52,7 +52,7 @@
 
     {{- if $showQuote }}
     <section class="daily-quote-card" id="vitra-quote" aria-labelledby="vitra-quote-title"
-      data-quote-remote="{{ ne $quote.remote false }}"
+      data-quote-remote="{{ eq $quote.remote true }}"
       data-quote-provider="{{ $quoteSource.provider }}"
       data-quote-url="{{ $quoteSource.url }}"
       data-quote-interval="{{ $quote.refreshInterval | default 0 }}"
