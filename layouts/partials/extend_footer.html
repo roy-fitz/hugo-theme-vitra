@@ -1,7 +1,7 @@
 <script>
 (function(){
  window.fmtViews=function(n){function u(v,s){return (v).toFixed(1).replace(/\.0$/,'')+s}if(n<1000)return ''+n;if(n<1000000)return u(n/1000,'k');if(n<1000000000)return u(n/1000000,'M');return u(n/1000000000,'B')};
- {{ with site.Params.viewsApi }}fetch('{{ . }}'){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){var a=document.getElementById('views');if(a)a.textContent='Views '+window.fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=window.fmtViews(v.views)}).catch(function(){});
+ {{ with site.Params.viewsApi }}fetch('{{ . }}'){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){if(!v||!Number.isSafeInteger(v.views)||v.views<0)return;var a=document.getElementById('views');if(a)a.textContent='Views '+window.fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=window.fmtViews(v.views)}).catch(function(){});
 })();
 </script>
 <canvas id="meteor" aria-hidden="true"></canvas>
@@ -93,7 +93,7 @@
  var off=matchMedia('(max-width:1024px)').matches;try{var w=localStorage.getItem('water');if(w)off=w==='off'}catch(e){}
  window._waterOff=off;
  var b=document.querySelector('.water-btn');if(!b)return;
- function show(){b.classList.toggle('off',off);b.title='Water ripple: '+(off?'off':'on');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(!off))}
+ function show(){document.documentElement.classList.toggle('water-off',off);b.classList.toggle('off',off);b.title='Water ripple: '+(off?'off':'on');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(!off))}
  show();
  b.addEventListener('click',function(){off=!off;window._waterOff=off;try{localStorage.setItem('water',off?'off':'on')}catch(e){}show();b.blur()});
 })();
