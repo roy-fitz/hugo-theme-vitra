@@ -196,25 +196,10 @@
   }
 
   if (settings.codeCopy === "true") {
-    document.querySelectorAll("pre > code").forEach((code) => {
-      const pre = code.parentElement;
-      const cell = code.closest("td");
-      if (cell && cell.parentElement.children.length > 1 && cell === cell.parentElement.firstElementChild) return;
-      let container = code.closest(".highlight") || pre;
-      if (container.querySelector(".copy-code")) return;
-      if (container === pre) {
-        container = document.createElement("div");
-        container.className = "code-block";
-        pre.before(container);
-        container.appendChild(pre);
-      }
-      const toolbar = document.createElement("div");
-      toolbar.className = "code-toolbar";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "copy-code";
-      button.textContent = settings.copyLabel;
-      button.setAttribute("aria-live", "polite");
+    document.querySelectorAll(".copy-code").forEach((button) => {
+      const container = button.closest(".highlight, .code-block");
+      const code = container?.querySelector("pre > code");
+      if (!code) return;
       let resetTimer = 0;
       button.addEventListener("click", async () => {
         clearTimeout(resetTimer);
@@ -236,8 +221,6 @@
           if (hadFocus && document.activeElement === document.body) button.focus({ preventScroll: true });
         }
       });
-      toolbar.appendChild(button);
-      container.prepend(toolbar);
     });
   }
 

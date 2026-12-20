@@ -1,0 +1,2 @@
+{{- $result := transform.HighlightCodeBlock . -}}
+<div class="code-block">{{- if .Page.Param "ShowCodeCopyButtons" }}<div class="code-toolbar"><button type="button" class="copy-code" aria-live="polite">{{ i18n "code_copy" | default "Copy" }}</button></div>{{ end }}{{ $result.Wrapped }}</div>
