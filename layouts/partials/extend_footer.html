@@ -123,3 +123,34 @@
   else window.addEventListener('resize',all);
 })();
 </script>
+<script>
+/* Smart sticky sidebar: starts aligned with tags, sticks top/bottom, never pushed by container end. */
+(function(){
+  var el=document.querySelector('.sidebar-profile');
+  if(!el||!window.matchMedia('(min-width:1025px)').matches)return;
+  var inner=el.querySelector('.sidebar-profile-inner'); if(!inner)return;
+  var parent=el.parentElement;
+  el.style.position='relative';el.style.top='auto';el.style.alignSelf='stretch';el.style.marginTop='0';
+  inner.style.position='absolute';inner.style.left='0';inner.style.right='0';inner.style.top='0';
+  var tags=document.querySelector('.post-tags');
+  var parentTop=parent.getBoundingClientRect().top+scrollY;
+  var startY=tags?(tags.getBoundingClientRect().top+scrollY-parentTop):68;
+  var y=startY,last=scrollY;
+  function update(){
+    var h=inner.offsetHeight,vh=innerHeight;
+    parentTop=parent.getBoundingClientRect().top+scrollY;
+    var maxY=parent.offsetHeight-h+80;
+    var dy=scrollY-last;last=scrollY;
+    y+=dy;
+    var topBound=scrollY+84-parentTop;
+    var botBound=scrollY+vh-h-16-parentTop;
+    if(h+100>vh&&y<botBound)y=botBound;
+    if(y>topBound)y=topBound;
+    y=Math.max(startY,Math.min(maxY,y));
+    inner.style.transform='translateY('+y+'px)';
+  }
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  update();
+})();
+</script>
