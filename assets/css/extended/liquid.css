@@ -434,3 +434,4 @@ html.water-off .water-btn{opacity:.35}
 html.water-off .water-btn svg path{stroke-dasharray:3 3}
 html.water-off #meteor{display:none}
 body.list .sidebar-profile-inner .status-line{display:none!important}
+@media(width<=1200px){.toc-details:not(.toc-user-open) .toc-inner{display:none}}

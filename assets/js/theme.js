@@ -479,7 +479,8 @@
       pageScrollIntent(event.target, delta);
     });
 
-    function applyBreakpoint() { details.open = desktop.matches; sync(); }
+    function applyBreakpoint() { sync(); }
+    details.querySelector('summary')?.addEventListener('click', () => details.classList.toggle('toc-user-open'));
     applyBreakpoint();
     desktop.addEventListener("change", applyBreakpoint);
     details.addEventListener("toggle", sync);
