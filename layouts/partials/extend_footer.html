@@ -139,18 +139,13 @@
   var tags=document.querySelector('.post-tags');
   var parentTop=parent.getBoundingClientRect().top+scrollY;
   var startY=tags?(tags.getBoundingClientRect().top+scrollY-parentTop):68;
-  var y=startY,last=scrollY;
   function update(){
-    var h=inner.offsetHeight,vh=innerHeight;
+    var h=inner.offsetHeight;
     parentTop=parent.getBoundingClientRect().top+scrollY;
-    var maxY=parent.offsetHeight-h+80;
-    var dy=scrollY-last;last=scrollY;
-    if(Math.abs(dy)>vh){y=scrollY+84-parentTop;}else{y+=dy;}
     var topBound=scrollY+84-parentTop;
-    var botBound=scrollY+vh-h-16-parentTop;
-    if(h+100>vh&&y<botBound)y=botBound;
-    if(y>topBound)y=topBound;
-    y=Math.max(startY,Math.min(maxY,y));
+    var y=Math.max(startY,topBound);
+    var maxY=parent.offsetHeight-h+240;
+    if(y>maxY)y=maxY;
     inner.style.transform='translateY('+y+'px)';
   }
   addEventListener('scroll',update,{passive:true});
