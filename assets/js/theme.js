@@ -235,7 +235,6 @@
       pre.removeAttribute("tabindex");
       return;
     }
-    pre.classList.add("reading-scroll");
     readingScrollers.push({ element: pre, label: settings.codeScrollLabel });
   });
   if (readingScrollers.length) {
@@ -300,24 +299,6 @@
     const sidebarColumn = details.closest(".toc-right");
     const sidebarCard = document.querySelector(".sidebar-profile-inner");
     let sidebarFrame = 0;
-    function syncSidebarMaxHeight() {
-      sidebarFrame = 0;
-      if (!sidebarColumn) return;
-      if (!desktop.matches || !sidebarCard) { sidebarColumn.style.removeProperty("--toc-max-h"); return; }
-      const limit = Math.min(
-        Math.round(sidebarCard.getBoundingClientRect().height),
-        Math.round(root.clientHeight - anchorOffset - 16)
-      );
-      if (limit > 160) sidebarColumn.style.setProperty("--toc-max-h", `${limit}px`);
-      else sidebarColumn.style.removeProperty("--toc-max-h");
-    }
-    function scheduleSidebarMaxHeight() { if (!sidebarFrame) sidebarFrame = requestAnimationFrame(syncSidebarMaxHeight); }
-    scheduleSidebarMaxHeight();
-    if (sidebarCard && "ResizeObserver" in window) new ResizeObserver(scheduleSidebarMaxHeight).observe(sidebarCard);
-    desktop.addEventListener("change", scheduleSidebarMaxHeight);
-    // 只改窗口高度时卡片与断点都不变，需靠 resize 让视口钳制项保持有效。
-    window.addEventListener("resize", scheduleSidebarMaxHeight, { passive: true });
-    if (document.fonts) document.fonts.ready.then(scheduleSidebarMaxHeight);
     const linksByHeading = new Map();
     details.querySelectorAll('a[href^="#"]').forEach((link) => {
       const heading = fragmentTarget(link.getAttribute("href"));
@@ -647,23 +628,6 @@
   }
   initQuote();
 
-  const greeting = document.getElementById("time-greeting");
-  if (greeting) {
-    const text = greeting.querySelector(".time-greeting-text");
-    const icon = greeting.querySelector(".time-greeting-icon");
-    let timer = 0;
-    const update = () => {
-      const hour = new Date().getHours();
-      const period = hour >= 5 && hour < 12 ? "morning" : hour >= 12 && hour < 18 ? "afternoon" : "evening";
-      if (text && text.textContent !== greeting.dataset[period]) text.textContent = greeting.dataset[period];
-      if (icon) icon.dataset.period = period;
-    };
-    observeVisibility(greeting, (visible) => {
-      clearInterval(timer);
-      timer = 0;
-      if (visible) { update(); timer = setInterval(update, 60000); }
-    });
-  }
 
   const runtime = document.getElementById("site-runtime");
   if (runtime) {
