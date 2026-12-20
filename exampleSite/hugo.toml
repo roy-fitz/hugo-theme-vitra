@@ -1,5 +1,4 @@
 theme = 'vitra'
-themesDir = '../..'
 baseURL = 'https://example.com/'
 title = 'Your Blog'
 defaultContentLanguage = 'en'

@@ -42,7 +42,7 @@ hugo new site my-blog
 cd my-blog
 git clone https://github.com/roy-fitz/hugo-theme-vitra.git themes/vitra
 cp -r themes/vitra/exampleSite/content content
-cp themes/vitra/exampleSite/hugo.toml hugo.toml   # then remove the themesDir line
+cp themes/vitra/exampleSite/hugo.toml hugo.toml
 hugo server        # preview at http://localhost:1313
 hugo --minify      # build to public/
 ```
