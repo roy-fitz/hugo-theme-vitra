@@ -145,7 +145,7 @@
     parentTop=parent.getBoundingClientRect().top+scrollY;
     var maxY=parent.offsetHeight-h+80;
     var dy=scrollY-last;last=scrollY;
-    y+=dy;
+    if(Math.abs(dy)>vh){y=scrollY+84-parentTop;}else{y+=dy;}
     var topBound=scrollY+84-parentTop;
     var botBound=scrollY+vh-h-16-parentTop;
     if(h+100>vh&&y<botBound)y=botBound;
