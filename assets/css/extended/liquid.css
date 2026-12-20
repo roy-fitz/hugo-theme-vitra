@@ -392,3 +392,12 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .sidebar-stats{padding-top:6px!important;padding-bottom:0!important;border-top:1px solid rgba(128,128,128,.25)!important}
 .sidebar-profile-inner .status-line{margin-top:6px!important;border-top:1px solid rgba(128,128,128,.25)!important}
 .sidebar-stats,.sidebar-profile-inner .status-line{border-top:0!important}
+@media(min-width:1025px){
+.toc-right{max-height:784px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.35) transparent}
+.toc-right::-webkit-scrollbar{width:4px}
+.toc-right::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:4px}
+}
+.toc-right a.toc-active{background:rgba(120,170,255,.35)!important;border-radius:8px}
+.toc-right .toc-inner{overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(128,128,128,.35) transparent}
+.toc-right .toc-inner::-webkit-scrollbar{width:4px}
+.toc-right .toc-inner::-webkit-scrollbar-thumb{background:rgba(128,128,128,.35);border-radius:4px}
