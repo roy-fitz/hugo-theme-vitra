@@ -388,3 +388,4 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .sidebar-profile-inner .status-line #views{flex:0 0 100%;text-align:center}
 .sidebar-profile-inner .status-line{margin-top:2px!important;padding-top:4px!important;row-gap:0!important}
 .sidebar-profile-inner{padding-bottom:10px!important}
+.sidebar-profile-inner .status-line{margin-top:0!important;padding-top:2px!important;row-gap:4px!important}
