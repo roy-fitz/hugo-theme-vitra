@@ -15,7 +15,7 @@
  function rs(){gw=Math.ceil(innerWidth/CELL);gh=Math.ceil(innerHeight/CELL);
   c.width=gw;c.height=gh;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
   cur=new Float32Array(gw*gh);prev=new Float32Array(gw*gh);img=x.createImageData(gw,gh);}
- rs();addEventListener('resize',rs);
+ rs();addEventListener('resize',rs);window._waterClear=function(){active=false;cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)};
  function stamp(px,py,str){if(window._waterOff)return;
   var cx=px/CELL,cy=py/CELL,R=5;
   for(var j=-6;j<=6;j++)for(var i=-6;i<=6;i++){
@@ -95,6 +95,6 @@
  var b=document.querySelector('.water-btn');if(!b)return;
  function show(){document.documentElement.classList.toggle('water-off',off);b.classList.toggle('off',off);b.title='Water ripple: '+(off?'off':'on');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(!off))}
  show();
- b.addEventListener('click',function(){off=!off;window._waterOff=off;try{localStorage.setItem('water',off?'off':'on')}catch(e){}show();b.blur()});
+ b.addEventListener('click',function(){off=!off;window._waterOff=off;if(off&&window._waterClear)window._waterClear();try{localStorage.setItem('water',off?'off':'on')}catch(e){}show();b.blur()});
 })();
 </script>
