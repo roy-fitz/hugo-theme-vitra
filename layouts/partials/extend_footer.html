@@ -15,7 +15,7 @@
  function rs(){gw=Math.ceil(innerWidth/CELL);gh=Math.ceil(innerHeight/CELL);
   c.width=gw;c.height=gh;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
   cur=new Float32Array(gw*gh);prev=new Float32Array(gw*gh);img=x.createImageData(gw,gh);}
- rs();addEventListener('resize',rs);try{var saved=sessionStorage.getItem('waterState');if(saved){var arr=JSON.parse(saved);if(arr.length===cur.length){cur.set(arr);active=true}}}catch(e){}addEventListener('pagehide',function(){try{sessionStorage.setItem('waterState',JSON.stringify(Array.from(cur)))}catch(e){}});
+ rs();addEventListener('resize',rs);try{var saved=sessionStorage.getItem('waterState');if(saved){var arr=JSON.parse(saved);for(var i=0;i<arr.length;i+=2)cur[arr[i]]=arr[i+1];active=true}}catch(e){}addEventListener('pagehide',function(){try{var sparse=[];for(var i=0;i<cur.length;i++)if(Math.abs(cur[i])>.01)sparse.push(i,Math.round(cur[i]*100)/100);sessionStorage.setItem('waterState',JSON.stringify(sparse))}catch(e){}});
  function stamp(px,py,str){if(window._waterOff)return;
   var cx=px/CELL,cy=py/CELL,R=5;
   for(var j=-6;j<=6;j++)for(var i=-6;i<=6;i++){
