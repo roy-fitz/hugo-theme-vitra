@@ -441,3 +441,6 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 @media(max-width:899px){:root{--anchor-offset:64px}}
 .right-sidebar-card>*+*{margin-top:16px!important}
 .right-sidebar-card .right-sidebar-title{margin-bottom:4px!important}
+.paginav{background:transparent!important;box-shadow:none!important;border:0!important}
+.paginav a{padding:8px 16px!important;border-radius:999px!important;background:transparent!important}
+.paginav a:hover{background:rgba(255,255,255,.35)!important}
