@@ -372,3 +372,4 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .profile .social-icons>* ,.sidebar-profile-inner .social-icons>* ,.controls-row>*{flex:0 0 44px!important}
 .profile .social-icons,.profile .controls-row{max-width:100%}
 .sidebar-profile-inner .social-icons,.sidebar-profile-inner .controls-row{max-width:182px}
+@media(max-width:1024px){body:not(:has(.profile)) .sidebar-profile-inner .social-icons{display:none!important}}
