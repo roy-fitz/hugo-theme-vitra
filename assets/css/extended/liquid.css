@@ -425,8 +425,8 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .profile .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:320px}
 }
 @media(min-width:1025px){
-body.sidebar-fixed .sidebar-profile{position:fixed!important;top:84px!important;left:max(24px,calc((100vw - 1274px)/2));width:250px;margin-top:0!important;z-index:5}
-body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{position:fixed!important;top:84px!important;left:calc(max(24px,(100vw - 1274px)/2) + 1034px);width:240px;z-index:5}
+body.sidebar-fixed .sidebar-profile{position:fixed!important;top:84px!important;left:max(24px,calc((100vw - 1289px)/2));width:250px;margin-top:0!important;z-index:5}
+body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{position:fixed!important;top:84px!important;left:calc(max(24px,(100vw - 1289px)/2) + 1034px);width:240px;z-index:5}
 body.sidebar-smart .sidebar-profile-inner{opacity:0}
 body.toc-smart .toc-right,body.toc-smart .right-sidebar{opacity:0}
 }
