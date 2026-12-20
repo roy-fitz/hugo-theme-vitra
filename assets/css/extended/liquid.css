@@ -381,3 +381,4 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 @media(min-width:900px){.sidebar-profile{margin-top:68px}.right-sidebar,.toc-right{top:84px!important}}
 .sidebar-divider{margin-bottom:6px!important}
 .sidebar-nav{margin-bottom:6px!important}
+.sidebar-profile-inner .status-line{margin-top:6px!important;padding-top:8px!important}
