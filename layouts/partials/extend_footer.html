@@ -124,10 +124,14 @@
 })();
 </script>
 <script>
-/* Smart sticky sidebar: starts aligned with tags, sticks top/bottom, never pushed by container end. */
+/* Sidebar mode: params.sidebarMode = smart (default) | sticky | fixed | static */
+  var mode='{{ site.Params.sidebarMode | default "fixed" }}';
 (function(){
   var el=document.querySelector('.sidebar-profile');
   if(!el||!window.matchMedia('(min-width:1025px)').matches)return;
+  if(mode==='sticky')return;
+  if(mode==='static'){el.style.position='static';return;}
+  if(mode==='fixed'){el.style.position='fixed';el.style.top='84px';el.style.left='max(24px,calc((100vw - 1274px)/2))';el.style.width='250px';el.style.marginTop='0';el.style.zIndex='5';return;}
   var inner=el.querySelector('.sidebar-profile-inner'); if(!inner)return;
   var parent=el.parentElement;
   el.style.position='relative';el.style.top='auto';el.style.alignSelf='stretch';el.style.marginTop='0';
