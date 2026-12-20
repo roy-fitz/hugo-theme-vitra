@@ -444,3 +444,5 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 .paginav{background:transparent!important;box-shadow:none!important;border:0!important}
 .paginav a{padding:8px 16px!important;border-radius:999px!important;background:transparent!important}
 .paginav a:hover{background:rgba(255,255,255,.35)!important}
+.pagination a{background:transparent!important;color:inherit!important;line-height:28px!important;padding:0 14px!important}
+.pagination a:hover{background:rgba(255,255,255,.35)!important}
