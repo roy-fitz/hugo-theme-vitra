@@ -340,3 +340,30 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .water-btn.off{opacity:.35}
 .water-btn.off svg path{stroke-dasharray:3 3}
 .home-left{top:18px!important}
+.controls-row{width:184px}
+.sidebar-social{width:184px!important;margin-left:auto!important;margin-right:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important}
+.sidebar-profile-inner .social-icons{width:184px!important;flex-wrap:nowrap!important}
+.sidebar-profile-inner .social-icons{width:230px!important}
+.controls-row{width:230px}
+.sidebar-profile-inner .social-icons{width:184px!important}
+.controls-row{width:184px}
+.controls-row a{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;border:0!important;border-radius:12px!important}
+.controls-row a svg{width:22px!important;height:22px!important}
+.controls-row a:hover{background:rgba(120,200,255,.16)!important}
+.controls-row a:active{transform:translateY(1px)}
+.controls-row{align-items:center!important}
+.controls-row a svg{display:block;margin-top:2px}
+.profile .social-icons{width:230px!important;margin-left:auto;margin-right:auto;justify-content:flex-start;flex-wrap:nowrap!important}
+.profile .controls-row{width:138px}
+.controls-row{min-height:44px}.status-line{min-height:18px}
+.time-greeting{min-height:46px}
+.time-greeting-icon{width:22px!important;height:22px!important;border:0!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,#ffe9a8,#ffb347 60%,#ff8c42)!important;box-shadow:0 0 12px rgba(255,180,80,.55);margin-top:2px!important;flex:0 0 22px}
+.time-greeting-icon[data-period="afternoon"]{background:radial-gradient(circle at 35% 35%,#fff3c4,#ffd166 60%,#f4a261)!important}
+.time-greeting-icon[data-period="evening"]{background:radial-gradient(circle at 65% 35%,#f4f6ff,#c9d4ff 55%,#8ea2ff)!important;box-shadow:0 0 12px rgba(160,180,255,.5)}
+.greeting-lines{display:flex;flex-direction:column;line-height:1.35}.greeting-blessing{font-size:.82rem;opacity:.75;white-space:nowrap}.time-greeting{min-height:44px}
+.time-greeting-icon[data-period="morning"]{background:radial-gradient(circle at 35% 35%,#fff7d6,#ffd166 45%,#ff9f43)!important;box-shadow:0 0 14px rgba(255,170,60,.7)}
+.time-greeting-icon[data-period="afternoon"]{background:radial-gradient(circle at 35% 35%,#ffffff,#ffe08a 40%,#ffb703)!important;box-shadow:0 0 16px rgba(255,200,60,.8)}
+.time-greeting-icon[data-period="evening"]{background:radial-gradient(circle at 68% 32%,#ffffff,#dbe4ff 45%,#7b8cff)!important;box-shadow:0 0 14px rgba(140,160,255,.65)}
+#views{display:inline-block;min-width:64px;text-align:left}
+#runtime{display:inline-block;min-width:92px}
+.home-left{top:18px!important}

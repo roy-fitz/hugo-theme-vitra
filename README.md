@@ -4,8 +4,8 @@ A blended liquid-glass Hugo theme. Glass that melts into the background — no o
 
 **Live demo:** https://hugo-theme-vitra.pages.dev
 
-![Vitra dark](images/screenshot-dark.png)
-![Vitra light](images/screenshot-light.png)
+![Vitra dark](https://raw.githubusercontent.com/roy-fitz/hugo-theme-vitra/main/images/screenshot-dark.png)
+![Vitra light](https://raw.githubusercontent.com/roy-fitz/hugo-theme-vitra/main/images/screenshot-light.png)
 
 ## Features
 
@@ -22,6 +22,16 @@ A blended liquid-glass Hugo theme. Glass that melts into the background — no o
 - Search, archives timeline, tags, reading progress, site runtime counter
 - Light theme with a soft, low-saturation gradient; dark theme with deep aurora glow
 - System fonts only, no webfont downloads, no JavaScript framework
+
+## How Vitra differs from Nova
+
+Vitra started from the Nova theme's source (itself derived from PaperMod) and reworks it substantially:
+
+- A complete liquid-glass material layer in pure CSS: blended transparent surfaces, unified pills/buttons/icons, hover highlights and press states on every page
+- Five switchable gradient palettes (light + dark each), remembered across visits
+- A water-ripple cursor effect with a droplet toggle
+- Layout elements rendered natively in templates — scripts only fill dynamic numbers and bind interactions, so there is no layout jump on hard refresh
+- Inline CSS and pre-paint theme/palette resolution for a stable first frame
 
 ## Quick start
 
@@ -67,6 +77,7 @@ Body text…
 
 - `params.widgets.quote` — fixed quote shown in the right sidebar; set `remote = true` to fetch rotating quotes instead
 - `params.siteStartDate` — start point for the Site Runtime counter
+- `params.viewsApi` — optional JSON endpoint returning `{"views": N}`; when unset, no view counter is shown
 - `params.socialIcons` — GitHub / email / RSS shown under the avatar; theme, palette, and water controls sit on the row below (homepage only on mobile)
 
 ## Credits and licenses

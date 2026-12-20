@@ -21,7 +21,7 @@
       data-afternoon="{{ i18n "greeting_afternoon" | default "Good afternoon" }}"
       data-evening="{{ i18n "greeting_evening" | default "Good evening" }}">
       <span class="time-greeting-icon" aria-hidden="true"></span>
-      <span class="time-greeting-text">{{ i18n "greeting_loading" | default "Welcome" }}</span>
+      <span class="greeting-lines"><span class="time-greeting-text">{{ i18n "greeting_loading" | default "Welcome" }}</span><span class="greeting-blessing" id="greeting-blessing">A fresh day begins</span></span>
     </div>
     {{- end }}
 
@@ -100,7 +100,7 @@
         <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="seconds">--</span><span class="site-runtime-unit">{{ i18n "seconds" | default "s" }}</span></div>
       </div>
       <p class="widget-status runtime-status" data-runtime-status role="status" aria-live="polite">{{ if $startDate }}{{ i18n "runtime_no_script" }}{{ else }}{{ i18n "runtime_empty" }}{{ end }}</p>
-      <p class="runtime-since">Since Dec 19, 2026 · Views <span id="views-side">—</span></p>
+      {{ with site.Params.siteStartDate }}<p class="runtime-since">Since {{ (time .).Format "Jan 2, 2006" }}{{ with site.Params.viewsApi }} · Views <span id="views-side">—</span>{{ end }}</p>{{ end }}
     </section>
     {{- end }}
   </div>

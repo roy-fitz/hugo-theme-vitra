@@ -11,6 +11,6 @@
       <a class="button" href="{{ .url }}"{{ if .active }} aria-current="page"{{ end }}><span class="button-inner">{{ .name }}</span></a>
       {{- end }}
     </nav>
-    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span><span id="views">Views —</span></div>
+    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div>
   </div>
 </div>

@@ -2,7 +2,7 @@ name = "Vitra"
 license = "MIT"
 licenselink = "https://github.com/roy-fitz/hugo-theme-vitra/blob/main/LICENSE"
 description = "A blended liquid-glass Hugo theme with gradient palettes and a water ripple cursor."
-homepage = "https://hugo-theme-vitra.pages.dev"
+homepage = "https://github.com/roy-fitz/hugo-theme-vitra"
 demosite = "https://hugo-theme-vitra.pages.dev"
 tags = ["blog", "liquid-glass", "glassmorphism", "dark", "responsive", "search"]
 features = ["gradient palettes", "water ripple", "search", "archives", "tags", "toc"]
@@ -11,3 +11,8 @@ min_version = "0.146.0"
 [author]
   name = "Roy Fitz"
   homepage = "https://roy6.eu.cc"
+
+[original]
+  author = "timoforge"
+  homepage = "https://github.com/timoforge/hugo-theme-nova"
+  repo = "https://github.com/timoforge/hugo-theme-nova"
