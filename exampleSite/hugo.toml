@@ -48,6 +48,22 @@ enableRobotsTXT = true
     name = 'rss'
     url = ''
 
+  [[params.socialIcons]]
+    name = 'x'
+    url = 'https://x.com/'
+  [[params.socialIcons]]
+    name = 'reddit'
+    url = 'https://www.reddit.com/'
+  [[params.socialIcons]]
+    name = 'linkedin'
+    url = 'https://www.linkedin.com/'
+  [[params.socialIcons]]
+    name = 'youtube'
+    url = 'https://www.youtube.com/'
+  [[params.socialIcons]]
+    name = 'telegram'
+    url = 'https://telegram.org/'
+
   [params.widgets.about]
     enabled = true
     content = 'Tech · Product · Engineering · Growth · Long-termism'
