@@ -83,9 +83,9 @@
  var sets=[['aurora','Aurora','conic-gradient(from 40deg,#64beff,#d2aaff,#64beff)'],['ocean','Ocean','conic-gradient(from 40deg,#40c8be,#50a0ff,#40c8be)'],['sakura','Sakura','conic-gradient(from 40deg,#ff96be,#ffbed7,#ff96be)'],['indigo','Indigo','conic-gradient(from 40deg,#7882ff,#aa8cff,#7882ff)'],['sand','Sand','conic-gradient(from 40deg,#f0c88c,#e1bea0,#f0c88c)']];
  var cur=document.documentElement.dataset.palette||'aurora';
  var s=document.querySelector('.sidebar-social')||document.querySelector('.social-icons');if(!s)return;
- var b=document.querySelector('.palette-btn')||document.createElement('button');b.className='palette-btn';b.type='button';if(!b.innerHTML)b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><defs><linearGradient id="shirt-g" x1="0" y1="0" x2="1" y2="1"><stop id="shirt-s1" offset="0"/><stop id="shirt-s2" offset="1"/></linearGradient></defs><path fill="url(#shirt-g)" d="M9.2 3.6 3.4 7.1l2.2 3.6 2-1.2v10.1c0 .5.4.9.9.9h7c.5 0 .9-.4.9-.9V9.5l2 1.2 2.2-3.6-5.8-3.5a2.9 2.9 0 0 1-5.6 0Z"/></svg>';
+ var b=document.querySelector('.palette-btn');if(!b)return;
  function show(){var m=sets.find(function(x){return x[0]===cur})||sets[0];var cols=m[2].match(/#[0-9a-f]{6}/gi);if(cols){b.querySelector('#shirt-s1').setAttribute('stop-color',cols[0]);b.querySelector('#shirt-s2').setAttribute('stop-color',cols[1])}b.title='Gradient: '+m[1];b.setAttribute('aria-label','Gradient palette: '+m[1])}
- show();var r=document.querySelector('.controls-row');if(r&&!b.parentNode)r.appendChild(b);
+ show();
  b.addEventListener('click',function(){var i=sets.findIndex(function(x){return x[0]===cur});cur=sets[(i+1)%sets.length][0];document.documentElement.dataset.palette=cur;try{localStorage.setItem('palette',cur)}catch(e){}show();b.blur()});
 })();
 </script>
@@ -94,9 +94,9 @@
  var r=document.querySelector('.controls-row');if(!r)return;
  var off=matchMedia('(max-width:1024px)').matches;try{var w=localStorage.getItem('water');if(w)off=w==='off'}catch(e){}
  window._waterOff=off;
- var b=document.querySelector('.water-btn')||document.createElement('button');b.className='water-btn';b.type='button';if(!b.innerHTML)b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5c2.8 3.4 5.5 6.9 5.5 10.2a5.5 5.5 0 1 1-11 0C6.5 10.4 9.2 6.9 12 3.5Z"/></svg>';
+ var b=document.querySelector('.water-btn');if(!b)return;
  function show(){b.classList.toggle('off',off);b.title='Water ripple: '+(off?'off':'on');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(!off))}
- show();if(!b.parentNode)r.appendChild(b);
+ show();
  b.addEventListener('click',function(){off=!off;window._waterOff=off;try{localStorage.setItem('water',off?'off':'on')}catch(e){}show();b.blur()});
 })();
 </script>
