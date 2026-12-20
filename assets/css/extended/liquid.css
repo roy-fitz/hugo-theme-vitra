@@ -392,3 +392,35 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .sidebar-stats{padding-top:6px!important;padding-bottom:0!important;border-top:1px solid rgba(128,128,128,.25)!important}
 .sidebar-profile-inner .status-line{margin-top:6px!important;border-top:1px solid rgba(128,128,128,.25)!important}
 .sidebar-stats,.sidebar-profile-inner .status-line{border-top:0!important}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(5)):not(:has(>a:nth-child(6))){max-width:136px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(6)):not(:has(>a:nth-child(7))){max-width:136px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(7)):not(:has(>a:nth-child(8))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(8)):not(:has(>a:nth-child(9))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(9)):not(:has(>a:nth-child(10))){max-width:136px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(10)):not(:has(>a:nth-child(11))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(11)):not(:has(>a:nth-child(12))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(12)):not(:has(>a:nth-child(13))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(13)):not(:has(>a:nth-child(14))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(15)):not(:has(>a:nth-child(16))){max-width:182px}
+.sidebar-profile-inner .social-icons:has(>a:nth-child(16)):not(:has(>a:nth-child(17))){max-width:182px}
+@media(min-width:1025px){
+.profile .social-icons:has(>a:nth-child(10)):not(:has(>a:nth-child(11))){max-width:228px}
+.profile .social-icons:has(>a:nth-child(11)):not(:has(>a:nth-child(12))){max-width:274px}
+.profile .social-icons:has(>a:nth-child(12)):not(:has(>a:nth-child(13))){max-width:274px}
+.profile .social-icons:has(>a:nth-child(13)):not(:has(>a:nth-child(14))){max-width:320px}
+.profile .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:320px}
+.profile .social-icons:has(>a:nth-child(15)):not(:has(>a:nth-child(16))){max-width:366px}
+.profile .social-icons:has(>a:nth-child(16)):not(:has(>a:nth-child(17))){max-width:366px}
+.profile .social-icons:has(>a:nth-child(17)):not(:has(>a:nth-child(18))){max-width:412px}
+.profile .social-icons:has(>a:nth-child(18)):not(:has(>a:nth-child(19))){max-width:412px}
+}
+@media(max-width:1024px){
+.profile .social-icons:has(>a:nth-child(8)):not(:has(>a:nth-child(9))){max-width:182px}
+.profile .social-icons:has(>a:nth-child(9)):not(:has(>a:nth-child(10))){max-width:228px}
+.profile .social-icons:has(>a:nth-child(10)):not(:has(>a:nth-child(11))){max-width:228px}
+.profile .social-icons:has(>a:nth-child(11)):not(:has(>a:nth-child(12))){max-width:274px}
+.profile .social-icons:has(>a:nth-child(12)):not(:has(>a:nth-child(13))){max-width:274px}
+.profile .social-icons:has(>a:nth-child(13)):not(:has(>a:nth-child(14))){max-width:320px}
+.profile .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:320px}
+}
