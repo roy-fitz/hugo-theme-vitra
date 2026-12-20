@@ -102,28 +102,6 @@
 </script>
 <script>(function(){var h=new Date().getHours();var b=document.getElementById('greeting-blessing');if(!b)return;b.textContent=h>=5&&h<12?'A fresh day begins':h>=12&&h<18?'Take a little break':'Hope your day was fulfilling'})();</script>
 <script>
-/* Balanced icon rows: never leave a lone icon on the last row; rows differ by at most one. */
-(function(){
-  var rows=document.querySelectorAll('.profile .social-icons,.profile .controls-row,.sidebar-profile-inner .social-icons,.sidebar-profile-inner .controls-row');
-  if(!rows.length)return;
-  function balance(row){
-    var n=row.children.length; if(!n)return;
-    var parent=row.parentElement; if(!parent)return;
-    var avail=parent.clientWidth;
-    var cap=Math.max(1,Math.floor((avail+2)/46));
-    if(row.closest('.sidebar-profile-inner'))cap=Math.min(cap,4);
-    if(n<=cap){row.style.maxWidth='';return;}
-    var lines=Math.ceil(n/cap);
-    var per=Math.ceil(n/lines);
-    row.style.maxWidth=(per*46-2)+'px';
-  }
-  function all(){rows.forEach(balance);}
-  all();
-  if(window.ResizeObserver){var ro=new ResizeObserver(all);rows.forEach(function(r){if(r.parentElement)ro.observe(r.parentElement);});}
-  else window.addEventListener('resize',all);
-})();
-</script>
-<script>
 /* Sidebar mode: params.sidebarMode = smart (default) | fixed */
   var mode='{{ site.Params.sidebarMode | default "smart" }}';
 (function(){
