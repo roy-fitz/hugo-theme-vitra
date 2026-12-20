@@ -448,3 +448,5 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 .pagination a:hover{background:rgba(255,255,255,.35)!important}
 .pagination a,.paginav a{border:0!important;box-shadow:none!important;outline:none!important}
 .pagination{margin-top:16px!important}
+.pagination a:hover,.paginav a:hover{background:rgba(255,255,255,.45)!important;backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.6)!important}
+html[data-theme="dark"] .pagination a:hover,html[data-theme="dark"] .paginav a:hover{background:rgba(255,255,255,.14)!important}
