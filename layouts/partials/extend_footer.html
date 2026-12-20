@@ -130,7 +130,7 @@
   var el=document.querySelector('.sidebar-profile');
   if(!el||!window.matchMedia('(min-width:1025px)').matches)return;
   var tocMode='{{ site.Params.tocMode | default "smart" }}';
-  var tocFix=document.querySelector('.toc-right');
+  var tocFix=document.querySelector('.toc-right')||document.querySelector('.right-sidebar');
   if(tocFix){
     tocFix.style.width='240px';tocFix.style.zIndex='5';
     var tocLeft='calc(max(24px,(100vw - 1274px)/2) + 1034px)';
