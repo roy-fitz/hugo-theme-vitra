@@ -226,12 +226,8 @@
 
   // 仅真正横向溢出的阅读区域进入 Tab 顺序，短代码不保留 Hugo 的默认 tabindex。
   const readingScrollers = [];
-  document.querySelectorAll(".md-content table").forEach((table) => {
-    if (table.closest(".gist") || table.parentElement.closest("table")) return;
-    const scroller = document.createElement("div");
-    scroller.className = "reading-scroll";
-    table.before(scroller);
-    scroller.appendChild(table);
+  document.querySelectorAll(".md-content .reading-scroll > table").forEach((table) => {
+    const scroller = table.parentElement;
     readingScrollers.push({ element: scroller, label: table.closest(".highlight") ? settings.codeScrollLabel : settings.tableScrollLabel });
   });
   document.querySelectorAll(".md-content pre").forEach((pre) => {
