@@ -134,7 +134,7 @@
   var tocFix=document.querySelector('.toc-right')||document.querySelector('.right-sidebar');
   if(tocFix){tocFix.style.opacity='1';
     tocFix.style.width='240px';tocFix.style.zIndex='5';
-    var tocLeft='calc(max(24px,(100vw - 1289px)/2) + 1034px)';
+    var tocLeft='calc(max(24px,(100vw - 1274px)/2) + 1034px)';
     if(tocMode==='fixed'){
       tocFix.style.position='fixed';tocFix.style.top='84px';tocFix.style.left=tocLeft;
     }else{
@@ -148,7 +148,7 @@
       tocUpdate();
     }
   }
-  if(mode==='fixed'){el.style.position='fixed';el.style.top='84px';el.style.left='max(24px,calc((100vw - 1289px)/2))';el.style.width='250px';el.style.marginTop='0';el.style.zIndex='5';return;}
+  if(mode==='fixed'){el.style.position='fixed';el.style.top='84px';el.style.left='max(24px,calc((100vw - 1274px)/2))';el.style.width='250px';el.style.marginTop='0';el.style.zIndex='5';return;}
   var inner=el.querySelector('.sidebar-profile-inner'); if(!inner)return;
   var parent=el.parentElement;
   el.style.position='relative';el.style.top='auto';el.style.alignSelf='stretch';el.style.marginTop='0';
