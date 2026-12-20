@@ -129,8 +129,24 @@
 (function(){
   var el=document.querySelector('.sidebar-profile');
   if(!el||!window.matchMedia('(min-width:1025px)').matches)return;
+  var tocMode='{{ site.Params.tocMode | default "smart" }}';
   var tocFix=document.querySelector('.toc-right');
-  if(tocFix&&(mode==='fixed'||mode==='smart')){tocFix.style.position='fixed';tocFix.style.top='84px';tocFix.style.left='calc(max(24px,(100vw - 1274px)/2) + 1034px)';tocFix.style.width='240px';tocFix.style.zIndex='5';}
+  if(tocFix){
+    tocFix.style.width='240px';tocFix.style.zIndex='5';
+    var tocLeft='calc(max(24px,(100vw - 1274px)/2) + 1034px)';
+    if(tocMode==='fixed'){
+      tocFix.style.position='fixed';tocFix.style.top='84px';tocFix.style.left=tocLeft;
+    }else{
+      var tocTags=document.querySelector('.post-tags');
+      var tocStart=tocTags?(tocTags.getBoundingClientRect().top+scrollY):84;
+      var tocUpdate=function(){
+        tocFix.style.setProperty('top',Math.max(84,tocStart-scrollY)+'px','important');
+      };
+      tocFix.style.position='fixed';tocFix.style.left=tocLeft;
+      addEventListener('scroll',tocUpdate,{passive:true});
+      tocUpdate();
+    }
+  }
   if(mode==='fixed'){el.style.position='fixed';el.style.top='84px';el.style.left='max(24px,calc((100vw - 1274px)/2))';el.style.width='250px';el.style.marginTop='0';el.style.zIndex='5';return;}
   var inner=el.querySelector('.sidebar-profile-inner'); if(!inner)return;
   var parent=el.parentElement;

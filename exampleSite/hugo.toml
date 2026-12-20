@@ -26,6 +26,7 @@ enableRobotsTXT = true
   defaultTheme = 'auto'
   disableLangToggle = true
   sidebarMode = 'smart' # smart | fixed
+  tocMode = 'smart' # smart | fixed
   siteStartDate = '2026-01-01T00:00:00+00:00'
   ShowToc = true
   ShowReadingTime = true

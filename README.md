@@ -77,6 +77,7 @@ Body text…
 
 - `params.widgets.quote` — fixed quote shown in the right sidebar; set `remote = true` to fetch rotating quotes instead
 - `params.sidebarMode` — left sidebar behavior on desktop: `smart` (default; starts aligned with the post tags, pins while scrolling, never pushed up at the page bottom) or `fixed` (always pinned at 84px)
+- `params.tocMode` — table-of-contents behavior on desktop: `smart` (default; starts aligned with the post tags, pins while scrolling) or `fixed` (always pinned at 84px). TOC height is capped to the left sidebar with internal scrolling and scrollspy follow
 - `params.siteStartDate` — start point for the Site Runtime counter
 - `params.viewsApi` — optional JSON endpoint returning `{"views": N}`; when unset, no view counter is shown
 - `params.socialIcons` — GitHub / email / RSS shown under the avatar; theme, palette, and water controls sit on the row below (homepage only on mobile)
