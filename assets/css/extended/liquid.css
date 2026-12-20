@@ -439,5 +439,5 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 @media(width>1200px){.main:has(.page-with-sidebar){max-width:var(--layout-width)!important}.page-with-sidebar{grid-template-columns:var(--sidebar-w) minmax(0,1fr) var(--toc-w);grid-template-areas:"sidebar header toc" "sidebar content toc"}}
 
 @media(max-width:899px){:root{--anchor-offset:64px}}
-.right-sidebar-card>*+*{margin-top:20px!important}
-.right-sidebar-card .right-sidebar-title{margin-bottom:8px!important}
+.right-sidebar-card>*+*{margin-top:16px!important}
+.right-sidebar-card .right-sidebar-title{margin-bottom:4px!important}
