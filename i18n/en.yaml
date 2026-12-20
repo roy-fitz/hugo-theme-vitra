@@ -55,16 +55,16 @@
   translation: "Right Sidebar"
 
 - id: greeting_loading
-  translation: "Welcome"
+  translation: "Good morning"
 
 - id: greeting_morning
-  translation: "Good morning 🌅 A fresh day begins"
+  translation: "Good morning"
 
 - id: greeting_afternoon
-  translation: "Good afternoon ☕ Take a little break"
+  translation: "Good afternoon"
 
 - id: greeting_evening
-  translation: "Good evening 🌙 Hope your day was fulfilling"
+  translation: "Good evening"
 
 - id: about_site_title
   translation: "About This Site"
