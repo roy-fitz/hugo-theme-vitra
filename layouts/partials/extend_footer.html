@@ -1,9 +1,7 @@
 <script>
 (function(){
- var p=document.querySelector('.sidebar-profile-inner')||document.querySelector('.profile_inner')||document.querySelector('.profile');if(!p)return;
- var start=new Date('{{ site.Params.siteStartDate | default "2026-01-01T00:00:00Z" }}');
- var d=Math.floor((Date.now()-start)/864e5),h=Math.floor((Date.now()-start)/36e5)%24;
- var rt=document.getElementById('runtime');if(rt)rt.textContent=' '+d+'d '+h+'h '+Math.floor((Date.now()-start)/60000)%60+'m '+Math.floor((Date.now()-start)/1000)%60+'s';window.fmtViews=function(n){function u(v,s){return (v).toFixed(1).replace(/\.0$/,'')+s}if(n<1000)return ''+n;if(n<1000000)return u(n/1000,'k');if(n<1000000000)return u(n/1000000,'M');return u(n/1000000000,'B')};{{ with site.Params.viewsApi }}fetch('{{ . }}'){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){document.getElementById('views').textContent='Views '+window.fmtViews(v.views)}).catch(function(){});
+ window.fmtViews=function(n){function u(v,s){return (v).toFixed(1).replace(/\.0$/,'')+s}if(n<1000)return ''+n;if(n<1000000)return u(n/1000,'k');if(n<1000000000)return u(n/1000000,'M');return u(n/1000000000,'B')};
+ {{ with site.Params.viewsApi }}fetch('{{ . }}'){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){var a=document.getElementById('views');if(a)a.textContent='Views '+window.fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=window.fmtViews(v.views)}).catch(function(){});
 })();
 </script>
 <canvas id="meteor" aria-hidden="true"></canvas>
@@ -100,7 +98,6 @@
  b.addEventListener('click',function(){off=!off;window._waterOff=off;try{localStorage.setItem('water',off?'off':'on')}catch(e){}show();b.blur()});
 })();
 </script>
-<script>(function(){var h=new Date().getHours();var b=document.getElementById('greeting-blessing');if(!b)return;b.textContent=h>=5&&h<12?'A fresh day begins':h>=12&&h<18?'Take a little break':'Hope your day was fulfilling'})();</script>
 <script>
 /* Sidebar mode: params.sidebarMode = smart (default) | fixed */
   var mode='{{ site.Params.sidebarMode | default "smart" }}';
