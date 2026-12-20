@@ -370,5 +370,5 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 /* Icon rows: any count stays centered, wraps by container width, columns share one 44px cell */
 .profile .social-icons,.sidebar-profile-inner .social-icons,.controls-row,.profile .controls-row{display:flex!important;flex-wrap:wrap!important;width:fit-content!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;justify-content:center!important;column-gap:2px;row-gap:2px}
 .profile .social-icons>* ,.sidebar-profile-inner .social-icons>* ,.controls-row>*{flex:0 0 44px!important}
-.profile .social-icons,.profile .controls-row{max-width:228px}
+.profile .social-icons,.profile .controls-row{max-width:366px}
 .sidebar-profile-inner .social-icons,.sidebar-profile-inner .controls-row{max-width:182px}
