@@ -23,6 +23,7 @@
       <span class="time-greeting-icon" aria-hidden="true"></span>
       <span class="greeting-lines"><span class="time-greeting-text">{{ i18n "greeting_loading" | default "Welcome" }}</span><span class="greeting-blessing" id="greeting-blessing">A fresh day begins</span></span>
     </div>
+    <script>(function(){var g=document.getElementById('time-greeting');if(!g)return;var h=new Date().getHours();var p=h>=5&&h<12?'morning':h>=12&&h<18?'afternoon':'evening';var i=g.querySelector('.time-greeting-icon');if(i)i.dataset.period=p;var t=g.querySelector('.time-greeting-text');if(t)t.textContent=g.dataset[p];var b=document.getElementById('greeting-blessing');if(b)b.textContent=p==='morning'?'A fresh day begins':p==='afternoon'?'Take a little break':'Hope your day was fulfilling';})();</script>
     {{- end }}
 
     {{- if $showAbout }}
