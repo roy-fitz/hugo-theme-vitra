@@ -382,3 +382,4 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 .sidebar-divider{margin-bottom:6px!important}
 .sidebar-nav{margin-bottom:6px!important}
 .sidebar-profile-inner .status-line{margin-top:6px!important;padding-top:8px!important}
+.sidebar-profile-inner .status-line{justify-content:center!important;text-align:center}
