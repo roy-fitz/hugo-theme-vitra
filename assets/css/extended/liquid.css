@@ -379,4 +379,5 @@ html[data-palette="sand"][data-theme="dark"] body::after{background:radial-gradi
 @media(max-width:1024px){body:not(:has(.profile)) .sidebar-profile-inner .status-line{display:none!important}}
 @media(max-width:1024px){body:not(:has(.profile)) .sidebar-profile-inner{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important}}
 @media(min-width:900px){.sidebar-profile{margin-top:68px}.right-sidebar,.toc-right{top:84px!important}}
-.sidebar-divider{margin-bottom:10px!important}
+.sidebar-divider{margin-bottom:6px!important}
+.sidebar-nav{margin-bottom:6px!important}
