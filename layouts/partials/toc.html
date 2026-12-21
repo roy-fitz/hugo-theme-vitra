@@ -8,5 +8,5 @@
 <details class="toc-details" open>
   <summary class="toc-title">{{ i18n "toc" | default "Table of Contents" }}</summary>
   <div class="toc-inner">{{ $toc | safeHTML }}</div>
-</details><script>/*tocInit*/(function(){var d=document.currentScript.previousElementSibling;if(d&&matchMedia("(width<=1132px)").matches)d.open=false})();</script>
+</details><script>/*tocInit*/(function(){var d=document.currentScript.previousElementSibling;if(!d)return;var mq=matchMedia("(width<=1132px)");d.open=!mq.matches;mq.addEventListener("change",function(e){d.open=!e.matches})})();</script>
 {{- end -}}
