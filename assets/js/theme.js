@@ -33,7 +33,7 @@
     window.addEventListener("popstate", syncLanguageLinks);
     syncLanguageLinks();
   }
-  let anchorOffset = 0;
+  const anchorOffset = 16;
   let selectTocTarget = () => {};
 
   function writeStorage(key, value) {
@@ -57,13 +57,6 @@
     target.focus({ preventScroll: true });
   }
 
-  const header = document.querySelector(".header");
-  function updateHeaderOffset() {
-    anchorOffset = 16;
-  }
-  updateHeaderOffset();
-  window.addEventListener("resize", updateHeaderOffset, { passive: true });
-  if (header && "ResizeObserver" in window) new ResizeObserver(updateHeaderOffset).observe(header);
 
   // 仅增强有效页内锚点；修饰键、下载、新窗口、缺失 ID 与 history 异常均保留原生行为。
   document.addEventListener("click", (event) => {
@@ -296,9 +289,6 @@
     if (!details || !content) return;
     const inner = details.querySelector(".toc-inner");
     // 桌面三栏：目录高度跟随左栏个人卡，超出部分留在目录内部滚动。
-    const sidebarColumn = details.closest(".toc-right");
-    const sidebarCard = document.querySelector(".sidebar-profile-inner");
-    let sidebarFrame = 0;
     const linksByHeading = new Map();
     details.querySelectorAll('a[href^="#"]').forEach((link) => {
       const heading = fragmentTarget(link.getAttribute("href"));
