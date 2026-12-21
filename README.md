@@ -10,7 +10,7 @@ A blended liquid-glass Hugo theme. Glass that melts into the background — no o
 ## Features
 
 - **Blended liquid glass** — transparent surfaces with soft specular highlights; buttons and pills are invisible at rest and light up on hover, press down 1px on click
-- **Five gradient palettes**, each with a light and a dark variant, switched by the shirt icon and remembered across visits:
+- **Five gradient palettes**, each with a light and a dark variant, switched by the theme palette button (shirt icon) and remembered across visits:
   - Aurora — soft blue and violet
   - Ocean — teal and sea blue
   - Sakura — cherry pink and rose
@@ -18,8 +18,11 @@ A blended liquid-glass Hugo theme. Glass that melts into the background — no o
   - Sand — sand gold and warm cream
 - **Water ripple cursor** — moving the mouse skims ripples across the page surface; toggled by the droplet icon, on by default on desktop, off on mobile, respects `prefers-reduced-motion`
 - **Unified controls** — every pill, button, and icon shares the same size, height, hover, and press states across all pages
-- **Three-column layout** on desktop (profile / content / about-quote-runtime, table of contents on article pages), single column with a sticky top bar on mobile
+- **Three-column layout** at 1133px and up (profile / content / about-quote-runtime, table of contents on article pages) that fluidly narrows instead of pushing the right rail off-screen; below 1133px, single column with a sticky top bar. Short viewports get a compact sidebar so nothing is cut off
 - Search, archives timeline, tags, reading progress, site runtime counter
+- **Any number of social icons** — rows balance themselves (sidebar max four per row, never a lone icon), function controls on their own row
+- Table of contents follows rotation: collapsed in single-column portrait, expanded in three-column landscape
+- Code blocks with an overlay copy button (no empty toolbar bar); heading anchors clear the mobile top bar
 - Light theme with a soft, low-saturation gradient; dark theme with deep aurora glow
 - System fonts only, no webfont downloads, no JavaScript framework
 
@@ -65,7 +68,7 @@ summary: "One-line summary for lists and search."
 tags: ["example"]
 ---
 
-> **TL;DR** — The short version, shown as a callout.
+> TL;DR: The short version, shown as a callout.
 
 <!--more-->
 
@@ -83,7 +86,7 @@ Body text…
 - `params.viewsApi` — optional JSON endpoint returning `{"views": N}`; when unset, no view counter is shown
 - `params.authorUrl` — optional external URL for the homepage avatar and footer author link; defaults to the site home
 - `params.cloudflareBeaconToken` — optional Cloudflare Web Analytics beacon token; when unset, no beacon script is emitted
-- `params.socialIcons` — GitHub / email / RSS shown under the avatar; theme, palette, and water controls sit on the row below (homepage only on mobile)
+- `params.socialIcons` — any number of icons shown under the avatar, balanced across rows automatically; theme, palette, and water controls sit on the row below (homepage only on mobile)
 
 ## Credits and licenses
 
