@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        hugo: ["0.146.0", "0.152.2"]
+        hugo: ["0.146.0", "latest"]
     steps:
       - uses: actions/checkout@v4
       - uses: peaceiris/actions-hugo@v3
