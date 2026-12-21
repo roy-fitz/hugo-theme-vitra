@@ -47,12 +47,17 @@ pre {
     position: relative;
 }
 
+.code-block {
+    position: relative;
+}
+
 .code-toolbar {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    z-index: 2;
     display: flex;
     justify-content: flex-end;
-    padding: 6px 8px;
-    background: var(--code-block-bg);
-    border-radius: var(--radius) var(--radius) 0 0;
     white-space: normal;
 }
 
