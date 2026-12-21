@@ -1,7 +1,7 @@
 # Third-party licenses
 
 - Hugo — Apache-2.0
-- hugo-theme-nova / PaperMod — MIT (see LICENSE)
+- Source chain: PaperMod → hugo-theme-nova → Vitra, all MIT. Upstream copyright notices are retained in LICENSE; the Roy Fitz line covers Vitra modifications only.
 - GitHub icon — Simple Icons, CC0
 - Mail / notebook icons — Lucide style, ISC
 - Fonts — system fonts only, no webfont files shipped

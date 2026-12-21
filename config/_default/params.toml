@@ -131,7 +131,7 @@ hideSummary = false
 [widgets.quote]
   enabled = true
   # 页面打开与手动点击时获取一言；关闭 remote 则只显示本地文案。
-  remote = true
+  remote = false
   # auto：英文使用 Advice Slip，中文保持一言；可显式指定 hitokoto / adviceslip。
   provider = "auto"
   apiURL = "" # 留空使用所选服务；自定义接口需匹配 provider 的返回格式。

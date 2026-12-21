@@ -79,7 +79,7 @@ Body text…
 
 ## Configuration notes
 
-- `params.widgets.quote` — fixed quote shown in the right sidebar; set `remote = true` to fetch rotating quotes instead
+- `params.widgets.quote` — fixed quote shown in the right sidebar. Remote quotes are off by default (`remote = false`). Set `remote = true` to fetch rotating quotes: the visitor's browser then requests the quote API directly (English sites: api.adviceslip.com; Chinese sites: v1.hitokoto.cn). If the request fails, the locally rendered quote stays as-is; no other service is tried.
 - `params.sidebarMode` — left sidebar behavior on desktop: `smart` (default; starts aligned with the post tags, pins while scrolling, never pushed up at the page bottom) or `fixed` (always pinned at 84px)
 - `params.tocMode` — table-of-contents behavior on desktop: `smart` (default; starts aligned with the post tags, pins while scrolling) or `fixed` (always pinned at 84px). TOC height is capped to the left sidebar with internal scrolling and scrollspy follow
 - `params.siteStartDate` — start point for the Site Runtime counter

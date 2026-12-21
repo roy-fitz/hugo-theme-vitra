@@ -12,11 +12,11 @@
 (function(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  var c=document.getElementById('meteor'),x=c.getContext('2d');
- var CELL=4,gw,gh,cur,prev,img,active=false,lx=null,ly=null;
+ var CELL=4,gw,gh,cur,prev,img,active=false,raf=0,lx=null,ly=null;
  function rs(){gw=Math.ceil(innerWidth/CELL);gh=Math.ceil(innerHeight/CELL);
   c.width=gw;c.height=gh;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
   cur=new Float32Array(gw*gh);prev=new Float32Array(gw*gh);img=x.createImageData(gw,gh);}
- rs();addEventListener('resize',rs);window._waterClear=function(){active=false;cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)};
+ rs();addEventListener('resize',rs);window._waterClear=function(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)};
  function stamp(px,py,str){if(window._waterOff)return;
   var cx=px/CELL,cy=py/CELL,R=5;
   for(var j=-6;j<=6;j++)for(var i=-6;i<=6;i++){
@@ -25,7 +25,7 @@
    var d=Math.hypot(i,j);if(d>R)continue;
    cur[gy*gw+gx]-=str*Math.cos(d/R*Math.PI/2);
   }
-  active=true;
+  if(!active){active=true;raf=requestAnimationFrame(loop)}
  }
  var glass=[].slice.call(document.querySelectorAll('.post-entry,.sidebar-profile-inner,.right-sidebar-card,.post-single .post-content,.button'));
  addEventListener('pointermove',function(e){
@@ -42,9 +42,9 @@
   lx=e.clientX;ly=e.clientY;window._mx=e.clientX;window._my=e.clientY;
  },{passive:true});
  addEventListener('pointerdown',function(e){stamp(e.clientX,e.clientY,.8)},{passive:true});
- (function loop(){
-  requestAnimationFrame(loop);
-  if(!active)return;
+ function loop(){
+  raf=0;
+  if(!active||window._waterOff){active=false;return}
   var max=0;
   for(var gy=1;gy<gh-1;gy++)for(var gx=1;gx<gw-1;gx++){
    var idx=gy*gw+gx;
@@ -73,8 +73,9 @@
    }
   }
   x.putImageData(img,0,0);
-  if(max<.012){active=false;x.clearRect(0,0,gw,gh);cur.fill(0);prev.fill(0)}
- })();
+  if(max<.012){active=false;x.clearRect(0,0,gw,gh);cur.fill(0);prev.fill(0);return}
+  raf=requestAnimationFrame(loop);
+ }
 })();
 </script>
 <script>
