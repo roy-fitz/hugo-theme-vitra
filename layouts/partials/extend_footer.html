@@ -91,7 +91,7 @@
 <script>
 (function(){
  var r=document.querySelector('.controls-row');if(!r)return;
- var off=matchMedia('(max-width:1024px)').matches;try{var w=localStorage.getItem('water');if(w)off=w==='off'}catch(e){}
+ var off=matchMedia('(max-width:1132px)').matches;try{var w=localStorage.getItem('water');if(w)off=w==='off'}catch(e){}
  window._waterOff=off;
  var b=document.querySelector('.water-btn');if(!b)return;
  function show(){document.documentElement.classList.toggle('water-off',off);b.classList.toggle('off',off);b.title='Water ripple: '+(off?'off':'on');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(!off))}

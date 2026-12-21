@@ -62,7 +62,7 @@
 }
 
 /* 触控设备与窄屏保证至少 44px 的可点区域；桌面端保持紧凑。 */
-@media (pointer: coarse), (max-width: 1024px) {
+@media (pointer: coarse), (max-width:1132px) {
   .social-icons {
     --social-size: var(--touch-target);
     gap: 2px;

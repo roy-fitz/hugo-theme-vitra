@@ -599,7 +599,7 @@
 }
 
 /* --- Mobile: compact timeline --- */
-@media (max-width: 1024px) {
+@media (max-width:1132px) {
   .timeline-body {
     padding-inline-start: 2rem;
   }
@@ -1199,7 +1199,7 @@
 /* ============================================
    Mobile: ≤1024px — single column
    ============================================ */
-@media (max-width: 1024px) {
+@media (max-width:1132px) {
   .page-with-sidebar {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -1560,7 +1560,7 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width:1132px) {
   .tag-header-meta {
     font-size: 0.8rem;
   }

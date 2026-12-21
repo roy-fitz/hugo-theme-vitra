@@ -223,7 +223,7 @@
 /* ============================================
    Mobile
    ============================================ */
-@media (max-width: 1024px) {
+@media (max-width:1132px) {
   :root {
     --tag-gap-section: 1.5rem;
     --tag-gap-group: 1.25rem;

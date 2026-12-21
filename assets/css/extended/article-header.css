@@ -66,7 +66,7 @@
 }
 
 /* 窄屏：标签行与元信息中的链接保持可触达的点击高度。 */
-@media (max-width: 1024px) {
+@media (max-width:1132px) {
   .article-header .post-tags a {
     min-height: var(--touch-target);
   }
