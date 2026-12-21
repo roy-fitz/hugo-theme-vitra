@@ -3,3 +3,4 @@ resources/
 .hugo_build.lock
 exampleSite/public-demo/
 exampleSite/public/
+.wrangler/
