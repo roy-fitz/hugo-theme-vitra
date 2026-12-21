@@ -3,7 +3,7 @@
 
   const settings = document.getElementById("vitra-theme-script")?.dataset || {};
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const desktop = window.matchMedia("(width > 1200px)");
+  const desktop = window.matchMedia("(width >= 1133px)");
   const root = document.documentElement;
   const languageLinks = Array.from(document.querySelectorAll("a[data-language]"));
   const searchInput = document.querySelector("#searchComponent #searchInput");
