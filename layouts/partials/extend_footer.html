@@ -1,3 +1,4 @@
+{{ with site.Params.cloudflareBeaconToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}
 <script>
 (function(){
  window.fmtViews=function(n){function u(v,s){return (v).toFixed(1).replace(/\.0$/,'')+s}if(n<1000)return ''+n;if(n<1000000)return u(n/1000,'k');if(n<1000000000)return u(n/1000000,'M');return u(n/1000000000,'B')};

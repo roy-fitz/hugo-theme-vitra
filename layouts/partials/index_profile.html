@@ -1,7 +1,7 @@
 {{- $profile := site.Params.profileMode | default dict -}}
 <div class="profile">
   <div class="profile_inner">
-    <a href="{{ site.Home.RelPermalink }}">{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
+    <a href="{{ site.Params.authorUrl | default site.Home.RelPermalink }}">{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
     <h1>{{ $profile.title | default site.Title | markdownify }}</h1>
     <span>{{ with $profile.subtitle }}{{ . | markdownify }}{{ else }}{{ i18n "profile_subtitle" | markdownify }}{{ end }}</span>
     {{ partial "social_icons.html" . }}
@@ -11,6 +11,6 @@
       <a class="button" href="{{ .url }}"{{ if .active }} aria-current="page"{{ end }}><span class="button-inner">{{ .name }}</span></a>
       {{- end }}
     </nav>
-    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div>
+    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div><script>/*runtimeInline*/(function(){var r=document.getElementById('runtime');if(!r)return;var start=new Date('{{ site.Params.siteStartDate | default "2026-01-01T00:00:00+00:00" }}').getTime();var diff=Date.now()-start;var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;r.textContent=' '+d+'d '+h+'h '+m+'m '+sec+'s';})();</script>
   </div>
 </div>

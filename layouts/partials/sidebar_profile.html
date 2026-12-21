@@ -22,6 +22,6 @@
       <span class="sidebar-stat-divider">·</span>
       <span class="sidebar-stat-item">{{ partial "functions/count-label.html" (dict "kind" "tags" "count" (len site.Taxonomies.tags)) }}</span>
     </div>
-    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div>
+    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div><script>/*runtimeInline*/(function(){var r=document.getElementById('runtime');if(!r)return;var start=new Date('{{ site.Params.siteStartDate | default "2026-01-01T00:00:00+00:00" }}').getTime();var diff=Date.now()-start;var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;r.textContent=' '+d+'d '+h+'h '+m+'m '+sec+'s';})();</script>
   </div>
 </aside>

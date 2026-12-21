@@ -81,6 +81,8 @@ Body text…
 - `params.tocMode` — table-of-contents behavior on desktop: `smart` (default; starts aligned with the post tags, pins while scrolling) or `fixed` (always pinned at 84px). TOC height is capped to the left sidebar with internal scrolling and scrollspy follow
 - `params.siteStartDate` — start point for the Site Runtime counter
 - `params.viewsApi` — optional JSON endpoint returning `{"views": N}`; when unset, no view counter is shown
+- `params.authorUrl` — optional external URL for the homepage avatar and footer author link; defaults to the site home
+- `params.cloudflareBeaconToken` — optional Cloudflare Web Analytics beacon token; when unset, no beacon script is emitted
 - `params.socialIcons` — GitHub / email / RSS shown under the avatar; theme, palette, and water controls sit on the row below (homepage only on mobile)
 
 ## Credits and licenses
