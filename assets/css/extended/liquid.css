@@ -444,3 +444,4 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 .right-sidebar-card .right-sidebar-title{margin-bottom:4px!important}
 .right-sidebar-card-heading,.right-sidebar-title,.daily-quote-source{margin-bottom:0!important;margin-top:0!important}
 .about-site{margin-top:10px!important}.daily-quote-card{margin-top:2px!important}.runtime-widget{margin-top:2px!important}
+@media(width>1200px) and (width<=1370px){.main:has(.page-with-sidebar){max-width:100%!important}body.sidebar-fixed .sidebar-profile{left:24px!important}body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{left:calc(100% - 264px)!important}}
