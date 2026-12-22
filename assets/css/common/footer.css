@@ -32,10 +32,10 @@
     bottom: 4rem;
     right: 2rem;
     z-index: 99;
-    background: var(--glass);
+    background: transparent;
     -webkit-backdrop-filter: blur(18px) saturate(1.65);
     backdrop-filter: blur(18px) saturate(1.65);
-    border: 1px solid var(--glass-border);
+    border: 1px solid transparent;
     box-shadow: var(--glass-inset);
     width: var(--touch-target);
     height: var(--touch-target);
