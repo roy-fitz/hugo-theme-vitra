@@ -39,7 +39,12 @@
 
 {{- $common := resources.Match "css/common/*.css" | resources.Concat "assets/css/common.css" -}}
 {{- $core := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/includes/chroma-styles.css") (resources.Get "css/includes/chroma-mod.css") (resources.Get "css/core/zmedia.css") | resources.Concat "assets/css/core.css" | resources.Minify -}}
-{{- $extended := resources.Match "css/extended/*.css" | resources.Concat "assets/css/extended.css" | resources.Minify -}}
+{{- $extendedFiles := slice -}}
+{{- range resources.Match "css/extended/*.css" -}}
+{{- if ne .Name "css/extended/custom.css" -}}{{- $extendedFiles = $extendedFiles | append . -}}{{- end -}}
+{{- end -}}
+{{- with resources.Get "css/extended/custom.css" -}}{{- $extendedFiles = $extendedFiles | append . -}}{{- end -}}
+{{- $extended := $extendedFiles | resources.Concat "assets/css/extended.css" | resources.Minify -}}
 {{- $style := slice (resources.Get "css/core/license.css") $core $extended | resources.Concat "assets/css/stylesheet.css" -}}
 {{- if not site.Params.assets.disableFingerprinting -}}{{- $style = $style | fingerprint -}}{{- end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if not site.Params.assets.disableFingerprinting }} integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
