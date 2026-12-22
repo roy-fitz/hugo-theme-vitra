@@ -154,7 +154,6 @@
 
 .md-content .highlight:not(table) {
     margin-bottom: var(--content-gap);
-    background: var(--code-block-bg) !important;
     border-radius: var(--radius);
     direction: ltr;
 }
@@ -202,9 +201,9 @@
     min-width: 100%;
     margin: auto 0;
     padding: 10px;
-    color: rgb(213, 213, 214);
-    background: var(--code-block-bg) !important;
-    border-radius: var(--radius);
+    color: inherit;
+    background: transparent;
+    border-radius: 0;
     word-break: normal;
 }
 

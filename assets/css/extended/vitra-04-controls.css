@@ -169,3 +169,5 @@ html[data-theme="dark"] #meteor{mix-blend-mode:screen}
 .md-content .highlight .lntd:first-child{width:52px}
 .md-content .highlight .lntd:last-child pre{overflow-x:auto}
 .md-content .highlight .lntd:last-of-type{width:auto}
+.md-content .highlight pre code{background:transparent;color:inherit;border-radius:0}
+.md-content .highlight .lnt{color:var(--secondary)}
