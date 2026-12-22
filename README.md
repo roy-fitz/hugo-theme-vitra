@@ -88,6 +88,8 @@ Body text…
 - `params.cloudflareBeaconToken` — optional Cloudflare Web Analytics beacon token; when unset, no beacon script is emitted
 - `params.socialIcons` — any number of icons shown under the avatar, balanced across rows automatically; theme, palette, and water controls sit on the row below (homepage only on mobile)
 
+- Languages — UI translations are complete for English (`en`) and Simplified Chinese (`zh`) only. Other languages fall back to English strings; add an `i18n/<lang>.yaml` in your site to localize.
+
 ## Credits and licenses
 
 Vitra is built on the [Nova](https://github.com/timoforge/hugo-theme-nova) Hugo theme (itself derived from PaperMod), with an original liquid-glass layer, palette system, and water effect.
