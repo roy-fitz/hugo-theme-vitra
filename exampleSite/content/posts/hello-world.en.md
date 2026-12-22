@@ -6,7 +6,7 @@ summary: "A first post in the Vitra template."
 tags: ["hello"]
 ---
 
-> **TL;DR** — Replace this with your own summary.
+> TL;DR: A liquid-glass Hugo theme — blended surfaces, five palettes, water ripple, search, archives, and tags.
 
 <!--more-->
 

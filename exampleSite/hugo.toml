@@ -1,6 +1,6 @@
 theme = 'vitra'
 baseURL = 'https://example.com/'
-title = 'Your Blog'
+title = 'Vitra Demo'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
 disableLanguages = ['zh']
@@ -19,7 +19,7 @@ enableRobotsTXT = true
 [params]
   author = 'Your Name'
   authorUrl = 'https://example.com'
-  description = 'Tech · Product · Engineering · Growth · Long-termism'
+  description = 'Vitra — a liquid-glass Hugo theme. Live demo with palettes, water ripple, search, and archives.'
   mainSections = ['posts']
   preferChineseHome = false
   homeRecentPosts = 10
