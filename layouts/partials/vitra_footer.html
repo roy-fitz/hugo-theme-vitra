@@ -1,0 +1,5 @@
+{{ with site.Params.cloudflareBeaconToken }}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>{{ end }}
+<canvas id="meteor" aria-hidden="true"></canvas>
+{{- $vitra := resources.Get "js/vitra.js" | resources.Minify -}}
+{{- if not site.Params.assets.disableFingerprinting -}}{{- $vitra = $vitra | fingerprint -}}{{- end }}
+<script src="{{ $vitra.RelPermalink }}"{{ if not site.Params.assets.disableFingerprinting }} integrity="{{ $vitra.Data.Integrity }}" crossorigin="anonymous"{{ end }}{{ with site.Params.viewsApi }} data-views-api="{{ . }}" data-views-label="{{ i18n "views_label" }}"{{ end }}></script>
