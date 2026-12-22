@@ -42,7 +42,7 @@
 {{- $extended := resources.Match "css/extended/*.css" | resources.Concat "assets/css/extended.css" | resources.Minify -}}
 {{- $style := slice (resources.Get "css/core/license.css") $core $extended | resources.Concat "assets/css/stylesheet.css" -}}
 {{- if not site.Params.assets.disableFingerprinting -}}{{- $style = $style | fingerprint -}}{{- end }}
-<style>{{ $style.Content | safeCSS }}</style>
+<link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if not site.Params.assets.disableFingerprinting }} integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
 
 {{- if eq .Layout "search" -}}
   {{- $searchCode := resources.Get "js/fastsearch.js" | js.Build | resources.Minify -}}
