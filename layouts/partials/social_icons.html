@@ -18,6 +18,6 @@
 {{- end -}}
 <div class="social-icons" data-cols-desktop="{{ $colsDesktop }}" data-cols-mobile="{{ $colsMobile }}">
   {{- range $items }}
-    <a class="social-icon" data-social-name="{{ .name }}" href="{{ .resolvedUrl }}" title="{{ .title }}" aria-label="{{ .title }}"><span aria-hidden="true">{{ partial "svg.html" . }}</span></a>
+    <a class="social-icon" data-social-name="{{ .name }}" href="{{ .resolvedUrl }}" title="{{ .title }}" aria-label="{{ .title }}"{{ if strings.HasPrefix .resolvedUrl "http" }} target="_blank" rel="noopener noreferrer"{{ end }}><span aria-hidden="true">{{ partial "svg.html" . }}</span></a>
   {{- end }}
 </div>

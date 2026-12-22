@@ -42,7 +42,7 @@
 
 .tag-search-wrap {
   position: relative;
-  margin-bottom: 1rem;
+  margin-bottom: .5rem;
 }
 
 .tag-search-icon {
@@ -115,6 +115,7 @@
 }
 
 .tag-index-letter {
+  break-after: avoid;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--secondary);
@@ -249,6 +250,7 @@
   }
 
   .tag-index-letter {
+  break-after: avoid;
     font-size: 0.9rem;
     opacity: 0.55;
   }

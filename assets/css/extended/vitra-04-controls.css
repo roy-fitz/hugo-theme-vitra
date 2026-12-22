@@ -23,7 +23,7 @@ body:not(:has(.profile)) .controls-row{display:none}
 .water-btn:hover{background:var(--glass-hover)}
 .water-btn:hover svg path{fill:rgba(80,180,255,.55);stroke:transparent}
 .water-btn:active{transform:translateY(1px);opacity:.6}
-.water-btn.off{opacity:.35}
+.water-btn.off{opacity:.55}
 .water-btn.off svg path{stroke-dasharray:3 3}
 .sidebar-social{width:184px;margin-left:auto;margin-right:auto;justify-content:flex-start;flex-wrap:nowrap}
 .controls-row a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px}
@@ -98,7 +98,7 @@ body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{position:fixed;top:84px;
 body.sidebar-smart .sidebar-profile{position:sticky;top:84px}
 body.toc-smart .toc-right,body.toc-smart .right-sidebar{position:sticky;top:84px}
 }
-html.water-off .water-btn{opacity:.35}
+html.water-off .water-btn{opacity:.55}
 html.water-off .water-btn svg path{stroke-dasharray:3 3}
 html.water-off #meteor{display:none}
 body.list .sidebar-profile-inner .status-line{display:none}
@@ -178,3 +178,5 @@ html[data-theme="dark"] #meteor{mix-blend-mode:screen}
   body{background:#fff!important;color:#000}
   .main{max-width:none!important}
 }
+
+.profile_inner>span{overflow-wrap:normal}
