@@ -1,0 +1,269 @@
+/* 首页分栏共用自然高度，避免左侧介绍与右侧内容错位。 */
+.main:has(.home-split) {
+  max-width: calc(1200px + var(--gap) * 2);
+  min-height: calc(100vh - var(--header-height) - var(--footer-height) - 3rem);
+}
+
+/* 主页左右分栏布局 — 右栏（搜索+最近文章）再拓宽 */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.home-left {
+  position: sticky;
+  top: var(--anchor-offset);
+  padding-block: 1rem;
+}
+
+/* 桌面端双栏：左栏在导航以下的主内容可视区域内垂直居中，右栏保持顶部起始。
+   居中只作用在左栏自身的高度上（内容区高度 = .main:has(.home-split) 的最小高度减去上下内边距），
+   不改变 .home-split 的 align-items，也不给右栏加任何位移。
+   内容高于可视区（小窗口/缩窄高度）时 min-height 只是下限，页面按内容自然增高，不做裁剪。 */
+@media (min-width: 1025px) {
+  .home-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(
+      100vh - var(--header-height) - var(--footer-height) - 3rem - var(--gap) * 2
+    );
+    min-height: calc(
+      100dvh - var(--header-height) - var(--footer-height) - 3rem - var(--gap) * 2
+    );
+  }
+}
+
+.home-right .recent-posts {
+  margin-top: 0;
+}
+
+/* 区块标题是导航标签，不能比内容标题更重（内容优先）。 */
+.recent-posts > h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 0.5rem;
+}
+
+.recent-posts .post-entry {
+  padding: var(--space-4) var(--space-6);
+}
+
+.recent-posts .view-all {
+  margin-top: 1rem;
+  text-align: end;
+}
+
+/* 站内搜索框 */
+.home-search {
+  margin-bottom: 1.5rem;
+}
+
+.home-search h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 0.5rem;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-form input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0.75rem 1rem;
+  font-size: 1.05rem;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.search-form input[type="search"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0.75rem 1rem;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.search-form button:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* 移动端堆叠显示 */
+@media (max-width:1132px) {
+  .home-split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .home-left {
+    position: static;
+  }
+}
+
+/* 修复无内容时仍出现滚动条 */
+html {
+  overflow-y: auto;
+}
+.home-left .profile {
+  min-height: 0;
+  align-items: flex-start;
+}
+
+/* 主页导航按钮样式 */
+.home-left .nav-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.home-left .nav-buttons .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--primary);
+  background: var(--surface-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.home-left .nav-buttons .button:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.home-left .nav-buttons .button-inner {
+  font-weight: 500;
+}
+
+/* 主页自定义按钮与导航按钮间距 */
+.home-left .custom-buttons {
+  margin-top: 0.3rem;
+}
+@media (max-width:1132px) {
+  .home-left .profile {
+    min-height: auto;
+  }
+}
+/* 压缩页脚整体高度 */
+.footer {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+/* 页脚版权/致谢 */
+.footer {
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+.footer a {
+  opacity: 1;
+}
+
+/* 触控按下反馈：reset 关闭了 tap-highlight，这里补上即时、无位移、无动画的状态。 */
+:where(
+  .home-left .nav-buttons .button,
+  .sidebar-button,
+  .pagination a,
+  .not-found-actions a,
+  .search-form button,
+  .search-component .search-button,
+  .search-component .search-tag,
+  .search-component .search-recent-link,
+  .search-component .search-view-all,
+  .post-tags a,
+  .entry-tag,
+  .sidebar-tag,
+  .terms-tags li a,
+  .toc-details .toc-inner a,
+  .tag-info-back,
+  .tag-index-link,
+  .about-site-more,
+  .quote-refresh
+):active {
+  opacity: 0.86;
+}
+
+/* 返回顶部使用独立居中定位，不与上游/减少动画的 transform 规则竞争。 */
+.top-link {
+  right: auto;
+  left: calc(50% - 1.25rem);
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  transform: none;
+}
+
+:root {
+  --anchor-offset: calc(var(--header-height) + 1rem);
+}
+
+:where([id]) {
+  scroll-margin-top: var(--anchor-offset);
+}
+
+:where(a, button, summary):focus-visible,
+.post-content :where(h1, h2, h3, h4, h5, h6):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.reading-scroll[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.md-content pre.reading-scroll[tabindex="0"]:focus-visible,
+.highlight .reading-scroll[tabindex="0"]:focus-visible,
+.copy-code:focus-visible {
+  outline-color: rgb(213, 213, 214);
+  outline-offset: -2px;
+}
+
+/* 主题图标复用 common/header.css，始终展示当前明暗的反向操作。 */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .top-link,
+  .toc-right .toc-details .toc-inner a {
+    transition: none;
+  }
+}

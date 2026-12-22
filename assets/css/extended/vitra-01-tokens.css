@@ -1,6 +1,7 @@
 /* Vitra tokens, palettes and base surfaces */
 /* Liquid glass over Vitra */
 :root{--theme:transparent;--entry:transparent}
+:root[data-theme="dark"]{--theme:rgb(29,30,32);--entry:rgb(46,46,51)}
 body{background:#eef2fb}
 body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
 body::before{width:55vw;height:55vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(0,153,255,.38),transparent 68%);animation:drift 18s ease-in-out infinite alternate}
@@ -57,6 +58,7 @@ body::after{width:50vw;height:50vw;right:-16vw;top:-14vw;background:radial-gradi
 .sidebar-profile{top:28px}
 .right-sidebar{margin-top:0}
 .main{padding-top:18px}
+.main:has(.page-with-sidebar){padding-top:16px}
 .right-sidebar,.toc-right{top:16px!important}
 @media(min-width:900px){
 .page-with-sidebar{grid-template-rows:auto 1fr!important}
@@ -97,12 +99,14 @@ html[data-theme="dark"] .mobile-bar{background:rgba(20,20,26,.55);border-color:r
 .buttons .button{flex:0 1 auto}
 .button-inner{font-size:14px}
 .buttons{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.home-left .nav-buttons{gap:.6rem}
 .buttons .button{text-align:center}
 .button-inner{padding:0!important}
 .buttons .button{white-space:nowrap}
 .tl-date{white-space:nowrap;min-width:52px}
 .sidebar-nav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 .post-meta{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.article-header .post-meta{font-size:.8rem}
 }
 .tag-index-item,.tag-index-link{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:10px!important;padding:8px 4px!important}
 .tag-index-link{display:inline-flex!important;width:auto!important;border-radius:999px!important}

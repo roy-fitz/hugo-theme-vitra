@@ -37,15 +37,21 @@
   {{- with index (site.Params.analytics | default dict) $provider -}}{{ with .SiteVerificationTag }}<meta name="{{ $name }}" content="{{ . }}">{{ end }}{{ end }}
 {{- end }}
 
+{{- /* Cascade layers: base (upstream core) < nova (upstream extended) < vitra (theme layer).
+     custom.css stays unlayered and last, so site overrides win without !important. */ -}}
 {{- $common := resources.Match "css/common/*.css" | resources.Concat "assets/css/common.css" -}}
 {{- $core := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/includes/chroma-styles.css") (resources.Get "css/includes/chroma-mod.css") (resources.Get "css/core/zmedia.css") | resources.Concat "assets/css/core.css" | resources.Minify -}}
-{{- $extendedFiles := slice -}}
-{{- range resources.Match "css/extended/*.css" -}}
-{{- if ne .Name "css/extended/custom.css" -}}{{- $extendedFiles = $extendedFiles | append . -}}{{- end -}}
-{{- end -}}
-{{- with resources.Get "css/extended/custom.css" -}}{{- $extendedFiles = $extendedFiles | append . -}}{{- end -}}
-{{- $extended := $extendedFiles | resources.Concat "assets/css/extended.css" | resources.Minify -}}
-{{- $style := slice (resources.Get "css/core/license.css") $core $extended | resources.Concat "assets/css/stylesheet.css" -}}
+{{- $vitraFiles := resources.Match "css/extended/vitra-*.css" -}}
+{{- $novaFiles := complement $vitraFiles (slice (resources.Get "css/extended/custom.css")) (resources.Match "css/extended/*.css") -}}
+{{- $nova := $novaFiles | resources.Concat "assets/css/nova.css" | resources.Minify -}}
+{{- $vitra := $vitraFiles | resources.Concat "assets/css/vitra.css" | resources.Minify -}}
+{{- $layerOrder := resources.FromString "assets/css/layers.css" "@layer base,nova,vitra;" -}}
+{{- $coreWrapped := resources.FromString "assets/css/core-layered.css" (printf "@layer base{%s}" $core.Content) -}}
+{{- $novaWrapped := resources.FromString "assets/css/nova-layered.css" (printf "@layer nova{%s}" $nova.Content) -}}
+{{- $vitraWrapped := resources.FromString "assets/css/vitra-layered.css" (printf "@layer vitra{%s}" $vitra.Content) -}}
+{{- $custom := resources.Get "css/extended/custom.css" | resources.Minify -}}
+{{- $parts := slice (resources.Get "css/core/license.css") $layerOrder $coreWrapped $novaWrapped $vitraWrapped $custom -}}
+{{- $style := $parts | resources.Concat "assets/css/stylesheet.css" -}}
 {{- if not site.Params.assets.disableFingerprinting -}}{{- $style = $style | fingerprint -}}{{- end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if not site.Params.assets.disableFingerprinting }} integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous"{{ end }}>
 
