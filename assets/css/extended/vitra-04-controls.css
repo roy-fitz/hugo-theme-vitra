@@ -178,4 +178,3 @@ html[data-theme="dark"] #meteor{mix-blend-mode:screen}
   body{background:#fff!important;color:#000}
   .main{max-width:none!important}
 }
-.controls-row button,.mobile-theme-toggle{-webkit-appearance:none;appearance:none;background:transparent;color:inherit}
