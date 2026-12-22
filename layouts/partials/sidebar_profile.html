@@ -20,7 +20,7 @@
     <div class="sidebar-stats">
       <span class="sidebar-stat-item">{{ partial "functions/count-label.html" (dict "kind" "posts" "count" (len $posts)) }}</span>
       <span class="sidebar-stat-divider">·</span>
-      <span class="sidebar-stat-item">{{ partial "functions/count-label.html" (dict "kind" "tags" "count" (len site.Taxonomies.tags)) }}</span>
+      <span class="sidebar-stat-item">{{ $visibleTags := 0 }}{{ range site.Taxonomies.tags }}{{ if where (where .Pages "Params.hidden" "!=" true) "Params.hiddenInList" "!=" true }}{{ $visibleTags = add $visibleTags 1 }}{{ end }}{{ end }}{{ partial "functions/count-label.html" (dict "kind" "tags" "count" $visibleTags) }}</span>
     </div>
     {{- if or site.Params.siteStartDate site.Params.viewsApi }}<div class="status-line">{{ with site.Params.siteStartDate }}<span><span class="dot"></span>{{ i18n "site_runtime" }}</span><span id="runtime" data-start="{{ . }}"> —</span>{{ end }}{{ with site.Params.viewsApi }}<span id="views">{{ i18n "views_label" }} —</span>{{ end }}</div>{{ end }}
   </div>

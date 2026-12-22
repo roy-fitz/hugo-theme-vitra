@@ -294,7 +294,7 @@
   translation: "{{ .Count }} 篇"
 
 - id: site_description
-  translation: "Nova - 三栏 Grid 布局双语 Hugo 主题"
+  translation: "Vitra - 三栏 Grid 布局双语 Hugo 主题"
 
 - id: page_not_found
   translation: "页面未找到"

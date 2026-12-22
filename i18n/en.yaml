@@ -306,7 +306,7 @@
     other: "{{ .Count }} posts"
 
 - id: site_description
-  translation: "Nova - a three-column Grid bilingual Hugo theme"
+  translation: "Vitra - a three-column Grid bilingual Hugo theme"
 
 - id: page_not_found
   translation: "Page not found"

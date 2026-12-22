@@ -25,7 +25,7 @@
   {{- with findRE "^[A-Za-z]" .LinkTitle }}
     {{- $letter = upper (index . 0) }}
   {{- end }}
-  {{- $termList = $termList | append (dict "page" . "title" .LinkTitle "count" (len $pages) "letter" $letter) }}
+  {{- if $pages }}{{ $termList = $termList | append (dict "page" . "title" .LinkTitle "count" (len $pages) "letter" $letter) }}{{ end }}
 {{- end }}
 {{- $termList = sort $termList "title" }}
 {{- $totalTerms := len $termList }}

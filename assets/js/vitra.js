@@ -23,7 +23,8 @@
   if (toc) {
     var mq = matchMedia('(max-width:1132px)');
     toc.open = !mq.matches;
-    mq.addEventListener('change', function (e) { toc.open = !e.matches; });
+    var onMq = function (e) { toc.open = !e.matches; };
+    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
   }
 
   /* Left/home status-line runtime (ticks every second) */
@@ -93,8 +94,8 @@
       var m = sets.find(function (x) { return x[0] === cur; }) || sets[0];
       var cols = m[2].match(/#[0-9a-f]{6}/gi);
       if (cols) {
-        pb.querySelector('#shirt-s1').setAttribute('stop-color', cols[0]);
-        pb.querySelector('#shirt-s2').setAttribute('stop-color', cols[1]);
+        var s1 = pb.querySelector('#shirt-s1'); if (s1) s1.setAttribute('stop-color', cols[0]);
+        var s2 = pb.querySelector('#shirt-s2'); if (s2) s2.setAttribute('stop-color', cols[1]);
       }
       pb.title = (pb.dataset.gradientLabel || 'Gradient') + ': ' + m[1];
       pb.setAttribute('aria-label', (pb.dataset.gradientPaletteLabel || 'Gradient palette') + ': ' + m[1]);
@@ -139,7 +140,8 @@
   /* Water ripple simulation */
   var c = document.getElementById('meteor');
   if (c && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var x = c.getContext('2d');
+    var x = c.getContext && c.getContext('2d');
+    if (!x) { /* canvas unsupported */ } else {
     var CELL = 4, gw, gh, curA, prevA, img, active = false, raf = 0, lx = null, ly = null;
     function pickCell() {
       var px = innerWidth * innerHeight;
@@ -240,4 +242,5 @@
       raf = requestAnimationFrame(loop);
     }
   }
+    }
 })();

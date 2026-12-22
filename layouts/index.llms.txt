@@ -2,7 +2,8 @@
 {{- define "llms_print_section" -}}
 {{- $section := .section -}}
 {{- $depth := .depth -}}
-{{- if or (gt (len $section.RegularPages) 0) (gt (len $section.Sections) 0) -}}
+{{- $visible := where (where $section.RegularPages "Params.hidden" "!=" true) "Params.searchHidden" "!=" true -}}
+{{- if or (gt (len $visible) 0) (gt (len $section.Sections) 0) -}}
 {{- $hashes := strings.Repeat (add $depth 1) "#" }}
 
 {{ printf "%s %s" $hashes $section.Title }}

@@ -285,6 +285,7 @@
     const content = document.querySelector(".post-content");
     if (!details || !content) return;
     const inner = details.querySelector(".toc-inner");
+    if (!inner) return;
     // 桌面三栏：目录高度跟随左栏个人卡，超出部分留在目录内部滚动。
     const linksByHeading = new Map();
     details.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -449,7 +450,7 @@
 
     function applyBreakpoint() { sync(); }
     applyBreakpoint();
-    desktop.addEventListener("change", applyBreakpoint);
+    if (desktop.addEventListener) desktop.addEventListener("change", applyBreakpoint); else if (desktop.addListener) desktop.addListener(applyBreakpoint);
     details.addEventListener("toggle", sync);
     observeVisibility(details, (value) => { visible = value; sync(); });
     window.addEventListener("scroll", onScroll, { passive: true });

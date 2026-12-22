@@ -69,7 +69,7 @@
       });
       if (afterFilter) afterFilter();
       count.hidden = visible === 0;
-      count.textContent = visible ? status.dataset.format
+      count.textContent = visible ? (status.dataset.format || "")
         .replace(/\{visible\}/g, String(visible))
         .replace(/\{total\}/g, String(items.length)) : "";
       empty.hidden = visible > 0;

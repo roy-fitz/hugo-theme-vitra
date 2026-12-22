@@ -16,5 +16,12 @@ jobs:
         run: |
           mkdir -p /tmp/themes && ln -sfn "$PWD" /tmp/themes/vitra
           hugo --source exampleSite --themesDir /tmp/themes --destination /tmp/public --minify
+      - name: Build exampleSite (Chinese)
+        run: |
+          cp -r exampleSite /tmp/exampleSite-zh
+          sed -i "s/disableLanguages.*/disableLanguages = ['en']/" /tmp/exampleSite-zh/hugo.toml
+          sed -i "s/^defaultContentLanguage =.*/defaultContentLanguage = 'zh'/" /tmp/exampleSite-zh/hugo.toml
+          grep -q defaultContentLanguage /tmp/exampleSite-zh/hugo.toml || sed -i "1i defaultContentLanguage = 'zh'" /tmp/exampleSite-zh/hugo.toml
+          hugo --source /tmp/exampleSite-zh --themesDir /tmp/themes --destination /tmp/public-zh --minify
       - name: JS syntax check
         run: for f in assets/js/*.js; do node --check "$f"; done

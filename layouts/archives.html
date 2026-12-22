@@ -9,7 +9,7 @@
     {{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
     {{- $pages := partial "functions/main-pages.html" . -}}
     {{- if site.Params.ShowAllPagesInArchive }}{{ $pages = where (where site.RegularPages "Layout" "not in" (slice "search" "archives")) "Params.hidden" "!=" true }}{{ end -}}
-    {{- $pages = where $pages "Params.hiddenInArchive" "!=" true -}}
+    {{- $pages = where (where $pages "Params.hiddenInArchive" "!=" true) "Params.hiddenInList" "!=" true -}}
     <div class="timeline-archives">
       <div class="timeline-header">
         <span class="timeline-total">{{ partial "functions/count-label.html" (dict "kind" "posts" "count" (len $pages) "key" "archives_total") }}</span>
