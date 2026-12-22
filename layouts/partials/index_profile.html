@@ -1,7 +1,7 @@
 {{- $profile := site.Params.profileMode | default dict -}}
 <div class="profile">
   <div class="profile_inner">
-    {{- $authorURL := site.Params.authorUrl | default site.Home.RelPermalink -}}{{- $external := and (strings.HasPrefix $authorURL "http") (not (strings.HasPrefix $authorURL site.Home.Permalink)) -}}<a href="{{ $authorURL }}" aria-label="{{ if $external }}{{ $profile.title | default site.Title }}{{ else }}{{ i18n "back_to_home" }}{{ end }}"{{ if $external }} rel="noopener noreferrer"{{ end }}>{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
+    {{- $authorURL := site.Params.authorUrl | default site.Home.RelPermalink -}}{{- $external := and (strings.HasPrefix $authorURL "http") (ne (urls.Parse $authorURL).Host (urls.Parse site.Home.Permalink).Host) -}}<a href="{{ $authorURL }}" aria-label="{{ if $external }}{{ $profile.title | default site.Title }}{{ else }}{{ i18n "back_to_home" }}{{ end }}"{{ if $external }} rel="noopener noreferrer"{{ end }}>{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
     <h1>{{ $profile.title | default site.Title | markdownify }}</h1>
     <span>{{ with $profile.subtitle }}{{ . | markdownify }}{{ else }}{{ i18n "profile_subtitle" | markdownify }}{{ end }}</span>
     {{ partial "social_icons.html" . }}
