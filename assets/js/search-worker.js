@@ -104,7 +104,7 @@ export const createSearchEngine = ({ indexUrl, baseURL, fuseOptions }) => {
   const matchRanges = (text, query, matches = []) => {
     const exact = exactRanges(text, query);
     if (exact.length) return exact;
-    const minimum = Array.from(query).length === 1 ? 1 : 2;
+    const qlen = Array.from(query).length; const minimum = qlen === 1 ? 1 : Math.max(3, Math.ceil(qlen / 2));
     return matches.flatMap((match) => match.indices || [])
       .filter(([start, end]) => end - start + 1 >= minimum && start >= 0 && end < text.length)
       .map(([start, end]) => [start, end + 1])
