@@ -55,7 +55,7 @@
       {{- end }}
       {{- partial "extend_post_content.html" . }}
       <footer class="post-footer">
-        {{- if (.Param "ShowPostNavLinks" | default true) }}{{- partial "post_nav_links.html" . }}{{- end }}
+        {{- if ne (.Param "ShowPostNavLinks") false }}{{- partial "post_nav_links.html" . }}{{- end }}
         {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}{{- partial "share_icons.html" . -}}{{- end }}
       </footer>
       {{- if (.Param "comments") }}{{- partial "comments.html" . }}{{- end }}

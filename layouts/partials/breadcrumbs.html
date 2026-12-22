@@ -1,4 +1,4 @@
-{{- if and (.Param "ShowBreadCrumbs" | default true) .Ancestors -}}
+{{- if and (ne (.Param "ShowBreadCrumbs") false) .Ancestors -}}
 <nav class="breadcrumbs" aria-label="{{ i18n "breadcrumbs" | default "Breadcrumbs" }}">
   {{- range .Ancestors.Reverse }}
   <a href="{{ .RelPermalink }}">{{ if .IsHome }}{{ i18n "home" | default "Home" }}{{ else }}{{ .Title }}{{ end }}</a>
