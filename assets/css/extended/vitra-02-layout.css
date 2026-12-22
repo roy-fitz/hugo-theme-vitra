@@ -64,3 +64,7 @@ html[data-theme="dark"] .pagination a:hover,.pagination a:hover,html[data-theme=
 html[data-theme="dark"] .sidebar-button{background:transparent}
 html[data-theme="dark"] .sidebar-button.active{background:rgba(0,122,255,.22)}
 .sidebar-button{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+@media(max-width:768px){:root{--gap:14px}.profile img{transform:scale(.85)}.first-entry{min-height:260px}.footer{padding:calc((var(--footer-height) - var(--gap) - 10px)/2) var(--gap)}}
+@media(max-width:340px){.share-buttons{justify-content:unset}}
+@media(prefers-reduced-motion:reduce){.terms-tags a:active,.button:active,.post-entry:active,.top-link,.searchResults .focus,.searchResults li:active{transform:none}}

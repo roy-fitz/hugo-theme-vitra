@@ -8,7 +8,6 @@
   {{ partial "sidebar_profile.html" . }}
   <div class="content-right" id="page-content" tabindex="-1">
     {{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{ end }}
-    {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}{{ partial "home_info.html" . }}{{ end }}
     {{- range $paginator.Pages }}{{ partial "post-entry.html" . }}{{ else }}<p>{{ i18n "no_posts_yet" }}</p>{{ end }}
     {{ partial "pagination.html" (dict "paginator" $paginator "page" .) }}
   </div>
