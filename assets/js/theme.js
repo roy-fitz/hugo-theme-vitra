@@ -311,7 +311,7 @@
 
     function setActive(next) {
       if (next !== active) {
-        if (active) { active.classList.remove("active"); active.removeAttribute("aria-current"); }
+        details.querySelectorAll("a.active").forEach((a) => { a.classList.remove("active"); a.removeAttribute("aria-current"); });
         next.classList.add("active");
         next.setAttribute("aria-current", "location");
         active = next;
