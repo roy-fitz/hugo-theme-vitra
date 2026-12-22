@@ -41,7 +41,7 @@ body::after{width:50vw;height:50vw;right:-16vw;top:-14vw;background:radial-gradi
 @media(min-width:900px){
 .site-name{margin-top:58px}
 }
-.site-name{font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;font-size:42px;font-weight:600}
+.site-name{font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;font-size:42px;font-weight:600;line-height:1.2}
 .post-content table{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;background:var(--glass);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glass-border)}
 .post-content th,.post-content td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--glass-border)}
 .post-content tr:last-child td{border-bottom:0}
@@ -89,9 +89,11 @@ html[data-theme="dark"] .toc-right{border:0!important;box-shadow:none!important}
 .site-name{display:none}
 }
 .mobile-bar{display:none}
-@media(max-width:899px){
+@media(max-width:1132px){
 .mobile-bar{display:flex;position:sticky;top:0;z-index:50;padding:12px 16px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(1.7);border-bottom:1px solid rgba(0,0,0,.06);font-weight:700}
 html[data-theme="dark"] .mobile-bar{background:rgba(20,20,26,.55);border-color:rgba(255,255,255,.08)}
+}
+@media(max-width:899px){
 .buttons{flex-wrap:nowrap;justify-content:center}
 .buttons .button{flex:0 1 auto}
 .button-inner{font-size:14px}

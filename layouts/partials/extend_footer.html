@@ -1,13 +1,12 @@
-{{ with site.Params.cloudflareBeaconToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>{{ end }}
-<script>
+{{ with site.Params.cloudflareBeaconToken }}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>{{ end }}
+{{ with site.Params.viewsApi }}<script>
 (function(){
  function fmtViews(n){function u(v,s){return (v).toFixed(1).replace(/\.0$/,'')+s}if(n<1000)return ''+n;if(n<1000000)return u(n/1000,'k');if(n<1000000000)return u(n/1000000,'M');return u(n/1000000000,'B')};
- {{ with site.Params.viewsApi }}fetch({{ . | jsonify | safeJS }}){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){if(!v||!Number.isSafeInteger(v.views)||v.views<0)return;var a=document.getElementById('views');if(a)a.textContent='Views '+fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=fmtViews(v.views)}).catch(function(){});
+ fetch({{ . | jsonify | safeJS }}).then(function(r){return r.json()}).then(function(v){if(!v||!Number.isSafeInteger(v.views)||v.views<0)return;var a=document.getElementById('views');if(a)a.textContent='Views '+fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=fmtViews(v.views)}).catch(function(){});
 })();
-</script>
+</script>{{ end }}
 <canvas id="meteor" aria-hidden="true"></canvas>
 
-<svg width="0" height="0" style="position:absolute"></svg>
 <script>
 (function(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;

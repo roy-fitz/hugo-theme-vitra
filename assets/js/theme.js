@@ -33,7 +33,7 @@
     window.addEventListener("popstate", syncLanguageLinks);
     syncLanguageLinks();
   }
-  const anchorOffset = 16;
+  const anchorOffset = () => parseFloat(getComputedStyle(root).getPropertyValue("--anchor-offset")) || 16;
   let selectTocTarget = () => {};
 
   function writeStorage(key, value) {
@@ -350,7 +350,7 @@
           next = offsets[offsets.length - 1].link;
         } else {
           // 平常滚动仍按标题越过固定页头的顺序，O(log n) 查询缓存。
-          const threshold = window.scrollY + anchorOffset + 8;
+          const threshold = window.scrollY + anchorOffset() + 8;
           let low = 0;
           let high = offsets.length;
           while (low < high) {
