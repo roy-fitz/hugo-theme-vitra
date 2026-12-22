@@ -173,3 +173,7 @@ html[data-theme="dark"] #meteor{mix-blend-mode:screen}
 .lang-switch{display:inline-flex;gap:2px;align-items:center}
 .lang-switch a{width:auto;padding:0 10px;height:28px;line-height:28px;border-radius:999px;font-size:13px}
 .tag-search-input{border-radius:12px}
+.theme-toggle{min-width:44px;min-height:44px;padding:.4rem;border-radius:var(--radius)}
+[data-theme="dark"] .moon{display:none}
+[data-theme="light"] .sun{display:none}
+.profile_inner>span,.sidebar-subtitle{hyphens:none;overflow-wrap:normal;word-break:normal}

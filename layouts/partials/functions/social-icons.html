@@ -1,6 +1,6 @@
 {{- /* 固定七个入口；站点只覆盖已配置项，其余保留占位；GitHub 未配置回退主题仓库，RSS 自动使用首页 RSS。 */ -}}
 {{- $names := slice "x" "linkedin" "facebook" "telegram" "github" "email" "rss" -}}
-{{- $titles := dict "x" "X" "linkedin" "LinkedIn" "facebook" "Facebook" "telegram" "Telegram" "github" "GitHub" "email" (i18n "social_email") "rss" "RSS" -}}
+{{- $titles := dict "x" "X" "linkedin" "LinkedIn" "facebook" "Facebook" "telegram" "Telegram" "github" "GitHub" "email" (i18n "social_email") "rss" "RSS" "youtube" "YouTube" "reddit" "Reddit" "instagram" "Instagram" "tiktok" "TikTok" "twitch" "Twitch" "discord" "Discord" "gitlab" "GitLab" "stackoverflow" "Stack Overflow" "hackernews" "Hacker News" "mastodon" "Mastodon" "bluesky" "Bluesky" "threads" "Threads" "whatsapp" "WhatsApp" "spotify" "Spotify" "applemusic" "Apple Music" "soundcloud" "SoundCloud" "medium" "Medium" "devto" "DEV" "codepen" "CodePen" "dribbble" "Dribbble" "behance" "Behance" "pinterest" "Pinterest" "snapchat" "Snapchat" "qq" "QQ" "weibo" "Weibo" "bilibili" "Bilibili" "zhihu" "Zhihu" -}}
 {{- $configured := newScratch -}}
 {{- $extras := slice -}}
 {{- range site.Params.socialIcons | default slice -}}

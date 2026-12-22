@@ -1,3 +1,11 @@
 <script>(function(){try{var _p=localStorage.getItem('palette');if(_p)document.documentElement.dataset.palette=_p;var _w=localStorage.getItem('water');var _off=matchMedia('(max-width:1132px)').matches;if(_w)_off=_w==='off';window.__vitraWater={off:_off};if(_off)document.documentElement.classList.add('water-off')}catch(e){}})();</script>
 <style>:root{--anchor-offset:16px}@media(max-width:1132px){:root{--anchor-offset:68px}}html{scrollbar-gutter:stable;overflow-y:scroll}body{background:#eef2fb}[data-theme="dark"] body{background:#05070d}body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}body::before{width:55vw;height:55vw;left:-18vw;top:-22vw;background:radial-gradient(circle,rgba(0,153,255,.38),transparent 68%)}body::after{width:50vw;height:50vw;right:-16vw;top:-14vw;background:radial-gradient(circle,rgba(191,90,242,.32),transparent 68%)}@media(min-width:1133px){.page-with-sidebar{grid-template-columns:250px minmax(0,1fr) 240px!important}.main:has(.page-with-sidebar){max-width:min(1322px,100%)!important}}</style>
-{{ with (site.Params.profileMode | default dict).imageUrl }}<link rel="preload" as="image" href="{{ . }}">{{ end }}
+{{- $profile := site.Params.profileMode | default dict -}}
+{{- with $profile.imageUrl -}}
+{{- $resolved := partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true) -}}
+{{- $href := $resolved.RelPermalink -}}
+{{- $width := $profile.imageWidth | default 150 | int -}}{{- $height := $profile.imageHeight | default 150 | int -}}
+{{- if le $width 0 -}}{{- $width = 150 -}}{{- end -}}{{- if le $height 0 -}}{{- $height = 150 -}}{{- end -}}
+{{- with $resolved.Resource -}}{{- $url := urls.Parse $href -}}{{- if and hugo.IsProduction (eq .ResourceType "image") (in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType) (not $url.RawQuery) (not $url.Fragment) -}}{{- $href = (.Fill (printf "%dx%d" $width $height)).RelPermalink -}}{{- end -}}{{- end -}}
+<link rel="preload" as="image" href="{{ $href }}">
+{{- end }}

@@ -65,7 +65,7 @@
       {{- end }}
       {{- if and $oldestYear $newestYear }}
       <span class="tag-header-sep">·</span>
-      <span class="tag-header-range">{{ $oldestYear }} – {{ $newestYear }}</span>
+      <span class="tag-header-range">{{ if eq $oldestYear $newestYear }}{{ $oldestYear }}{{ else }}{{ $oldestYear }} – {{ $newestYear }}{{ end }}</span>
       {{- end }}
     </div>
     {{- with .Description }}
@@ -151,7 +151,7 @@
       <div class="tag-info-stats">
         <div class="tag-info-stat">
           <span class="tag-info-stat-value">{{ $totalPosts }}</span>
-          <span class="tag-info-stat-label">{{ i18n "tag_info_posts_label" | default "posts" }}</span>
+          <span class="tag-info-stat-label">{{ i18n "tag_info_posts_label" $totalPosts | default "posts" }}</span>
         </div>
         <div class="tag-info-stat">
           <span class="tag-info-stat-value">{{ $totalReadingTime }}</span>

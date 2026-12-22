@@ -1,7 +1,7 @@
 {{- $profile := site.Params.profileMode | default dict -}}
 <div class="profile">
   <div class="profile_inner">
-    <a href="{{ site.Params.authorUrl | default site.Home.RelPermalink }}">{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
+    {{- $authorURL := site.Params.authorUrl | default site.Home.RelPermalink -}}{{- $external := and (strings.HasPrefix $authorURL "http") (not (strings.HasPrefix $authorURL site.Home.Permalink)) -}}<a href="{{ $authorURL }}" aria-label="{{ if $external }}{{ $profile.title | default site.Title }}{{ else }}{{ i18n "back_to_home" }}{{ end }}"{{ if $external }} rel="noopener noreferrer"{{ end }}>{{ partial "avatar.html" (dict "class" "profile-avatar-placeholder") }}</a>
     <h1>{{ $profile.title | default site.Title | markdownify }}</h1>
     <span>{{ with $profile.subtitle }}{{ . | markdownify }}{{ else }}{{ i18n "profile_subtitle" | markdownify }}{{ end }}</span>
     {{ partial "social_icons.html" . }}
@@ -11,6 +11,6 @@
       <a class="button" href="{{ .url }}"{{ if .active }} aria-current="page"{{ end }}><span class="button-inner">{{ .name }}</span></a>
       {{- end }}
     </nav>
-    <div class="status-line"><span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div><script>/*runtimeInline*/(function(){var r=document.getElementById('runtime');if(!r)return;var s=Date.parse({{ site.Params.siteStartDate | default "" | jsonify | safeJS }});if(!Number.isFinite(s))return;function tick(){if(document.hidden||!r.getClientRects().length)return;var diff=Math.max(0,Date.now()-s),d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;r.textContent=' '+d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';}tick();setInterval(tick,1000);})();</script>
+    {{- if or site.Params.siteStartDate site.Params.viewsApi }}<div class="status-line">{{ with site.Params.siteStartDate }}<span><span class="dot"></span>Site Runtime</span><span id="runtime"> —</span>{{ end }}{{ with site.Params.viewsApi }}<span id="views">Views —</span>{{ end }}</div>{{ with site.Params.siteStartDate }}<script>/*runtimeInline*/(function(){var r=document.getElementById('runtime');if(!r)return;var s=Date.parse({{ . | jsonify | safeJS }});if(!Number.isFinite(s))return;function tick(){if(document.hidden||!r.getClientRects().length)return;var diff=Math.max(0,Date.now()-s),d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;r.textContent=' '+d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';}tick();setInterval(tick,1000);})();</script>{{ end }}{{ end }}
   </div>
 </div>

@@ -226,7 +226,9 @@
   translation: "Tag Info"
 
 - id: tag_info_posts_label
-  translation: "posts"
+  translation:
+    one: "post"
+    other: "posts"
 
 - id: tag_info_minutes_label
   translation: "min read"

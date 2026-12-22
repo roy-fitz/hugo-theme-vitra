@@ -1,5 +1,7 @@
 {{- $publisher := dict "@type" (site.Params.schema.publisherType | default "Organization") "name" site.Title "url" site.Home.Permalink -}}
-{{- with site.Params.assets.favicon -}}
+{{- $logoSource := site.Params.schema.logo | default site.Params.assets.apple_touch_icon | default site.Params.assets.favicon32x32 | default "" -}}
+{{- if not $logoSource -}}{{- with site.Params.assets.favicon -}}{{- if not (strings.HasSuffix (lower .) ".ico") -}}{{- $logoSource = . -}}{{- end -}}{{- end -}}{{- end -}}
+{{- with $logoSource -}}
   {{- $logo := partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true) -}}
   {{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" $logo.Permalink)) -}}
 {{- end -}}

@@ -30,6 +30,7 @@
 {{- $pages = $pages.ByDate.Reverse }}
 {{- /* Filter before limiting so non-content pages never consume feed slots. */}}
 {{- $pages = where $pages "Layout" "not in" (slice "search" "archives") -}}
+{{- $pages = where $pages "Params.hidden" "!=" true -}}
 {{- $pages = where $pages "Params.hiddenInRss" "!=" true -}}
 {{- $limit := site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}

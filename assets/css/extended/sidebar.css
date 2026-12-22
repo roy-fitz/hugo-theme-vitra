@@ -1376,6 +1376,10 @@
   line-height: 1.6;
 }
 
+.entry-meta .meta-separator {
+  margin: 0 0.35em;
+}
+
 .entry-tags {
   display: flex;
   flex-wrap: wrap;

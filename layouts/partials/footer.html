@@ -8,7 +8,8 @@
       {{- $author := partial "author.html" (dict "Params" dict) | default site.Title -}}
       {{- $authorURL := site.Params.authorUrl | default site.Home.Permalink -}}
       {{- if reflect.IsMap site.Params.author -}}{{- $authorURL = site.Params.author.url | default $authorURL -}}{{- end }}
-    <span>&copy; {{ now.Year }} <a href="{{ $authorURL }}" rel="noopener noreferrer" target="_blank">{{ $author }}</a></span>
+    {{- $external := and (strings.HasPrefix $authorURL "http") (not (strings.HasPrefix $authorURL site.Home.Permalink)) -}}
+    <span>&copy; {{ now.Year }} <a href="{{ $authorURL }}"{{ if $external }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ $author }}</a></span>
     {{- end }}
     {{- $separator = true -}}
   {{- end }}

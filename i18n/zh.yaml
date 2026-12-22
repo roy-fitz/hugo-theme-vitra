@@ -226,7 +226,9 @@
   translation: "标签信息"
 
 - id: tag_info_posts_label
-  translation: "篇文章"
+  translation:
+    one: "篇文章"
+    other: "篇文章"
 
 - id: tag_info_minutes_label
   translation: "分钟阅读"
