@@ -71,13 +71,18 @@
       if (n < 1000000000) return u(n / 1000000, 'M');
       return u(n / 1000000000, 'B');
     };
-    fetch(cfg.viewsApi).then(function (r) { return r.json(); }).then(function (v) {
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+    fetch(cfg.viewsApi, { credentials: 'omit', signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      if (!r.ok) throw new Error('views ' + r.status);
+      return r.json();
+    }).then(function (v) {
       if (!v || !Number.isSafeInteger(v.views) || v.views < 0) return;
       var a = document.getElementById('views');
       if (a) a.textContent = (cfg.viewsLabel || 'Views') + ' ' + fmtViews(v.views);
       var bs = document.getElementById('views-side');
       if (bs) bs.textContent = fmtViews(v.views);
-    }).catch(function () {});
+    }).catch(function () {}).then(function () { if (timer) clearTimeout(timer); });
   }
 
   /* Palette button */

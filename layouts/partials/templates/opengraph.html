@@ -29,7 +29,8 @@
   {{- if not .Lastmod.IsZero }}
     <meta property="article:modified_time" content="{{ .Lastmod.Format $ISO8601 }}">
   {{- end }}
-  {{- range .GetTerms "tags" | first 6 }}
+  {{- $tagTaxonomy := site.Params.articleTagTaxonomy | default (.Language.Params.Taxonomies.tag | default "tags") }}
+  {{- range .GetTerms $tagTaxonomy | first 6 }}
     <meta property="article:tag" content="{{ .Page.Title | plainify }}">
   {{- end }}
 {{- else }}

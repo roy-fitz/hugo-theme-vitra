@@ -33,7 +33,7 @@
           <time class="tl-date" datetime="{{ .PublishDate.Format "2006-01-02" }}"><span class="tl-date-month">{{ .PublishDate.Format "01" }}</span><span class="tl-date-sep">·</span><span class="tl-date-day">{{ .PublishDate.Format "02" }}</span></time>
           {{- else }}<span class="tl-date" aria-label="{{ i18n "undated" }}">—</span>{{ end }}
           <div class="tl-content">
-            <h3 class="tl-title"><a href="{{ .RelPermalink }}">{{ .Title }}{{ if .Draft }} <span class="tl-draft-badge">{{ i18n "draft" | default "Draft" }}</span>{{ end }}</a></h3>
+            <h2 class="tl-title"><a href="{{ .RelPermalink }}">{{ .Title }}{{ if .Draft }} <span class="tl-draft-badge">{{ i18n "draft" | default "Draft" }}</span>{{ end }}</a></h2>
             {{- with .GetTerms "tags" }}
             <div class="tl-tags">{{ range . }}<a class="tl-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
             {{- end }}

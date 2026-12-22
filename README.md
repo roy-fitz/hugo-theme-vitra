@@ -85,6 +85,7 @@ Body text…
 - `params.siteStartDate` — start point for the Site Runtime counter
 - `params.viewsApi` — optional JSON endpoint returning `{"views": N}`; when unset, no view counter is shown. [cf-views-api](https://github.com/roy-fitz/cf-views-api) is a ready-made backend for this, reading Cloudflare Web Analytics
 - `params.authorUrl` — optional external URL for the homepage avatar and footer author link; defaults to the site home
+- `params.articleTagTaxonomy` — taxonomy used for `article:tag` Open Graph tags; defaults to the language tag taxonomy (`tags`)
 - `params.cloudflareBeaconToken` — optional Cloudflare Web Analytics beacon token; when unset, no beacon script is emitted
 - `params.socialIcons` — any number of icons shown under the avatar, balanced across rows automatically; theme, palette, and water controls sit on the row below (homepage only on mobile)
 

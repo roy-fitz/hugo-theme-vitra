@@ -37,10 +37,10 @@
     {{- end }}
     <section class="about-site" aria-labelledby="vitra-about-title">
       <div class="right-sidebar-card-heading">
-        <h3 class="right-sidebar-title" id="vitra-about-title">
+        <h2 class="right-sidebar-title" id="vitra-about-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
           <span>{{ i18n "about_site_title" | default "About" }}</span>
-        </h3>
+        </h2>
       </div>
       <div class="about-site-text">{{ ($aboutContent | default (i18n "about_site_content")) | markdownify }}</div>
       {{- with $aboutURL }}
@@ -65,10 +65,10 @@
       data-source-fallback="{{ i18n "quote_unknown_source" }}"
       data-state="idle">
       <div class="right-sidebar-card-heading">
-        <h3 class="right-sidebar-title" id="vitra-quote-title">
+        <h2 class="right-sidebar-title" id="vitra-quote-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7H5v6h5V7Zm9 0h-5v6h5V7ZM10 13c0 3-1 4-4 5m13-5c0 3-1 4-4 5"/></svg>
           <span>{{ i18n "daily_quote" | default "Quote" }}</span>
-        </h3>
+        </h2>
         <button class="quote-refresh" type="button" data-quote-refresh hidden aria-label="{{ i18n "quote_refresh" }}" title="{{ i18n "quote_refresh" }}">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>
           <span>{{ i18n "quote_refresh" }}</span>
@@ -91,10 +91,10 @@
       data-no-script-label="{{ i18n "runtime_no_script" }}"
       data-state="{{ if $startDate }}idle{{ else }}empty{{ end }}">
       <div class="right-sidebar-card-heading">
-        <h3 class="right-sidebar-title" id="vitra-runtime-title">
+        <h2 class="right-sidebar-title" id="vitra-runtime-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
           <span>{{ i18n "site_runtime" | default "Site runtime" }}</span>
-        </h3>
+        </h2>
       </div>
       <div class="site-runtime" id="site-runtime" data-start="{{ $startDate }}">
         <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="days">--</span><span class="site-runtime-unit">{{ i18n "days" | default "d" }}</span></div>
