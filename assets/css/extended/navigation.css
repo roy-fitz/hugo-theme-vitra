@@ -44,7 +44,7 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1132px) {
   .term-related-mobile {
     display: block;
     margin-top: 1.5rem;

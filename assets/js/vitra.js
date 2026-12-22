@@ -110,6 +110,7 @@
     });
   }
 
+  window.__vitraWater = window.__vitraWater || {};
   /* Water toggle button */
   var wb = document.querySelector('.water-btn');
   if (document.querySelector('.controls-row') && wb) {

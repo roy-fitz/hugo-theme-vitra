@@ -22,7 +22,7 @@
    居中只作用在左栏自身的高度上（内容区高度 = .main:has(.home-split) 的最小高度减去上下内边距），
    不改变 .home-split 的 align-items，也不给右栏加任何位移。
    内容高于可视区（小窗口/缩窄高度）时 min-height 只是下限，页面按内容自然增高，不做裁剪。 */
-@media (min-width: 1025px) {
+@media (min-width: 1133px) {
   .home-left {
     display: flex;
     flex-direction: column;

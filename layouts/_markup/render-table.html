@@ -1,4 +1,4 @@
-<div class="reading-scroll"><table{{- range $k, $v := .Attributes }} {{ $k }}="{{ $v }}"{{ end }}>
+<div class="reading-scroll"><table{{- range $k, $v := .Attributes }}{{ if or (in (slice "id" "class" "summary" "role") $k) (findRE `^(aria|data)-[a-zA-Z0-9_-]+$` $k) }} {{ $k | safeHTMLAttr }}="{{ $v }}"{{ end }}{{ end }}>
   <thead>
     {{- range .THead }}
     <tr>{{ range . }}<th{{ with .Alignment }} style="text-align:{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>
