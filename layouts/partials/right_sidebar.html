@@ -19,11 +19,13 @@
     <div class="time-greeting" id="time-greeting"
       data-morning="{{ i18n "greeting_morning" | default "Good morning" }}"
       data-afternoon="{{ i18n "greeting_afternoon" | default "Good afternoon" }}"
-      data-evening="{{ i18n "greeting_evening" | default "Good evening" }}">
+      data-evening="{{ i18n "greeting_evening" | default "Good evening" }}"
+      data-blessing-morning="{{ i18n "blessing_morning" }}"
+      data-blessing-afternoon="{{ i18n "blessing_afternoon" }}"
+      data-blessing-evening="{{ i18n "blessing_evening" }}">
       <span class="time-greeting-icon" aria-hidden="true"></span>
-      <span class="greeting-lines"><span class="time-greeting-text">{{ i18n "greeting_loading" | default "Welcome" }}</span><span class="greeting-blessing" id="greeting-blessing">A fresh day begins</span></span>
+      <span class="greeting-lines"><span class="time-greeting-text">{{ i18n "greeting_loading" | default "Welcome" }}</span><span class="greeting-blessing" id="greeting-blessing">{{ i18n "blessing_morning" }}</span></span>
     </div>
-    <script>(function(){var g=document.getElementById('time-greeting');if(!g)return;var h=new Date().getHours();var p=h>=5&&h<12?'morning':h>=12&&h<18?'afternoon':'evening';var i=g.querySelector('.time-greeting-icon');if(i)i.dataset.period=p;var t=g.querySelector('.time-greeting-text');if(t)t.textContent=g.dataset[p];var b=document.getElementById('greeting-blessing');if(b)b.textContent=p==='morning'?'A fresh day begins':p==='afternoon'?'Take a little break':'Hope your day was fulfilling';})();</script>
     {{- end }}
 
     {{- if $showAbout }}
@@ -101,8 +103,7 @@
         <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="seconds">--</span><span class="site-runtime-unit">{{ i18n "seconds" | default "s" }}</span></div>
       </div>
       <p class="widget-status runtime-status" data-runtime-status role="status" aria-live="polite">{{ if $startDate }}{{ i18n "runtime_no_script" }}{{ else }}{{ i18n "runtime_empty" }}{{ end }}</p>
-      {{ with site.Params.siteStartDate }}<p class="runtime-since">Since {{ (time .).Format "Jan 2, 2006" }}{{ with site.Params.viewsApi }} · Views <span id="views-side">—</span>{{ end }}</p>{{ end }}
-    <script>(function(){var r=document.getElementById('site-runtime');if(!r)return;var s=Date.parse(r.dataset.start);if(!Number.isFinite(s))return;var d=Math.max(0,Date.now()-s);var v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];r.querySelectorAll('.site-runtime-value').forEach(function(e,i){e.textContent=v[i]});var st=document.querySelector('[data-runtime-status]');if(st)st.textContent='Counting'})();</script>
+      {{ with site.Params.siteStartDate }}<p class="runtime-since">{{ i18n "runtime_since" ((time .).Format (i18n "runtime_since_date_format")) }}{{ with site.Params.viewsApi }} · {{ i18n "views_label" }} <span id="views-side">—</span>{{ end }}</p>{{ end }}
     </section>
     {{- end }}
   </div>

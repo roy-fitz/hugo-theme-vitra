@@ -390,3 +390,25 @@
   translation: "Subscribe via RSS"
 - id: page_number
   translation: "Page {{ .Number }}"
+- id: blessing_morning
+  translation: "A fresh day begins"
+- id: blessing_afternoon
+  translation: "Take a little break"
+- id: blessing_evening
+  translation: "Hope your day was fulfilling"
+- id: runtime_since
+  translation: "Since {{ . }}"
+- id: runtime_since_date_format
+  translation: "Jan 2, 2006"
+- id: views_label
+  translation: "Views"
+- id: gradient_label
+  translation: "Gradient"
+- id: gradient_palette
+  translation: "Gradient palette"
+- id: water_ripple
+  translation: "Water ripple"
+- id: water_on
+  translation: "on"
+- id: water_off
+  translation: "off"

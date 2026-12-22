@@ -378,3 +378,25 @@
   translation: "通过 RSS 订阅"
 - id: page_number
   translation: "第 {{ .Number }} 页"
+- id: blessing_morning
+  translation: "新的一天开始了"
+- id: blessing_afternoon
+  translation: "稍作休息"
+- id: blessing_evening
+  translation: "愿你今天过得充实"
+- id: runtime_since
+  translation: "自 {{ . }} 起"
+- id: runtime_since_date_format
+  translation: "2006年1月2日"
+- id: views_label
+  translation: "浏览量"
+- id: gradient_label
+  translation: "渐变配色"
+- id: gradient_palette
+  translation: "渐变配色方案"
+- id: water_ripple
+  translation: "水波纹"
+- id: water_on
+  translation: "开"
+- id: water_off
+  translation: "关"

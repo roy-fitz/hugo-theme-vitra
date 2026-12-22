@@ -881,7 +881,7 @@
   overflow-wrap: anywhere;
 }
 
-.right-sidebar-card > :is(section, .time-greeting) + section {
+.right-sidebar-card > section + section {
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-soft);
