@@ -2,18 +2,16 @@
 /* Unified icon buttons: same box, same glyph size, same press */
 .social-icons a,.sidebar-social a,.controls-row .theme-toggle,.palette-btn{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;transition:transform .15s ease,opacity .15s ease!important}
 .social-icons a svg,.sidebar-social a svg,.palette-btn svg{width:22px!important;height:22px!important}
-.social-icons a:hover,.sidebar-social a:hover,.controls-row .theme-toggle:hover,.palette-btn:hover{opacity:.75;transform:none}
+.social-icons a:hover,.sidebar-social a:hover,.controls-row .theme-toggle:hover,.palette-btn:hover{transform:none}
 .social-icons a:active,.sidebar-social a:active,.controls-row .theme-toggle:active,.palette-btn:active{transform:translateY(1px);opacity:.6}
-.controls-row{margin-top:-12px;margin-left:auto;margin-right:auto;justify-content:flex-start;gap:2px}
+.controls-row{margin-top:-12px;gap:2px}
 .social-icons,.sidebar-social{gap:2px!important}
 .sidebar-nav .sidebar-button{padding:7px 16px!important}
 .social-icon{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;transition:transform .15s ease,opacity .15s ease!important}
 .social-icon svg{width:22px!important;height:22px!important}
-.social-icon:hover{opacity:.75}
 .social-icon:active{transform:translateY(1px);opacity:.6}
 .social-icon[disabled],.social-icons button[disabled],.sidebar-social button[disabled]{display:none!important}
 .social-icon{flex:0 0 44px!important}
-.sidebar-profile-inner .social-icons{margin-left:auto;margin-right:auto;justify-content:flex-start}
 @media(max-width:1132px){
 body:not(:has(.profile)) .controls-row{display:none!important}
 }
@@ -28,16 +26,12 @@ body:not(:has(.profile)) .controls-row{display:none!important}
 .water-btn.off{opacity:.35}
 .water-btn.off svg path{stroke-dasharray:3 3}
 .sidebar-social{width:184px;margin-left:auto;margin-right:auto;justify-content:flex-start;flex-wrap:nowrap}
-.sidebar-profile-inner .social-icons{flex-wrap:nowrap!important;width:184px!important}
-.controls-row{width:184px}
 .controls-row a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px}
 .controls-row a svg{width:22px;height:22px}
 .controls-row a:hover{background:rgba(120,200,255,.16)}
 .controls-row a:active{transform:translateY(1px)}
 .controls-row{align-items:center}
 .controls-row a svg{display:block;margin-top:2px}
-.profile .social-icons{width:230px!important;margin-left:auto;margin-right:auto;justify-content:flex-start;flex-wrap:nowrap!important}
-.profile .controls-row{width:138px}
 .controls-row{min-height:44px}
 .status-line{min-height:18px}
 .time-greeting-icon{width:22px!important;height:22px!important;border:0!important;border-radius:50%!important;background:radial-gradient(circle at 35% 35%,#ffe9a8,#ffb347 60%,#ff8c42)!important;box-shadow:0 0 12px rgba(255,180,80,.55);margin-top:2px!important;flex:0 0 22px}
@@ -52,7 +46,7 @@ body:not(:has(.profile)) .controls-row{display:none!important}
 .home-left{top:18px!important}
 /* Icon rows: any count stays centered, wraps by container width, columns share one 44px cell */
 .profile .social-icons,.sidebar-profile-inner .social-icons,.controls-row,.profile .controls-row{display:flex!important;flex-wrap:wrap!important;width:fit-content!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;justify-content:center!important;column-gap:2px;row-gap:2px}
-.profile .social-icons>* ,.sidebar-profile-inner .social-icons>* ,.controls-row>*{flex:0 0 44px!important}
+.profile .social-icons>*,.sidebar-profile-inner .social-icons>*,.controls-row>*{flex:0 0 44px!important}
 .profile .social-icons,.profile .controls-row{max-width:100%}
 .sidebar-profile-inner .social-icons,.sidebar-profile-inner .controls-row{max-width:182px}
 @media(max-width:1132px){
@@ -77,8 +71,8 @@ body:not(:has(.profile)) .sidebar-profile-inner{background:transparent!important
 .sidebar-profile-inner .status-line #views{flex:0 0 100%;text-align:center}
 .sidebar-profile-inner{padding-bottom:10px!important}
 .sidebar-profile-inner .status-line{padding-top:2px!important;row-gap:4px!important}
-.sidebar-stats{padding-top:6px!important;padding-bottom:0!important;border-top:1px solid rgba(128,128,128,.25)!important}
-.sidebar-profile-inner .status-line{margin-top:6px!important;border-top:1px solid rgba(128,128,128,.25)!important}
+.sidebar-stats{padding-top:6px!important;padding-bottom:0!important}
+.sidebar-profile-inner .status-line{margin-top:6px!important}
 .sidebar-stats,.sidebar-profile-inner .status-line{border-top:0!important}
 .sidebar-profile-inner .social-icons:has(>a:nth-child(5)):not(:has(>a:nth-child(6))){max-width:136px}
 .sidebar-profile-inner .social-icons:has(>a:nth-child(6)):not(:has(>a:nth-child(7))){max-width:136px}
@@ -113,8 +107,8 @@ body:not(:has(.profile)) .sidebar-profile-inner{background:transparent!important
 .profile .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:320px}
 }
 @media(min-width:1133px){
-@media(min-width:1133px){body.sidebar-fixed .sidebar-profile{position:fixed!important;top:84px!important;left:max(24px,calc(50% - 637px));width:250px;margin-top:0!important;z-index:5}}
-@media(min-width:1133px){body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{position:fixed!important;top:84px!important;left:calc(max(24px,calc(50% - 637px)) + 1034px);width:240px;z-index:5}}
+body.sidebar-fixed .sidebar-profile{position:fixed!important;top:84px!important;left:max(24px,calc(50% - 637px));width:250px;margin-top:0!important;z-index:5}
+body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{position:fixed!important;top:84px!important;left:calc(max(24px,calc(50% - 637px)) + 1034px);width:240px;z-index:5}
 body.sidebar-smart .sidebar-profile{position:sticky;top:84px}
 body.toc-smart .toc-right,body.toc-smart .right-sidebar{position:sticky;top:84px}
 }
@@ -159,7 +153,7 @@ body.sidebar-fixed .sidebar-profile,body.toc-fixed .toc-right,body.toc-fixed .ri
 .sidebar-stats{margin-top:4px!important}
 .sidebar-avatar-link img,.sidebar-avatar-placeholder{width:48px!important;height:48px!important}
 .sidebar-nav .sidebar-button{padding:3px 16px!important}
-.sidebar-profile-inner .social-icons a,.sidebar-profile-inner .controls-row .theme-toggle,.sidebar-profile-inner .palette-btn{width:32px!important;height:32px!important;flex-basis:32px!important}
+.sidebar-profile-inner .social-icons a,.sidebar-profile-inner .controls-row .theme-toggle,.sidebar-profile-inner .palette-btn,.sidebar-profile-inner .water-btn{width:32px!important;height:32px!important;flex-basis:32px!important}
 body.sidebar-fixed .sidebar-profile,body.toc-fixed .toc-right,body.toc-fixed .right-sidebar{top:16px!important;max-height:calc(100svh - 32px)}
 body.list.sidebar-fixed .sidebar-profile,body.list.toc-fixed .right-sidebar{top:84px!important}
 }
@@ -175,6 +169,7 @@ html[data-theme="dark"] #meteor{mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){
 .water-btn{display:none!important}
 }
+.controls-row>.lang-switch{flex:0 0 auto!important}
 .lang-switch{display:inline-flex;gap:2px;align-items:center}
-.lang-switch a{padding:0 10px;height:28px;line-height:28px;border-radius:999px;font-size:13px}
+.lang-switch a{width:auto;padding:0 10px;height:28px;line-height:28px;border-radius:999px;font-size:13px}
 .tag-search-input{border-radius:12px}
