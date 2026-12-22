@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow">
 {{- else }}<meta name="robots" content="noindex, follow">{{ end }}
 {{- $defaultSite := partial "functions/default-site.html" . -}}
-{{- if and .IsHome (eq $pagination.number 1) (site.Params.preferChineseHome | default true) hugo.IsMultilingual (eq .Lang $defaultSite.Language.Lang) (ne .Lang "zh") -}}
+{{- if and .IsHome (eq $pagination.number 1) (ne site.Params.preferChineseHome false) hugo.IsMultilingual (eq .Lang $defaultSite.Language.Lang) (ne .Lang "zh") -}}
   {{- range .AllTranslations -}}{{- if eq .Lang "zh" }}
 <script>(function(){
   var url=new URL(location.href),language={{ $defaultSite.Language.Lang | jsonify | safeJS }};

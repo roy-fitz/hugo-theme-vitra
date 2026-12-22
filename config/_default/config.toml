@@ -1,6 +1,6 @@
 # Vitra 可合并的主题默认配置；站点负责 baseURL 和默认语言。
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS"]
   page = ["HTML"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
@@ -50,3 +50,8 @@
   weight = 40
   [menu.main.params]
     i18n = "nav_search"
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true

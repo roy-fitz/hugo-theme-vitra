@@ -1,7 +1,7 @@
 <header class="header">
   <nav class="header-nav">
     <div class="logo">
-      {{- $label := site.Params.label.text | default site.Title | default "Nova" -}}
+      {{- $label := site.Params.label.text | default site.Title | default "Vitra" -}}
       <a href="{{ site.Home.RelPermalink }}" accesskey="h" title="{{ $label }}">
         {{- with site.Params.label.icon -}}
           {{- $resolved := partial "templates/_funcs/resolve-resource.html" (dict "source" . "siteRelative" true) -}}

@@ -9,7 +9,7 @@ enableRobotsTXT = true
 [permalinks]
   posts = '/:slug/'
 [outputs]
-  home = ['HTML', 'RSS', 'JSON']
+  home = ['HTML', 'RSS', 'JSON', 'LLMS']
 [markup.highlight]
   noClasses = false
   lineNos = true
@@ -93,3 +93,8 @@ enableRobotsTXT = true
     weight = 40
 [markup.goldmark.extensions]
   typographer = false
+
+[params.assets]
+  favicon = "/favicon.ico"
+  favicon32x32 = "/favicon-32.png"
+  apple_touch_icon = "/apple-touch-icon.png"

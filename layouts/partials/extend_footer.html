@@ -1,8 +1,8 @@
-{{ with site.Params.cloudflareBeaconToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}
+{{ with site.Params.cloudflareBeaconToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>{{ end }}
 <script>
 (function(){
  function fmtViews(n){function u(v,s){return (v).toFixed(1).replace(/\.0$/,'')+s}if(n<1000)return ''+n;if(n<1000000)return u(n/1000,'k');if(n<1000000000)return u(n/1000000,'M');return u(n/1000000000,'B')};
- {{ with site.Params.viewsApi }}fetch('{{ . }}'){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){if(!v||!Number.isSafeInteger(v.views)||v.views<0)return;var a=document.getElementById('views');if(a)a.textContent='Views '+fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=fmtViews(v.views)}).catch(function(){});
+ {{ with site.Params.viewsApi }}fetch({{ . | jsonify | safeJS }}){{ else }}Promise.reject(){{ end }}.then(function(r){return r.json()}).then(function(v){if(!v||!Number.isSafeInteger(v.views)||v.views<0)return;var a=document.getElementById('views');if(a)a.textContent='Views '+fmtViews(v.views);var b=document.getElementById('views-side');if(b)b.textContent=fmtViews(v.views)}).catch(function(){});
 })();
 </script>
 <canvas id="meteor" aria-hidden="true"></canvas>
@@ -16,8 +16,8 @@
  function rs(){gw=Math.ceil(innerWidth/CELL);gh=Math.ceil(innerHeight/CELL);
   c.width=gw;c.height=gh;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
   cur=new Float32Array(gw*gh);prev=new Float32Array(gw*gh);img=x.createImageData(gw,gh);}
- rs();var rT=0;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(rs,120)});(window.__vitraWater=window.__vitraWater||{}).clear=function(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)};
- function stamp(px,py,str){if(window.__vitraWater.off)return;
+ var rT=0;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(rs,120)});(window.__vitraWater=window.__vitraWater||{}).clear=function(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)};
+ function stamp(px,py,str){if(window.__vitraWater.off)return;if(!cur)rs();
   var cx=px/CELL,cy=py/CELL,R=5;
   for(var j=-6;j<=6;j++)for(var i=-6;i<=6;i++){
    var gx=Math.round(cx+i),gy=Math.round(cy+j);

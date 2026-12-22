@@ -457,3 +457,5 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 
 html[data-theme="dark"] #meteor{mix-blend-mode:screen}
 @media (prefers-reduced-motion:reduce){.water-btn{display:none!important}}
+
+.lang-switch{display:inline-flex;gap:2px;align-items:center}.lang-switch a{padding:0 10px;height:28px;line-height:28px;border-radius:999px;font-size:13px}

@@ -19,4 +19,4 @@ Edit `hugo.toml` with your name, description, and links, replace the avatar in `
 - Liquid glass that blends into the background, no outlines
 - Five gradient palettes, each with light and dark variants
 - Water ripple cursor effect with a toggle
-- Search, archives, tags, table of contents, reading progress
+- Search, archives, tags, table of contents

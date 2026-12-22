@@ -1,4 +1,4 @@
-{{- if lt hugo.Version "0.146.0" -}}{{- errorf "Nova requires Hugo 0.146.0 or later" -}}{{- end -}}
+{{- if lt hugo.Version "0.146.0" -}}{{- errorf "Vitra requires Hugo 0.146.0 or later" -}}{{- end -}}
 <!DOCTYPE html>
 {{- $language := partial "functions/language.html" .Language -}}
 <html lang="{{ $language.locale }}" dir="{{ $language.direction }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">

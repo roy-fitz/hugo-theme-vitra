@@ -19,7 +19,7 @@ A blended liquid-glass Hugo theme. Glass that melts into the background — no o
 - **Water ripple cursor** — moving the mouse skims ripples across the page surface; toggled by the droplet icon, on by default on desktop, off on mobile, respects `prefers-reduced-motion`
 - **Unified controls** — every pill, button, and icon shares the same size, height, hover, and press states across all pages
 - **Three-column layout** at 1133px and up (profile / content / about-quote-runtime, table of contents on article pages) that fluidly narrows instead of pushing the right rail off-screen; below 1133px, single column with a sticky top bar. Short viewports get a compact sidebar so nothing is cut off
-- Search, archives timeline, tags, reading progress, site runtime counter
+- Search, archives timeline, tags, site runtime counter
 - **Any number of social icons** — rows balance themselves (sidebar max four per row, never a lone icon), function controls on their own row
 - Table of contents follows rotation: collapsed in single-column portrait, expanded in three-column landscape
 - Code blocks with an overlay copy button (no empty toolbar bar); heading anchors clear the mobile top bar
