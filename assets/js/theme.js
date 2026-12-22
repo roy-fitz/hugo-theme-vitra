@@ -480,7 +480,6 @@
       const observer = new ResizeObserver(invalidate);
       observer.observe(content.closest(".post-single") || content);
       observer.observe(root);
-      if (header) observer.observe(header);
     }
     if (document.fonts) document.fonts.ready.then(invalidate);
     if (!restoringPage) syncHash();
