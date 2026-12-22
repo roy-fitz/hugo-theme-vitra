@@ -79,7 +79,8 @@
     target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
   });
 
-  const toggle = document.getElementById("theme-toggle");
+  const toggles = document.querySelectorAll("#theme-toggle, .mobile-theme-toggle");
+  const toggle = toggles[0] || null;
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const validTheme = (value) => ["auto", "light", "dark"].includes(value);
   const defaultTheme = validTheme(settings.defaultTheme) ? settings.defaultTheme : "auto";
@@ -90,14 +91,11 @@
     const resolved = themePreference === "auto" ? (systemTheme.matches ? "dark" : "light") : themePreference;
     root.dataset.themePreference = themePreference;
     root.dataset.theme = resolved;
-    if (!toggle) return;
+    if (!toggles.length) return;
     const label = themePreference === "auto"
       ? (resolved === "dark" ? settings.themeAutoDarkLabel : settings.themeAutoLightLabel)
       : (resolved === "dark" ? settings.themeDarkLabel : settings.themeLightLabel);
-    if (label) {
-      toggle.setAttribute("aria-label", label);
-      toggle.title = label;
-    }
+    if (label) toggles.forEach((el) => { el.setAttribute("aria-label", label); el.title = label; });
   }
 
   function restoreTheme() {
@@ -111,14 +109,14 @@
     applyTheme();
   }
 
-  if (toggle && settings.themeToggle === "true") {
-    toggle.addEventListener("click", () => {
+  if (toggles.length && settings.themeToggle === "true") {
+    toggles.forEach((el) => el.addEventListener("click", () => {
       // 图标表示目标外观：第一次点击就反转当前实际明暗，不经过无视觉变化的自动档。
       const current = themePreference === "auto" ? (systemTheme.matches ? "dark" : "light") : themePreference;
       themePreference = current === "dark" ? "light" : "dark";
       unsavedTheme = !writeStorage("pref-theme", themePreference);
       applyTheme();
-    });
+    }));
   }
   if (systemTheme.addEventListener) systemTheme.addEventListener("change", applyTheme);
   else systemTheme.addListener(applyTheme);
