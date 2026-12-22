@@ -68,3 +68,5 @@ html[data-theme="dark"] .sidebar-button.active{background:rgba(0,122,255,.22)}
 @media(max-width:768px){:root{--gap:14px}.profile img{transform:scale(.85)}.footer{padding:calc((var(--footer-height) - var(--gap) - 10px)/2) var(--gap)}}
 @media(max-width:340px){.share-buttons{justify-content:unset}}
 @media(prefers-reduced-motion:reduce){.button:active,.post-entry:active,.top-link,.searchResults .focus,.searchResults li:active{transform:none}}
+
+.toc-inner.tag-info-card{padding:1rem 1.1rem}
