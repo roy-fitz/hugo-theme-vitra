@@ -77,7 +77,7 @@
   document.documentElement.dataset.theme=preference==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):preference;
 })();
 </script>
-<noscript><style>#theme-toggle,.top-link{display:none}</style></noscript>
+<noscript><style>.theme-toggle,.top-link{display:none}</style></noscript>
 {{ partial "vitra_head.html" . }}
 {{ partial "extend_head.html" . }}
 {{- if $production -}}

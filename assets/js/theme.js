@@ -80,7 +80,6 @@
   });
 
   const toggles = document.querySelectorAll("#theme-toggle, .mobile-theme-toggle");
-  const toggle = toggles[0] || null;
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const validTheme = (value) => ["auto", "light", "dark"].includes(value);
   const defaultTheme = validTheme(settings.defaultTheme) ? settings.defaultTheme : "auto";
