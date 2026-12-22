@@ -170,20 +170,20 @@
 
 .sidebar-button:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
 }
 
 /* 当前所在页面：淡色 accent 底 + 加粗，不再与主操作按钮抢同样的实心强调。 */
 .sidebar-button.active {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
   font-weight: 600;
 }
 
 .sidebar-button.active:hover {
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   border-color: var(--accent);
   color: var(--accent-strong);
 }
@@ -248,7 +248,7 @@
 
 .sidebar-tag:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
 }
 
@@ -274,7 +274,7 @@
 
 .sidebar-latest-post:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 /* ============================================
@@ -674,7 +674,7 @@
 }
 
 .terms-tags li a:hover {
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
   color: var(--accent-strong);
 }
@@ -722,7 +722,7 @@
 
 .pagination a:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
 }
 
@@ -832,12 +832,12 @@
 
 .toc-details .toc-inner a:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 .toc-details .toc-inner a.active {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   border-inline-start-color: var(--accent);
   font-weight: 500;
 }
@@ -1011,7 +1011,7 @@
 
 .quote-refresh:hover:not(:disabled) {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
 }
 
@@ -1330,7 +1330,7 @@
 
 .tag-header-rss:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 /* Tag header meta row */
@@ -1403,7 +1403,7 @@
 
 .entry-tag:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
 }
 
@@ -1516,7 +1516,7 @@
 
 .tag-info-related-item:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
 }
 
 .tag-info-related-name {
@@ -1549,7 +1549,7 @@
 
 .tag-info-back:hover {
   color: var(--accent-strong);
-  background: rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.7);
+  background: rgba(255,255,255,.45);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
   
 }
 

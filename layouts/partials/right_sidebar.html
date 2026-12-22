@@ -103,7 +103,7 @@
         <div class="site-runtime-segment"><span class="site-runtime-value" data-unit="seconds">--</span><span class="site-runtime-unit">{{ i18n "seconds" | default "s" }}</span></div>
       </div>
       <p class="widget-status runtime-status" data-runtime-status role="status" aria-live="polite">{{ if $startDate }}{{ i18n "runtime_no_script" }}{{ else }}{{ i18n "runtime_empty" }}{{ end }}</p>
-      {{ with site.Params.siteStartDate }}<p class="runtime-since">{{ i18n "runtime_since" ((time .).Format (i18n "runtime_since_date_format")) }}{{ with site.Params.viewsApi }} · {{ i18n "views_label" }} <span id="views-side">—</span>{{ end }}</p>{{ end }}
+      {{ with site.Params.siteStartDate }}{{ with try (time .) }}{{ with .Value }}<p class="runtime-since">{{ i18n "runtime_since" (.Format (i18n "runtime_since_date_format")) }}{{ with site.Params.viewsApi }} · {{ i18n "views_label" }} <span id="views-side">—</span>{{ end }}</p>{{ end }}{{ end }}{{ end }}
     </section>
     {{- end }}
   </div>
