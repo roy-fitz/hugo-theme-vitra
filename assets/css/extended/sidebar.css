@@ -22,7 +22,7 @@
   padding-top: 1rem;
 }
 
-@media (width >= 1133px) {
+@media (min-width: 1133px) {
   .main:has(.page-with-sidebar):not(:has(.page-with-sidebar > :is(.toc-right, .right-sidebar):not([hidden]))) {
     max-width: calc(var(--sidebar-w) + var(--main-width) + var(--gap-col) + var(--gap) * 2);
   }
@@ -43,7 +43,7 @@
 }
 
 /* 没有实际右栏（包括空目录和关闭的小部件）时不预留第三列。 */
-@media (width >= 1133px) {
+@media (min-width: 1133px) {
   .page-with-sidebar:has(> :is(.toc-right, .right-sidebar, .tag-info-sidebar):not([hidden])) {
     grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
     grid-template-areas:
@@ -778,7 +778,7 @@
 
 /* 桌面三栏：文章目录高度不超过左栏个人卡（--toc-max-h 由脚本按卡片高度写入）；
    视口公式仅作脚本失效时的兜底，避免超长目录溢出屏幕。 */
-@media (width >= 1133px) {
+@media (min-width: 1133px) {
   .toc-right:not(.tag-info-sidebar) {
     --toc-max-h: calc(100dvh - var(--anchor-offset) - 6rem);
     max-height: var(--toc-max-h);

@@ -16,7 +16,7 @@
  function rs(){gw=Math.ceil(innerWidth/CELL);gh=Math.ceil(innerHeight/CELL);
   c.width=gw;c.height=gh;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
   cur=new Float32Array(gw*gh);prev=new Float32Array(gw*gh);img=x.createImageData(gw,gh);}
- var rT=0;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(rs,120)});(window.__vitraWater=window.__vitraWater||{}).clear=function(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)};
+ var rT=0;addEventListener('resize',function(){if(!cur||window.__vitraWater.off)return;clearTimeout(rT);rT=setTimeout(rs,120)});(window.__vitraWater=window.__vitraWater||{}).clear=function(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;if(cur){cur.fill(0);prev.fill(0);x.clearRect(0,0,gw,gh)}};
  function stamp(px,py,str){if(window.__vitraWater.off)return;if(!cur)rs();
   var cx=px/CELL,cy=py/CELL,R=5;
   for(var j=-6;j<=6;j++)for(var i=-6;i<=6;i++){
