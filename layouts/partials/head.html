@@ -40,7 +40,7 @@
 {{- /* Cascade layers: base (upstream core) < nova (upstream extended) < vitra (theme layer).
      custom.css stays unlayered and last, so site overrides win without !important. */ -}}
 {{- $common := resources.Match "css/common/*.css" | resources.Concat "assets/css/common.css" -}}
-{{- $core := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/includes/chroma-styles.css") (resources.Get "css/includes/chroma-mod.css") (resources.Get "css/core/zmedia.css") | resources.Concat "assets/css/core.css" | resources.Minify -}}
+{{- $core := slice (resources.Get "css/core/theme-vars.css") (resources.Get "css/core/reset.css") $common (resources.Get "css/includes/chroma-styles.css") (resources.Get "css/includes/chroma-mod.css") | resources.Concat "assets/css/core.css" | resources.Minify -}}
 {{- $vitraFiles := resources.Match "css/extended/vitra-*.css" -}}
 {{- $novaFiles := complement $vitraFiles (slice (resources.Get "css/extended/custom.css")) (resources.Match "css/extended/*.css") -}}
 {{- $nova := $novaFiles | resources.Concat "assets/css/nova.css" | resources.Minify -}}
