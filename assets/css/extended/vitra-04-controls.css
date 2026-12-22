@@ -74,37 +74,23 @@ body:not(:has(.profile)) .sidebar-profile-inner{background:transparent!important
 .sidebar-stats{padding-top:6px!important;padding-bottom:0!important}
 .sidebar-profile-inner .status-line{margin-top:6px!important}
 .sidebar-stats,.sidebar-profile-inner .status-line{border-top:0!important}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(5)):not(:has(>a:nth-child(6))){max-width:136px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(6)):not(:has(>a:nth-child(7))){max-width:136px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(7)):not(:has(>a:nth-child(8))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(8)):not(:has(>a:nth-child(9))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(9)):not(:has(>a:nth-child(10))){max-width:136px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(10)):not(:has(>a:nth-child(11))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(11)):not(:has(>a:nth-child(12))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(12)):not(:has(>a:nth-child(13))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(13)):not(:has(>a:nth-child(14))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(15)):not(:has(>a:nth-child(16))){max-width:182px}
-.sidebar-profile-inner .social-icons:has(>a:nth-child(16)):not(:has(>a:nth-child(17))){max-width:182px}
+/* Balanced social icon rows: width = cols*44px + (cols-1)*2px, cols from template data-cols */
+.sidebar-profile-inner .social-icons[data-cols="1"]{max-width:44px}
+.sidebar-profile-inner .social-icons[data-cols="2"]{max-width:90px}
+.sidebar-profile-inner .social-icons[data-cols="3"]{max-width:136px}
+.sidebar-profile-inner .social-icons[data-cols="4"]{max-width:182px}
 @media(min-width:1133px){
-.profile .social-icons:has(>a:nth-child(10)):not(:has(>a:nth-child(11))){max-width:228px}
-.profile .social-icons:has(>a:nth-child(11)):not(:has(>a:nth-child(12))){max-width:274px}
-.profile .social-icons:has(>a:nth-child(12)):not(:has(>a:nth-child(13))){max-width:274px}
-.profile .social-icons:has(>a:nth-child(13)):not(:has(>a:nth-child(14))){max-width:320px}
-.profile .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:320px}
-.profile .social-icons:has(>a:nth-child(15)):not(:has(>a:nth-child(16))){max-width:366px}
-.profile .social-icons:has(>a:nth-child(16)):not(:has(>a:nth-child(17))){max-width:366px}
-.profile .social-icons:has(>a:nth-child(17)):not(:has(>a:nth-child(18))){max-width:412px}
-.profile .social-icons:has(>a:nth-child(18)):not(:has(>a:nth-child(19))){max-width:412px}
+.profile .social-icons[data-cols-desktop="5"]{max-width:228px}
+.profile .social-icons[data-cols-desktop="6"]{max-width:274px}
+.profile .social-icons[data-cols-desktop="7"]{max-width:320px}
+.profile .social-icons[data-cols-desktop="8"]{max-width:366px}
+.profile .social-icons[data-cols-desktop="9"]{max-width:412px}
 }
 @media(max-width:1132px){
-.profile .social-icons:has(>a:nth-child(8)):not(:has(>a:nth-child(9))){max-width:182px}
-.profile .social-icons:has(>a:nth-child(9)):not(:has(>a:nth-child(10))){max-width:228px}
-.profile .social-icons:has(>a:nth-child(10)):not(:has(>a:nth-child(11))){max-width:228px}
-.profile .social-icons:has(>a:nth-child(11)):not(:has(>a:nth-child(12))){max-width:274px}
-.profile .social-icons:has(>a:nth-child(12)):not(:has(>a:nth-child(13))){max-width:274px}
-.profile .social-icons:has(>a:nth-child(13)):not(:has(>a:nth-child(14))){max-width:320px}
-.profile .social-icons:has(>a:nth-child(14)):not(:has(>a:nth-child(15))){max-width:320px}
+.profile .social-icons[data-cols-mobile="4"]{max-width:182px}
+.profile .social-icons[data-cols-mobile="5"]{max-width:228px}
+.profile .social-icons[data-cols-mobile="6"]{max-width:274px}
+.profile .social-icons[data-cols-mobile="7"]{max-width:320px}
 }
 @media(min-width:1133px){
 body.sidebar-fixed .sidebar-profile{position:fixed!important;top:84px!important;left:max(24px,calc(50% - 637px));width:250px;margin-top:0!important;z-index:5}

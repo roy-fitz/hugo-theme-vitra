@@ -1,9 +1,23 @@
-<div class="social-icons">
-  {{- range partial "functions/social-icons.html" . -}}
-    {{- $icon := . -}}
-    {{- $url := partial "functions/social-url.html" . -}}
-    {{- if $url }}
-    <a class="social-icon" data-social-name="{{ .name }}" href="{{ $url }}" title="{{ .title }}" aria-label="{{ .title }}"><span aria-hidden="true">{{ partial "svg.html" $icon }}</span></a>
-    {{- end -}}
-  {{- end -}}
+{{- /* Balanced icon rows: cols = ceil(n / ceil(n / maxCols)), computed at build time.
+     Profile area fits 9 per row on desktop, 7 below the 1133px breakpoint. */ -}}
+{{- $items := slice -}}
+{{- range partial "functions/social-icons.html" . -}}
+  {{- $url := partial "functions/social-url.html" . -}}
+  {{- if $url -}}{{- $items = $items | append (merge . (dict "resolvedUrl" $url)) -}}{{- end -}}
+{{- end -}}
+{{- $n := len $items -}}
+{{- $colsDesktop := $n -}}
+{{- if gt $n 9 -}}
+  {{- $rows := math.Ceil (div (float $n) 9) -}}
+  {{- $colsDesktop = int (math.Ceil (div (float $n) $rows)) -}}
+{{- end -}}
+{{- $colsMobile := $n -}}
+{{- if gt $n 7 -}}
+  {{- $rows := math.Ceil (div (float $n) 7) -}}
+  {{- $colsMobile = int (math.Ceil (div (float $n) $rows)) -}}
+{{- end -}}
+<div class="social-icons" data-cols-desktop="{{ $colsDesktop }}" data-cols-mobile="{{ $colsMobile }}">
+  {{- range $items }}
+    <a class="social-icon" data-social-name="{{ .name }}" href="{{ .resolvedUrl }}" title="{{ .title }}" aria-label="{{ .title }}"><span aria-hidden="true">{{ partial "svg.html" . }}</span></a>
+  {{- end }}
 </div>
