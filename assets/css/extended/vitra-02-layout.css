@@ -18,7 +18,7 @@ html[data-theme="dark"] .daily-quote,html[data-theme="dark"] .daily-quote-card{b
 #meteor{position:fixed;inset:0;pointer-events:none;z-index:9998}
 .post-entry,.sidebar-profile-inner,.right-sidebar-card,.post-single .post-content,.button{position:relative}
 .post-entry::after,.sidebar-profile-inner::after,.right-sidebar-card::after,.post-single .post-content::after,.button::after{position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;background:radial-gradient(190px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.95),rgba(120,200,255,.45) 42%,rgba(191,90,242,.18) 62%,transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:var(--rim,0);transition:opacity .35s ease}
-.status-line{font-size:11.5px!important;gap:4px!important;letter-spacing:-.2px}
+.status-line{font-size:11.5px;gap:4px;letter-spacing:-.2px}
 /* Mobile subpages: match homepage — no square sidebar box, glass nav pills */
 @media(max-width:1132px){
 .sidebar-profile,.sidebar-profile-inner{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}

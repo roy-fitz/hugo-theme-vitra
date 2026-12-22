@@ -19,22 +19,22 @@ body:not(:has(.profile)) .controls-row{display:none!important}
 }
 .social-icon,.social-icons a,.sidebar-social a,.controls-row .theme-toggle,.palette-btn{border:0!important;border-radius:12px!important}
 .social-icon:hover,.social-icons a:hover,.sidebar-social a:hover,.controls-row .theme-toggle:hover,.palette-btn:hover{background:rgba(120,200,255,.16)!important;border:0!important;box-shadow:none!important;opacity:1}
-.water-btn{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;background:none!important;border:0!important;border-radius:12px!important;cursor:pointer;color:inherit;transition:transform .15s ease,opacity .15s ease}
-.water-btn svg{width:22px!important;height:22px!important}
+.water-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;background:none;border:0;border-radius:12px;cursor:pointer;color:inherit;transition:transform .15s ease,opacity .15s ease}
+.water-btn svg{width:22px;height:22px}
 .water-btn svg path{fill:transparent;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;transition:fill .25s ease,stroke .25s ease}
-.water-btn:hover{background:rgba(120,200,255,.16)!important}
+.water-btn:hover{background:rgba(120,200,255,.16)}
 .water-btn:hover svg path{fill:rgba(80,180,255,.55);stroke:transparent}
 .water-btn:active{transform:translateY(1px);opacity:.6}
 .water-btn.off{opacity:.35}
 .water-btn.off svg path{stroke-dasharray:3 3}
-.sidebar-social{width:184px!important;margin-left:auto!important;margin-right:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important}
+.sidebar-social{width:184px;margin-left:auto;margin-right:auto;justify-content:flex-start;flex-wrap:nowrap}
 .sidebar-profile-inner .social-icons{flex-wrap:nowrap!important;width:184px!important}
 .controls-row{width:184px}
-.controls-row a{width:44px!important;height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important;border:0!important;border-radius:12px!important}
-.controls-row a svg{width:22px!important;height:22px!important}
-.controls-row a:hover{background:rgba(120,200,255,.16)!important}
+.controls-row a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px}
+.controls-row a svg{width:22px;height:22px}
+.controls-row a:hover{background:rgba(120,200,255,.16)}
 .controls-row a:active{transform:translateY(1px)}
-.controls-row{align-items:center!important}
+.controls-row{align-items:center}
 .controls-row a svg{display:block;margin-top:2px}
 .profile .social-icons{width:230px!important;margin-left:auto;margin-right:auto;justify-content:flex-start;flex-wrap:nowrap!important}
 .profile .controls-row{width:138px}
@@ -133,7 +133,7 @@ body.list .sidebar-profile-inner .status-line{display:none!important}
 .right-sidebar-card>*+*{margin-top:10px!important}
 .right-sidebar-card .right-sidebar-title{margin-bottom:4px!important}
 .right-sidebar-card-heading,.right-sidebar-title,.daily-quote-source{margin-bottom:0!important;margin-top:0!important}
-.about-site{margin-top:10px!important}
+.about-site{margin-top:10px}
 .daily-quote-card{margin-top:2px!important}
 .runtime-widget{margin-top:2px!important}
 @media(min-width:1133px) and (max-width:1370px){
@@ -173,7 +173,7 @@ body.list.sidebar-fixed .sidebar-profile,body.list.toc-fixed .right-sidebar{top:
 }
 html[data-theme="dark"] #meteor{mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){
-.water-btn{display:none!important}
+.water-btn{display:none}
 }
 .lang-switch{display:inline-flex;gap:2px;align-items:center}
 .lang-switch a{padding:0 10px;height:28px;line-height:28px;border-radius:999px;font-size:13px}

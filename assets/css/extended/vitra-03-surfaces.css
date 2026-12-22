@@ -37,7 +37,7 @@ html[data-palette="ocean"][data-theme="dark"] body::after{background:radial-grad
 .palette-btn{border-radius:50%;border:0;cursor:pointer;padding:0;transition:transform .25s ease}
 html[data-theme="dark"] body{background:#05070d!important}
 html[data-palette="ocean"][data-theme="dark"] body{background:#041014!important}
-.palette-btn{width:26px;height:26px;background:none!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center}
+.palette-btn{width:26px;height:26px;background:none;box-shadow:none;display:inline-flex;align-items:center;justify-content:center}
 .palette-btn svg{filter:drop-shadow(0 2px 5px rgba(0,0,0,.20))}
 html[data-palette="sakura"]:not([data-theme="dark"]) body{background:#fdf4f7}
 html[data-palette="sakura"]:not([data-theme="dark"]) body::before{background:radial-gradient(circle,rgba(255,150,190,.20),transparent 70%)}
