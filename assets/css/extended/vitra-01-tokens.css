@@ -20,7 +20,9 @@ body::after{width:50vw;height:50vw;right:-16vw;top:-14vw;background:radial-gradi
 @media(max-width:768px){
 .post-single .post-content{padding:20px 18px}
 }
-.post-content blockquote{margin:0 0 28px;padding:18px 20px;border-radius:16px;border:1px solid var(--glass-border);border-left:3px solid #0099ff;background:rgba(0,153,255,.08);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);padding-top:16px;border-top:1px solid var(--glass-border);color:var(--secondary)}
+.post-content blockquote{margin:0 0 28px;padding:18px 20px;border-radius:16px;border:1px solid var(--glass-border);border-left:3px solid #0099ff;background:rgba(0,153,255,.08);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.post-content blockquote p{margin:0}
+.status-line{margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-border);color:var(--secondary)}
 .status-line .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158;margin-right:6px}
 /* Glass everywhere */
 .searchbox input,.tag-search-input,.search-recent-entry,.paginav,.share-buttons,.highlight{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.65);backdrop-filter:blur(20px) saturate(1.65);border:1px solid var(--glass-border);border-radius:18px;box-shadow:0 12px 36px rgba(31,38,135,.07),var(--glass-inset),inset 0 -1px 1px rgba(255,255,255,.26)}
